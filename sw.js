@@ -1,4 +1,4 @@
-const VERSION = 'v3';
+const VERSION = 'v4';
 const PAGES = 'pastacihani-pages-' + VERSION;
 const ASSETS = 'pastacihani-assets-' + VERSION;
 const SHELL = ['/', '/site.webmanifest', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/brand-logo.jpeg', '/pwa-install.js'];
@@ -53,7 +53,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Betikler: önce ağ (HTML ile uyumsuz eski betik riskini önler), çevrimdışıysa önbellek
-  if (url.pathname.startsWith('/assets/js/') || url.pathname === '/pwa-install.js') {
+  if (url.pathname.startsWith('/assets/js/') || url.pathname.startsWith('/assets/css/') || url.pathname === '/pwa-install.js') {
     event.respondWith(
       fetch(request)
         .then((response) => {

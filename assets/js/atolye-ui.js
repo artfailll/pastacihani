@@ -396,7 +396,7 @@
     });
   }
 
-  /* ============================================================ zar 🎲 */
+  /* ============================================================ zar */
   function rollDice() {
     const combo = DICE_COMBOS[(Math.random() * DICE_COMBOS.length) | 0];
     const col = COLORS[(Math.random() * (COLORS.length - 1)) | 0]; // çikolata rengi hariç
@@ -425,10 +425,16 @@
 
   /* ============================================================ WhatsApp + PNG + gerçek pasta */
   function waMessage() {
+    const d = $('#inpDate') && $('#inpDate').value;
+    const a = $('#inpArea') && $('#inpArea').value;
+    const extra = [];
+    if (d) extra.push('Teslim tarihi: ' + d.split('-').reverse().join('.'));
+    if (a) extra.push('Teslimat yeri: ' + a);
     return (
-      `Merhaba Pastacihanı 🎂 Pasta Atölyesi'nde bu tasarımı oluşturdum:\n\n` +
-      `${summaryParts().join(" · ")}\n\n` +
-      `Fiyat, tarih ve teslimat için bilgi alabilir miyim?`
+      'Merhaba Pastacihanı, 3D tasarım aracında şu pastayı oluşturdum:\n\n' +
+      summaryParts().join(' · ') + '\n\n' +
+      (extra.length ? extra.join('\n') + '\n\n' : '') +
+      'Fiyat ve uygunluk için bilgi alabilir miyim?'
     );
   }
   function roundRectPath(x, rx, ry, w, h, r) {
@@ -639,4 +645,12 @@
   /* 3D tembel başlangıç: sayfa çizildikten sonra */
   if (document.readyState === "complete") setTimeout(boot, 60);
   else window.addEventListener("load", () => setTimeout(boot, 60));
+})();
+
+/* teslim tarihi: geçmiş günler seçilemesin */
+(function () {
+  var d = document.getElementById('inpDate');
+  if (!d) return;
+  var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
+  d.min = t.toISOString().slice(0, 10);
 })();

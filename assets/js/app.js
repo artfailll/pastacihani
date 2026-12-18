@@ -431,7 +431,7 @@
     const CLOUD = "do7gjdvb0";
     const GAL_CATS = ["dogumgunu","dugun","nisan","babyshower","yildonumu","soz"];
     const GAL_LABELS = { dogumgunu:"Doğum Günü", dugun:"Düğün", nisan:"Nişan", babyshower:"Baby Shower", yildonumu:"Yıldönümü", soz:"Söz" };
-    const SPANS = ["tall","","wide","","","tall"];
+    const SPANS = ["","","","","",""];
     function cldGal(r,w,h){ return `https://res.cloudinary.com/${CLOUD}/image/upload/f_auto,q_auto,w_${w},c_fill,ar_${w}:${h}/v${r.version}/${r.public_id}.${r.format}`; }
     // Fisher-Yates karıştırma — her ziyarette farklı sıra
     function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }

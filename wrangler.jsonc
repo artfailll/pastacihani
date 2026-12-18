@@ -15,9 +15,9 @@
     "run_worker_first": ["/api/*", "/.netlify/*"]
   },
 
-  // İş durumları için KV deposu. "id" değerini Cloudflare panelinde KV oluşturunca buraya yazın.
+  // İş durumları için KV deposu (pastacihani-jobs).
   "kv_namespaces": [
-    { "binding": "JOBS", "id": "BURAYA_KV_ID_YAZILACAK" }
+    { "binding": "JOBS", "id": "cddc02d6e5794acabcb0f390e1bfa117" }
   ],
 
   // Netlify'daki rateLimit ayarlarının karşılığı (dakika başına, IP başına).

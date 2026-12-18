@@ -455,3 +455,111 @@ a.dz-row:hover .dz-zone{color:var(--brand)}
 .values.why{grid-template-columns:repeat(3,1fr);margin-top:0}
 @media(max-width:900px){.kat-grid,.area-cols,.values.why{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.kat-grid,.area-cols,.values.why{grid-template-columns:1fr}}
+
+/* ================= v2: video giriş ================= */
+.vhero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;overflow:hidden;background:#1d1614;color:#fff}
+.vh-media{position:absolute;inset:0}
+.vh-clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;transform:scale(1.02)}
+.vh-clip.on{opacity:1}
+.vh-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,22,20,.25) 0%,rgba(29,22,20,.15) 35%,rgba(29,22,20,.82) 100%),linear-gradient(90deg,rgba(29,22,20,.55),rgba(29,22,20,0) 65%)}
+.vh-in{position:relative;padding-block:clamp(96px,14vh,160px) clamp(56px,9vh,96px);max-width:var(--maxw)}
+.vh-kicker{display:inline-block;font-size:.86rem;letter-spacing:.04em;color:rgba(255,255,255,.85);margin-bottom:14px;padding:6px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;backdrop-filter:blur(6px);background:rgba(255,255,255,.06)}
+.vhero h1{color:#fff;font-size:clamp(2.5rem,6.2vw,4.6rem);line-height:1.02;max-width:14ch;margin-bottom:14px}
+.vh-lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:rgba(255,255,255,.88);max-width:38ch;margin-bottom:26px}
+.vh-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn-ghost-light{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px)}
+.btn-ghost-light:hover{background:#fff;color:var(--ink)}
+.btn-ghost-light svg{width:18px;height:18px}
+.vh-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.vh-chips a,.vh-chips button{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.9rem;color:#fff;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);cursor:pointer}
+.vh-chips a:hover,.vh-chips button:hover{background:rgba(255,255,255,.22)}
+.vh-chips svg{width:16px;height:16px}
+.vh-promo-open{background:var(--brand)!important;border-color:var(--brand)!important}
+.vh-steps{position:absolute;right:clamp(16px,4vw,48px);bottom:clamp(24px,5vh,48px);display:flex;gap:8px}
+.vh-steps span{font-size:.78rem;color:rgba(255,255,255,.6);padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);transition:all .4s}
+.vh-steps span.on{color:var(--ink);background:#fff;border-color:#fff}
+@media(max-width:760px){.vhero{min-height:82vh}.vh-steps{display:none}.vh-actions .btn{flex:1 1 100%}}
+
+/* ================= v2: reklam kartları ================= */
+.promo-band{background:var(--bg);padding-block:clamp(28px,4vw,44px) 0}
+.promo-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px}
+.ad{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:230px;padding:24px;border-radius:var(--r-lg);overflow:hidden;color:#fff;text-align:left;font:inherit;border:0;cursor:pointer;isolation:isolate;transition:transform .35s var(--ease),box-shadow .35s}
+.ad:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(42,35,33,.18)}
+.ad strong{font-family:var(--serif);font-weight:600;font-size:clamp(1.6rem,2.4vw,2rem);line-height:1.05}
+.ad .ad-big{font-size:clamp(2.4rem,4vw,3.2rem)}
+.ad-tag{position:absolute;top:18px;left:20px;font-size:.74rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
+.ad-txt{font-size:.95rem;color:rgba(255,255,255,.88)}
+.ad-txt b{letter-spacing:.06em}
+.ad-cta{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:.92rem;margin-top:6px}
+.ad-cta svg{width:16px;height:16px;transition:transform .25s}
+.ad:hover .ad-cta svg{transform:translateX(4px)}
+.ad-loyal{background:radial-gradient(120% 120% at 100% 0%,#9b3347 0%,#7A2335 45%,#4d1421 100%)}
+.ad-loyal::after{content:"%";position:absolute;right:-18px;top:-46px;font-family:var(--serif);font-size:220px;line-height:1;color:rgba(255,255,255,.07);z-index:-1}
+.ad-img::before{content:"";position:absolute;inset:0;background:center/cover;background-image:var(--adbg);z-index:-2;transition:transform .6s var(--ease)}
+.ad-img:hover::before{transform:scale(1.05)}
+.ad-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,22,20,.1),rgba(29,22,20,.82));z-index:-1}
+@media(max-width:900px){.promo-grid{grid-template-columns:1fr 1fr}.ad-loyal{grid-column:1/-1}}
+@media(max-width:560px){.promo-grid{grid-template-columns:1fr}.ad{min-height:190px}}
+
+/* SEO notu katlanır */
+.seo-more summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 16px}
+.seo-more summary::-webkit-details-marker{display:none}
+.seo-more summary .eyebrow{grid-column:1}
+.seo-more summary h2{grid-column:1;margin:0}
+.seo-more .sm-ic{grid-column:2;grid-row:1/3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);position:relative}
+.seo-more .sm-ic::before,.seo-more .sm-ic::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.6px;background:var(--ink);transform:translate(-50%,-50%)}
+.seo-more .sm-ic::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s}
+.seo-more[open] .sm-ic::after{transform:translate(-50%,-50%) rotate(0)}
+.seo-more[open] summary{margin-bottom:18px}
+
+/* ================= v2: uygulama ================= */
+.app-sec{padding-block:clamp(56px,8vw,96px);background:linear-gradient(180deg,var(--bg),var(--surface-2))}
+.app-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.app-copy h2{font-size:clamp(2rem,4vw,3rem);margin:8px 0 12px}
+.app-copy p{color:var(--muted);font-size:1.08rem;max-width:40ch}
+.app-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px}
+.app-actions .btn svg{width:18px;height:18px}
+.app-note{font-size:.88rem;color:var(--muted)}
+.app-ios{margin:16px 0 0 18px;color:var(--ink-2);display:grid;gap:6px}
+.app-phone{display:grid;place-items:center}
+.ph-frame{width:min(280px,72vw);aspect-ratio:9/18.5;border-radius:40px;background:#1d1614;padding:12px;box-shadow:0 30px 70px rgba(42,35,33,.28),inset 0 0 0 2px #3a302d;transform:rotate(-4deg)}
+.ph-screen{height:100%;border-radius:30px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.ph-top{display:flex;align-items:center;gap:8px;padding:22px 16px 12px;font-family:var(--serif);font-size:1.15rem}
+.ph-top img{width:30px;height:30px;border-radius:50%}
+.ph-hero{flex:1;margin:0 12px;border-radius:18px;background:center/cover}
+.ph-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px}
+.ph-row span{font-size:.7rem;text-align:center;padding:9px 4px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.ph-code{margin:0 12px 16px;padding:11px;border-radius:12px;background:var(--brand);color:#fff;text-align:center;font-size:.8rem;letter-spacing:.12em;font-weight:500}
+@media(max-width:820px){.app-grid{grid-template-columns:1fr}.app-phone{order:-1}.ph-frame{width:200px}}
+
+/* ================= v2: indirim penceresi ================= */
+.promo-modal{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:16px;background:rgba(29,22,20,.62);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+.promo-modal.on{opacity:1}
+.promo-modal[hidden]{display:none}
+.pm-card{position:relative;width:min(760px,100%);max-height:calc(100dvh - 32px);overflow:auto;display:grid;grid-template-columns:.9fr 1.1fr;background:var(--surface);border-radius:var(--r-lg);box-shadow:0 40px 90px rgba(0,0,0,.35);transform:translateY(14px) scale(.98);transition:transform .35s var(--ease)}
+.promo-modal.on .pm-card{transform:none}
+.pm-x{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);font-size:1.5rem;line-height:1;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.pm-visual{position:relative;min-height:260px;background:#1d1614}
+.pm-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.pm-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(122,35,53,0) 40%,rgba(122,35,53,.85))}
+.pm-badge{position:absolute;left:20px;bottom:18px;z-index:1;color:#fff;font-family:var(--serif);font-weight:600;font-size:4.4rem;line-height:.9}
+.pm-badge small{display:block;font-family:var(--sans);font-size:.85rem;font-weight:500;letter-spacing:.04em;opacity:.9;margin-bottom:4px}
+.pm-body{padding:clamp(22px,3.5vw,34px)}
+.pm-kicker{font-size:.8rem;font-weight:500;color:var(--brand);letter-spacing:.04em}
+.pm-body h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:6px 0 16px;line-height:1.1}
+.pm-ladder{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.pm-ladder li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg)}
+.pm-ladder span{font-size:.74rem;color:var(--muted)}
+.pm-ladder b{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--brand)}
+.pm-ladder li.gold{background:var(--brand);border-color:var(--brand)}
+.pm-ladder li.gold span,.pm-ladder li.gold b{color:#fff}
+.pm-code{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border:1.5px dashed var(--brand);border-radius:var(--r-sm);background:var(--brand-tint);margin-bottom:14px}
+.pm-code span{font-size:.8rem;color:var(--muted)}
+.pm-code strong{flex:1;font-size:1.1rem;letter-spacing:.14em;color:var(--brand)}
+.pm-code button{padding:8px 12px;border-radius:6px;background:var(--brand);color:#fff;font-size:.85rem;font-weight:500}
+.pm-go{width:100%;justify-content:center}
+.pm-fine{font-size:.76rem;color:var(--muted);margin-top:10px}
+@media(max-width:640px){.pm-card{grid-template-columns:1fr}.pm-visual{min-height:150px}.pm-badge{font-size:3.2rem}.pm-ladder b{font-size:1.25rem}}
+.pm-ladder b,.pm-badge,.ad-big,.s-n,.ph-code{font-variant-numeric:lining-nums}
+.app-ios[hidden],.app-sec[hidden]{display:none}
+.ad strong,.ad b,.ad .ad-big{color:#fff}

@@ -28,5 +28,14 @@
     { "name": "RL_STATUS", "namespace_id": "1004", "simple": { "limit": 150, "period": 60 } }
   ],
 
+  // Deneme adresi (*.workers.dev) de açık kalsın.
+  "workers_dev": true,
+
+  // Alan adları (Cloudflare kayıtları otomatik oluşturur).
+  "routes": [
+    { "pattern": "pastacihani.com", "custom_domain": true },
+    { "pattern": "www.pastacihani.com", "custom_domain": true }
+  ],
+
   "observability": { "enabled": true }
 }

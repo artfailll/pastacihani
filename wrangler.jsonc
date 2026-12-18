@@ -1,0 +1,32 @@
+{
+  // Cloudflare Workers ayarı (Netlify'daki netlify.toml'un karşılığı).
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "pastacihani",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Sitenin dosyaları depo kökünden yayınlanır; yayına çıkmayacaklar .assetsignore içinde.
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/.netlify/*"]
+  },
+
+  // İş durumları için KV deposu. "id" değerini Cloudflare panelinde KV oluşturunca buraya yazın.
+  "kv_namespaces": [
+    { "binding": "JOBS", "id": "BURAYA_KV_ID_YAZILACAK" }
+  ],
+
+  // Netlify'daki rateLimit ayarlarının karşılığı (dakika başına, IP başına).
+  "ratelimits": [
+    { "name": "RL_AUTH", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    { "name": "RL_HEAVY", "namespace_id": "1002", "simple": { "limit": 2, "period": 60 } },
+    { "name": "RL_JOB", "namespace_id": "1003", "simple": { "limit": 4, "period": 60 } },
+    { "name": "RL_STATUS", "namespace_id": "1004", "simple": { "limit": 150, "period": 60 } }
+  ],
+
+  "observability": { "enabled": true }
+}

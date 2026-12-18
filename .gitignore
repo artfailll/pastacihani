@@ -6,3 +6,8 @@ deno.lock
 .env
 .env.*
 !.env.example
+
+# Cloudflare
+.wrangler/
+.dev.vars
+

@@ -136,7 +136,7 @@ async function checkPw(){
   const btn=$('gate').querySelector('.btn');
   btn.disabled=true;$('gateLog').textContent='Giriş yapılıyor…';
   try{
-    const r=await fetch('/.netlify/functions/admin-auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
+    const r=await fetch('/api/admin-auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
     const d=await r.json();
     if(!r.ok||!d.token)throw new Error(d.error||'Giriş yapılamadı');
     adminToken=d.token;sessionStorage.setItem(TOKEN_KEY,adminToken);$('pw').value='';showApp();
@@ -279,7 +279,7 @@ function addUpCard(j,cat,desc,montageStyle = 'cinematic',musicUrl = ''){
     if(aiCaptionReady)return true;
     aiButton.textContent='Hikâye yazılıyor…';aiButton.disabled=true;
     try{
-      const r=await fetch('/.netlify/functions/ai-caption',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({imageUrl:j.secure_url,category:cat})});
+      const r=await fetch('/api/ai-caption',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({imageUrl:j.secure_url,category:cat})});
       const d=await r.json();
       if(d.caption){curCap=d.caption;capBox.textContent=d.caption;aiCaptionReady=true;aiButton.textContent='✓ Hikâye Hazır';aiButton.classList.add('ok');return true;}
       if(r.status===401){sessionStorage.removeItem(TOKEN_KEY);location.reload();return false;}
@@ -338,12 +338,12 @@ $('loadAll').onclick=async()=>{
 };
 
 async function prepareInstagramArtwork(imageUrl,category){
-  const start=await fetch('/.netlify/functions/instagram-artwork',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({imageUrl,category})});
+  const start=await fetch('/api/instagram-artwork',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({imageUrl,category})});
   const queued=await start.json();
   if(!start.ok||!queued.jobId)throw new Error(queued.error||'AI rötuş başlatılamadı');
   for(let i=0;i<80;i++){
     await new Promise(r=>setTimeout(r,3000));
-    const res=await fetch('/.netlify/functions/instagram-artwork-status',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({jobId:queued.jobId})});
+    const res=await fetch('/api/instagram-artwork-status',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({jobId:queued.jobId})});
     const data=await res.json();
     if(!res.ok)throw new Error(data.error||'AI rötuş durumu alınamadı');
     if(data.status==='completed'&&data.imageUrl)return data.imageUrl;
@@ -355,7 +355,7 @@ async function prepareInstagramArtwork(imageUrl,category){
 async function waitForInstagramJob(jobId){
   for(let i=0;i<120;i++){
     await new Promise(r=>setTimeout(r,3000));
-    const res=await fetch('/.netlify/functions/instagram-post-status',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({jobId})});
+    const res=await fetch('/api/instagram-post-status',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({jobId})});
     const data=await res.json();if(!res.ok)throw new Error(data.error||'Paylaşım durumu alınamadı');
     if(data.status==='completed')return data;
     if(data.status==='failed')throw new Error(data.error||'Reel yayınlanamadı');
@@ -366,7 +366,7 @@ async function waitForInstagramJob(jobId){
 async function postToInstagram(btn, imageUrl, cap, cat, montageStyle = 'cinematic', musicUrl = ''){
   btn.textContent='Gönderiliyor…';btn.disabled=true;
   try{
-    const res=await fetch('/.netlify/functions/instagram-post',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({imageUrl,caption:cap,category:cat,montageStyle,musicUrl})});
+    const res=await fetch('/api/instagram-post',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({imageUrl,caption:cap,category:cat,montageStyle,musicUrl})});
     const d=await res.json();
     if(res.status===401){sessionStorage.removeItem(TOKEN_KEY);location.reload();return;}
     if(!res.ok||!d.jobId)throw new Error(d.error||'Paylaşım başlatılamadı');

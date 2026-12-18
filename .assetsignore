@@ -1,0 +1,15 @@
+# Yayına çıkmaması gereken dosyalar (kaynak kod, ayarlar, bağımlılıklar)
+.git
+.github
+.wrangler
+node_modules
+worker
+scripts
+package.json
+package-lock.json
+wrangler.jsonc
+.assetsignore
+.gitignore
+.dev.vars
+.env*
+README.md

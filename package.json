@@ -1,7 +1,12 @@
 {
   "name": "pastacihani",
   "private": true,
-  "dependencies": {
-    "@netlify/blobs": "9.1.5"
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
   }
 }

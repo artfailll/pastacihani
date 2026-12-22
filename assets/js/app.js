@@ -33,8 +33,11 @@
   const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 20);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-  $(".hamburger").addEventListener("click", () => nav.classList.toggle("open"));
-  $$(".nav-links a").forEach((a) => a.addEventListener("click", () => nav.classList.remove("open")));
+  const burger = $(".hamburger");
+  const setMenu = (open) => { nav.classList.toggle("open", open); burger.setAttribute("aria-expanded", String(open)); burger.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç"); };
+  burger.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  $$(".nav-links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 
   /* ============================================================ CATEGORIES — Cloudinary cover görselleri */
   const CLOUD_CAT = "do7gjdvb0";

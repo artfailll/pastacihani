@@ -563,3 +563,20 @@ a.dz-row:hover .dz-zone{color:var(--brand)}
 .pm-ladder b,.pm-badge,.ad-big,.s-n,.ph-code{font-variant-numeric:lining-nums}
 .app-ios[hidden],.app-sec[hidden]{display:none}
 .ad strong,.ad b,.ad .ad-big{color:#fff}
+
+/* ---- v3 düzeltmeleri ---- */
+/* Video etiketleri: sabit WhatsApp düğmesiyle çakışmasın */
+.vh-steps{right:100px;bottom:34px}
+/* Harita kartı: işaret üstte, bilgi altta */
+.map-static{min-height:300px;padding-top:112px}
+.map-pin{top:calc(50% - 72px)}
+.ph-row span{white-space:nowrap;padding:9px 2px}
+@media(max-width:900px){.foot-col a{padding:7px 0}.footer{padding-bottom:96px}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px 18px}.foot-col a{font-size:.92rem}}
+/* Fotoğraflı ürün kartları */
+.kat-card{overflow:hidden}
+.kat-ph{width:calc(100% + 48px);max-width:none;margin:-24px -24px 12px;aspect-ratio:8/5;height:auto;object-fit:cover;transition:transform .5s}
+.kat-card:hover .kat-ph{transform:scale(1.03)}
+.sec-head .meta a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+/* Video üstü metin, üst menüyle aynı hizada başlasın */
+.vh-in{width:100%}

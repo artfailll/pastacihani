@@ -47,3 +47,13 @@
 
 @media(max-width:960px){.page-grid{grid-template-columns:1fr}.side{position:static}.linkgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.linkgrid{grid-template-columns:1fr}}
+
+/* Fotoğraflı sayfa girişi */
+.has-photo .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ph-photo{margin:0;border-radius:var(--r);overflow:hidden;background:var(--surface-2);aspect-ratio:6/5}
+.ph-photo img{width:100%;height:100%;object-fit:cover}
+.chips{list-style:none!important;margin:0 0 18px!important;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{margin:0;padding:7px 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);font-size:.94rem}
+.steps-mini li{margin-bottom:10px}
+@media(max-width:820px){.has-photo .wrap{grid-template-columns:1fr;gap:24px}.ph-photo{aspect-ratio:3/2}}
+@media(max-width:520px){.page-hero .actions .btn{flex:1 1 100%}}

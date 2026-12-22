@@ -13,7 +13,7 @@ Pastacihanı, İstanbul Silivri'de 2022'den beri faaliyet gösteren, tamamen el 
 - Konum: Silivri, İstanbul (Türkiye)
 
 ## Hizmet bölgesi ve teslimat
-Pastacihanı yalnızca Silivri ilçesine hizmet verir. Silivri merkezden Kumburgaz'a, Selimpaşa'dan köylere kadar tüm mahalle ve köylere teslimat yapılır.
+Pastacihanı Silivri ilçesine ve Bayrampaşa'ya hizmet verir. Bayrampaşa teslimatları randevuludur. Silivri merkezden Kumburgaz'a, Selimpaşa'dan köylere kadar tüm mahalle ve köylere teslimat yapılır.
 - Silivri merkez: elden teslim
 - Kumburgaz, Selimpaşa, Değirmenköy: kurye ile teslimat
 - Gümüşyaka, Ortaköy, Çanta: kurye ile teslimat
@@ -41,7 +41,7 @@ Sabit fiyat listesi yoktur. Fiyat; kişi sayısı, kat sayısı, kaplama, süsle
 Özel tasarım pastalar için en az 2-3 gün önceden iletişime geçmenizi öneririz; düğün gibi çok katlı pastalarda ve yoğun dönemlerde daha erken planlamak en sağlıklısıdır. Acil talepleriniz için WhatsApp'tan yazabilirsiniz.
 
 ### Silivri'nin hangi bölgelerine pasta teslimatı yapıyorsunuz?
-Yalnızca Silivri ilçesine hizmet veriyoruz: Silivri merkezden Kumburgaz'a, Selimpaşa'dan köylere kadar tüm mahalle ve köylere teslimat yapıyoruz. Silivri merkeze elden teslim, çevre bölgelere kurye ile teslimat yapılır; köyler için güzergah WhatsApp'tan teyit edilir.
+Silivri ilçesine ve randevuyla Bayrampaşa'ya hizmet veriyoruz: Silivri merkezden Kumburgaz'a, Selimpaşa'dan köylere kadar tüm mahalle ve köylere teslimat yapıyoruz. Silivri merkeze elden teslim, çevre bölgelere kurye ile teslimat yapılır; köyler için güzergah WhatsApp'tan teyit edilir.
 
 ### Özel tasarım pasta yaptırabilir miyim?
 Elbette. 3D tasarım aracımızla renk, tema ve detayları kendiniz belirleyebilir ya da konseptinizi bize anlatabilirsiniz. Her pasta yalnızca size özel kurgulanır.
@@ -68,5 +68,6 @@ Doğum günü, nişan, söz, düğün, baby shower ve yıldönümü pastaları h
 - Pasta fiyatları rehberi: https://pastacihani.com/pasta-fiyatlari-silivri
 - Selimpaşa: https://pastacihani.com/selimpasa-pasta-siparisi
 - Kumburgaz: https://pastacihani.com/kumburgaz-pasta-siparisi
+- Bayrampaşa: https://pastacihani.com/bayrampasa-pasta-siparisi
 - Değirmenköy: https://pastacihani.com/degirmenkoy-pasta-siparisi
 - Gümüşyaka ve Çanta: https://pastacihani.com/gumusyaka-canta-pasta-siparisi

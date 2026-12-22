@@ -203,7 +203,7 @@ const FAVORITES = FAVORITE_CODES.map((code) => ALL_PRODUCTS.find((p) => p.code =
 /* Sık Sorulan Sorular */
 const FAQS = [
   { q: "Kaç gün önceden sipariş vermeliyim?", a: "Özel tasarım pastalar için en az birkaç gün önceden iletişime geçmenizi öneririz; yoğun dönemlerde biraz daha erken planlamak en sağlıklısı. Acil talepleriniz için de WhatsApp'tan yazabilirsiniz." },
-  { q: "Hangi bölgelere teslimat yapıyorsunuz?", a: "Yalnızca Silivri ilçesine hizmet veriyoruz — merkezden Kumburgaz'a, Selimpaşa'dan köylere kadar Silivri'nin tüm mahalle ve köylerine teslimat yapıyoruz. Detaylar için WhatsApp'tan yazabilirsiniz." },
+  { q: "Hangi bölgelere teslimat yapıyorsunuz?", a: "Silivri'nin tüm mahalle ve köylerine ve Bayrampaşa'ya teslimat yapıyoruz. Bayrampaşa için gün ve saat WhatsApp'tan planlanır." },
   { q: "Glutensiz / şekersiz seçenek var mı?", a: "Evet, özel diyet ihtiyaçlarına uygun alternatifler (glutensiz, şekersiz, vegan) hazırlayabiliyoruz. Tercihinizi sipariş sırasında belirtmeniz yeterli." },
   { q: "Özel tasarım pasta yaptırabilir miyim?", a: "Elbette. Konseptinizi, renklerinizi ve temanızı birlikte kurgulayıp tamamen size özel bir tasarım hazırlıyoruz." },
   { q: "Pastayı nasıl sipariş ederim?", a: "3D tasarım aracımızla hayalinizdeki pastayı oluşturabilir ya da doğrudan WhatsApp'tan yazarak adım adım birlikte ilerleyebiliriz." },
@@ -215,6 +215,7 @@ const DELIVERY_ZONES = [
   { zone: "Kumburgaz · Selimpaşa · Değirmenköy", note: "Kurye ile teslimat" },
   { zone: "Gümüşyaka · Ortaköy · Çanta", note: "Kurye ile teslimat" },
   { zone: "Silivri'nin tüm köyleri", note: "WhatsApp'tan güzergah teyidi" },
+  { zone: "Bayrampaşa", note: "Randevulu teslimat" },
 ];
 
 /* Güven rozetleri */

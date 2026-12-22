@@ -6,7 +6,7 @@
 
 const WA_NUMBER = "905548106301";
 const TEL_NUMBER = "+905548106301";
-const WA_GENERIC = "Merhaba Pastacihanı, pasta siparişi vermek istiyorum 🎂";
+const WA_GENERIC = "Merhaba Pastacihanı, pasta siparişi vermek istiyorum";
 
 /* Cloudinary etiket listeleri: tek istek + oturum önbelleği.
    (Eskiden aynı 6 liste sayfa başına ~24 kez ve önbelleksiz indiriliyordu.)
@@ -215,7 +215,7 @@ const DELIVERY_ZONES = [
   { zone: "Kumburgaz · Selimpaşa · Değirmenköy", note: "Kurye ile teslimat" },
   { zone: "Gümüşyaka · Ortaköy · Çanta", note: "Kurye ile teslimat" },
   { zone: "Silivri'nin tüm köyleri", note: "WhatsApp'tan güzergah teyidi" },
-  { zone: "Bayrampaşa", note: "Randevulu teslimat" },
+  { zone: "Bayrampaşa", note: "Elden teslim" },
 ];
 
 /* Güven rozetleri */

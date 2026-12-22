@@ -448,24 +448,15 @@
     const draw = () => {
       const W = 1080, H = 1420, x = document.createElement("canvas").getContext("2d");
       x.canvas.width = W; x.canvas.height = H;
-      const bg = x.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, hexMix(state.color, "#FFFDFA", 0.85));
-      bg.addColorStop(1, hexMix(state.color, "#F0E4D5", 0.55));
-      x.fillStyle = bg; x.fillRect(0, 0, W, H);
+      x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, W, H);
       x.textAlign = "center";
-      x.fillStyle = "#B0697F"; x.font = "600 26px Jost, sans-serif";
-      x.fillText("P A S T A   A T Ö L Y E S İ", W / 2, 88);
-      x.fillStyle = "#2A1E22"; x.font = "600 74px 'Cormorant Garamond', Georgia, serif";
-      x.fillText("Pastacihanı", W / 2, 168);
-      x.strokeStyle = "#C2A062"; x.lineWidth = 2;
-      x.beginPath(); x.moveTo(W / 2 - 64, 196); x.lineTo(W / 2 + 64, 196); x.stroke();
+      x.fillStyle = "#161616"; x.font = "800 150px 'Sofia Sans Extra Condensed', Arial, sans-serif";
+      x.fillText("PASTACİHANI", W / 2, 176);
       const sx = 90, sy = 232, sw = W - 180, sh = 690;
-      roundRectPath(x, sx, sy, sw, sh, 28);
-      x.fillStyle = "#FFFDFA"; x.fill();
-      x.strokeStyle = "rgba(194,160,98,.5)"; x.lineWidth = 2; x.stroke();
+      x.fillStyle = "#F5B8C4"; x.fillRect(sx, sy, sw, sh);
       const finish = () => {
         const parts = summaryParts();
-        x.fillStyle = "#2A1E22"; x.font = "500 38px 'Cormorant Garamond', Georgia, serif";
+        x.fillStyle = "#161616"; x.font = "600 34px 'Sofia Sans', Arial, sans-serif";
         /* özet — satırlara böl */
         const lines = [];
         let line = "";
@@ -476,11 +467,9 @@
         });
         if (line) lines.push(line);
         lines.slice(0, 4).forEach((l, i) => x.fillText(l, W / 2, 990 + i * 52));
-        x.fillStyle = "#934F66"; x.font = "italic 600 35px 'Cormorant Garamond', Georgia, serif";
-        x.fillText("Hayalinizdeki tasarım hazır", W / 2, 1248);
-        x.fillStyle = "#6E5C61"; x.font = "500 24px Jost, sans-serif";
+                x.fillStyle = "#333436"; x.font = "500 28px 'Sofia Sans', Arial, sans-serif";
         x.fillText("Sipariş ve detaylar için WhatsApp'tan yazın", W / 2, 1292);
-        x.fillText("0554 810 6301 · İstanbul Silivri · pastacihanı.com", W / 2, H - 50);
+        x.fillText("0554 810 63 01 · Silivri, Bayrampaşa · pastacihani.com", W / 2, H - 50);
         const a = document.createElement("a");
         a.href = x.canvas.toDataURL("image/png");
         a.download = "pastacihani-tasarimim.png";
@@ -491,7 +480,7 @@
       img.onerror = finish;
       img.src = cakeURL;
     };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw); else draw();
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("800 100px 'Sofia Sans Extra Condensed'", "PASTACİHANI"), document.fonts.load("600 30px 'Sofia Sans'", "Aşığ")]).then(draw, draw); else draw();
   }
 
   function snapshotAsJpeg() {

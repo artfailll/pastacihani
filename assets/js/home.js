@@ -1,44 +1,29 @@
-/* Pastacihanı anasayfa: video montaj, sadakat indirimi penceresi, uygulama indirme */
+/* Pastacihanı anasayfa: yazı formu, kategori dizini, sadakat indirimi penceresi, uygulama indirme */
 (function () {
   "use strict";
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- giriş videosu: üç klip arka arkaya, yumuşak geçiş ---------- */
-  (function montage() {
-    var clips = [].slice.call(document.querySelectorAll(".vh-clip"));
-    var steps = [].slice.call(document.querySelectorAll(".vh-steps span"));
-    if (!clips.length || reduce) return;
-    var conn = navigator.connection || {};
-    var q = (window.innerWidth < 760 || conn.saveData) ? "360" : "720";
-    var MAX = 6500; // her klip en fazla bu kadar ms gösterilir
-    var i = 0, timer = null;
-
-    function load(v) {
-      if (!v.src) { v.src = "/assets/video/" + v.dataset.src + "-" + q + ".mp4"; v.preload = "auto"; }
-    }
-    function show(n) {
-      var cur = clips[i], nxt = clips[n];
-      load(nxt);
-      nxt.currentTime = 0;
-      var p = nxt.play(); if (p && p.catch) p.catch(function () {});
-      nxt.classList.add("on");
-      if (cur !== nxt) setTimeout(function () { cur.classList.remove("on"); cur.pause(); }, 900);
-      steps.forEach(function (s, k) { s.classList.toggle("on", k === n); });
-      i = n;
-      load(clips[(n + 1) % clips.length]);
-      clearTimeout(timer);
-      timer = setTimeout(next, MAX);
-    }
-    function next() { show((i + 1) % clips.length); }
-    clips.forEach(function (v) { v.addEventListener("ended", function () { if (v === clips[i]) next(); }); });
-
-    // Sayfa görünür değilken oynatma; görünür olunca kaldığı yerden
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) { clearTimeout(timer); clips[i].pause(); }
-      else { var p = clips[i].play(); if (p && p.catch) p.catch(function () {}); timer = setTimeout(next, MAX); }
+  /* ---------- "Pastanın üstüne ne yazalım?" -> WhatsApp mesajı ---------- */
+  (function yazi() {
+    var f = document.getElementById("yaziForm"), i = document.getElementById("yaziInput");
+    if (!f || !i) return;
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var t = i.value.trim();
+      var m = t ? "Merhaba Pastacihanı, pastanın üstüne şunu yazdırmak istiyorum:\n\"" + t + "\"" : "Merhaba Pastacihanı, pasta siparişi vermek istiyorum.";
+      window.open("https://wa.me/905548106301?text=" + encodeURIComponent(m), "_blank", "noopener");
     });
-    load(clips[0]);
-    show(0);
+  })();
+
+  /* ---------- kategori dizini: üzerine gelince fotoğraf, güncel tasarım sayısı ---------- */
+  (function dizin() {
+    var d = document.getElementById("dizin"), foto = document.getElementById("dizinFoto");
+    if (!d || !foto) return;
+    d.querySelectorAll("a").forEach(function (a) {
+      var goster = function () { if (a.dataset.foto) foto.src = a.dataset.foto; };
+      a.addEventListener("mouseenter", goster);
+      a.addEventListener("focus", goster);
+      if (a.dataset.kat && window.cldList) window.cldList(a.dataset.kat).then(function (l) { if (l.length) a.querySelector("span").textContent = l.length + " tasarım"; });
+    });
   })();
 
   /* ---------- sadakat indirimi penceresi ---------- */
@@ -58,7 +43,7 @@
     function close() {
       modal.classList.remove("on");
       document.documentElement.style.overflow = "";
-      setTimeout(function () { modal.hidden = true; }, 250);
+      modal.hidden = true;
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     document.addEventListener("click", function (e) {
@@ -73,8 +58,8 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, done);
       else done();
     });
-    // Girer girmez: ilk ziyarette (3 günde bir) kısa bir gecikmeyle göster
-    if (!seenRecently()) setTimeout(open, 1400);
+    // İlk ziyarette (3 günde bir), ziyaretçi sayfayı gördükten sonra göster
+    if (!seenRecently()) setTimeout(open, 6000);
   })();
 
   /* ---------- uygulama indirme ---------- */

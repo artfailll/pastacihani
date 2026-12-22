@@ -79,3 +79,6 @@
     if (banner) banner.remove();
   });
 })();
+
+/* Telefonda sabit WhatsApp düğmesi, sayfa başındaki sipariş düğmesinin üstüne binmesin */
+(function(){var b=document.querySelector(".wa-float");if(!b)return;function g(){b.classList.toggle("ustte",window.scrollY<window.innerHeight*.9)}g();window.addEventListener("scroll",g,{passive:true});window.addEventListener("resize",g)})();

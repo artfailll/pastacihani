@@ -182,7 +182,7 @@
       if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
       const bugun = $('#wizDay .wiz-opt[data-val="Bugün"]');
       $$("#wizDay .wiz-opt").forEach((x) => x.classList.toggle("sel", x === bugun));
-      state.day = "Bugün — ACİL ⚡";
+      state.day = "Bugün — ACİL";
       setStep(1);
       refreshNext();
     });
@@ -214,7 +214,7 @@
         galBtn.href = `/galeri?kat=${encodeURIComponent(state.cat)}`;
         galBtn.textContent = `Galeride ${state.catName} Tasarımları`;
       }
-      const msg = `Merhaba Pastacihanı 🎂 Hızlı sipariş tercihlerim:\n• Tarih: ${state.day}\n• Kişi: ${state.people} kişilik\n• Tür: ${state.catName}\nUygun seçenekler için bilgi alabilir miyim?`;
+      const msg = `Merhaba Pastacihanı, hızlı sipariş tercihlerim:\n• Tarih: ${state.day}\n• Kişi: ${state.people} kişilik\n• Tür: ${state.catName}\nUygun seçenekler için bilgi alabilir miyim?`;
       waBtn.href = waURL(msg);
 
       // Galeriden örnekler (Cloudinary) — seçilen kategoriye göre 10 görsel
@@ -330,7 +330,7 @@
     try { if (sessionStorage.getItem("pcBubble")) { bubble.remove(); return; } } catch (e) {}
     const remember = () => { try { sessionStorage.setItem("pcBubble", "1"); } catch (e) {} };
     titleEl.textContent = "Sipariş detaylarını paylaşın";
-    subEl.textContent = "Tarih, kişi sayısı ve temanızı WhatsApp'tan yazın 🎂";
+    subEl.textContent = "Tarih, kişi sayısı ve temanızı WhatsApp'tan yazın";
     let timer;
     closeBtn.addEventListener("click", (e) => {
       e.preventDefault(); e.stopPropagation();

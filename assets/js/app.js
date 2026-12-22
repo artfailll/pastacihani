@@ -90,9 +90,9 @@
 
   /* ürün için akıllı WhatsApp mesajı (kod + ad, kategoriye özel CTA) */
   function orderMsg(p) {
-    if (p.catId === "dugun") return `Merhaba, düğün pastası için bilgi almak istiyorum 🎂 (${p.code} - ${p.name})`;
-    if (p.catId === "ozel") return `Merhaba, özel tasarım pasta yaptırmak istiyorum 🎂 (${p.code} - ${p.name})`;
-    return `Merhaba Pastacihanı, ${p.code} - ${p.name} siparişi vermek istiyorum 🎂`;
+    if (p.catId === "dugun") return `Merhaba, düğün pastası için bilgi almak istiyorum (${p.code} - ${p.name})`;
+    if (p.catId === "ozel") return `Merhaba, özel tasarım pasta yaptırmak istiyorum (${p.code} - ${p.name})`;
+    return `Merhaba Pastacihanı, ${p.code} - ${p.name} siparişi vermek istiyorum`;
   }
 
   /* paylaşılan ürün kartı (kategori, arama ve sihirbaz sonuçları kullanır) */
@@ -139,7 +139,7 @@
         <div class="ps-mark">+</div>
         <h4>Yeni tasarımlar ekleniyor</h4>
         <p>Bu koleksiyona özenle hazırlanmış yeni pastalar yakında eklenecek. Aklınızdaki tasarımı hemen birlikte oluşturalım.</p>
-        <a class="order-btn" target="_blank" rel="noopener" href="${waURL(cat.waIntro + " 🎂")}">
+        <a class="order-btn" target="_blank" rel="noopener" href="${waURL(cat.waIntro)}">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.3-.9-2.8-1.2-4.5-4.1-4.6-4.3-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.5c-.2.2-.3.3-.1.6.5.8 1 1.3 1.7 1.8.2.1.4.1.5 0l.7-.8c.2-.2.3-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.9-.1 1.6Z"/></svg>
           Tasarımını Anlat
         </a>`;
@@ -393,12 +393,12 @@
     const hint = $("#cfgHint");
     if (missing.length) {
       hint.classList.add("warn");
-      hint.textContent = `Lütfen önce şunları seçin: ${missing.join(", ")} 🙏`;
+      hint.textContent = `Lütfen önce şunları seçin: ${missing.join(", ")}`;
       return;
     }
     const yazi = state.yaziOn && state.yazi.trim() ? state.yazi.trim() : "Yok";
     const msg =
-      `Merhaba Pastacihanı 🎂 Pasta tasarımım:\n` +
+      `Merhaba Pastacihanı, pasta tasarımım:\n` +
       `• Tür: ${state.tur}\n` +
       `• Şekil: ${state.shape}\n` +
       `• Katman: ${state.katman}\n` +
@@ -407,11 +407,11 @@
       `• Süsleme: ${state.decor}\n` +
       `• Yazı: ${yazi}\n` +
       `• Aroma: ${state.aroma.join(", ")}\n` +
-      `📸 Tasarım görselimi mesaja ekliyorum.`;
+      `Tasarım görselimi mesaja ekliyorum.`;
     window.open(waURL(msg), "_blank", "noopener");
     generateDesignImage();
     hint.classList.remove("warn");
-    hint.textContent = "Tasarım görseliniz indirildi 📸 WhatsApp'ta mesaja ekleyip gönderebilirsiniz.";
+    hint.textContent = "Tasarım görseliniz indirildi. WhatsApp'ta mesaja ekleyip gönderebilirsiniz.";
   });
 
   update();
@@ -646,7 +646,7 @@
     const cv = $("#igQr");
     if (!cv || typeof QRCode === "undefined") return;
     try {
-      QRCode.render(cv, "https://www.instagram.com/pastacihani.online/", { ecl: "M", size: 270, dark: "#2A1E22", light: "#ffffff", quiet: 2 });
+      QRCode.render(cv, "https://www.instagram.com/pastacihani.online/", { ecl: "M", size: 270, dark: "#161616", light: "#ffffff", quiet: 2 });
     } catch (e) {}
   })();
 })();

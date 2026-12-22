@@ -1,0 +1,4 @@
+/* Bricolage Grotesque + Bricolage Grotesque — SIL OFL 1.1 */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/y-bricolage-ext.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/y-bricolage.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root[data-yazi]{--serif:"Bricolage Grotesque",Georgia,sans-serif;--sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;--fo:0.661;--bk:800;--bs:0.98;--bw:100%}

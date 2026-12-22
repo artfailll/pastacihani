@@ -1,0 +1,38 @@
+/* FISTIK — standart. Fıstık yeşili ve çikolata; yuvarlak panolar. */
+:root[data-sablon=fistik]{
+  --bg:#fff;--surface:#fff;--surface-2:#DCE7C6;--kart:#fff;--nav-bg:#fff;
+  --ink:#33201A;--ink-2:#513A31;--muted:#6E574D;--line:#CBD6B4;--line-2:#A89A8F;
+  --brand:#33201A;--brand-hover:#1F120E;--brand-tint:#DCE7C6;--accent:#DCE7C6;
+  --dark:#33201A;--on-dark:#F3F8E7;--on-dark-muted:#CDBFB4;--serit:#DCE7C6;--serit-yazi:#33201A;--bant:#33201A;--bant-yazi:#DCE7C6;
+  --kose:32px;--btn-kose:999px;--h1:clamp(4rem,7.4vw,6.4rem);--ba:-.025em;
+}
+[data-sablon=fistik] .utilbar a{color:inherit}
+[data-sablon=fistik] .nav,[data-sablon=fistik] .nav.scrolled{border-bottom:0}
+[data-sablon=fistik] .nav-links a{border-radius:99px}
+[data-sablon=fistik] .giris{gap:14px;padding:14px;border:0}
+[data-sablon=fistik] .giris-metin{background:var(--surface-2);border-radius:36px;padding:clamp(28px,4.5vw,68px)}
+[data-sablon=fistik] .giris-foto{border-radius:36px;overflow:hidden}
+[data-sablon=fistik] .kod{left:14px;bottom:14px;border-radius:99px;padding:8px 14px}
+[data-sablon=fistik] .yazi-satir{border:0}
+[data-sablon=fistik] .yazi-satir input{padding-left:22px}
+[data-sablon=fistik] #galeri .duvar{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+[data-sablon=fistik] .duvar a{grid-column:span 2;aspect-ratio:1/1}
+[data-sablon=fistik] .duvar a.buyuk{grid-column:span 3;grid-row:auto;aspect-ratio:5/4}
+[data-sablon=fistik] .duvar a:nth-child(2){grid-column:span 3;aspect-ratio:5/4}
+[data-sablon=fistik] .duvar a:nth-child(6){grid-column:span 3;aspect-ratio:5/4}
+[data-sablon=fistik] .dizin{background:var(--surface-2);border-radius:36px;padding:clamp(24px,4vw,56px)}
+[data-sablon=fistik] .dizin-liste{border:0;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+[data-sablon=fistik] .dizin-liste a{border:0;background:#fff;border-radius:99px;padding:18px 26px;font-size:calc(2.6rem*var(--fo));line-height:1.1;align-items:center}
+[data-sablon=fistik] .dizin-liste a:hover,[data-sablon=fistik] .dizin-liste a:focus-visible{background:var(--dark);color:var(--on-dark)}
+[data-sablon=fistik] .dizin-liste a:hover span,[data-sablon=fistik] .dizin-liste a:focus-visible span{color:var(--on-dark-muted)}
+[data-sablon=fistik] .sadakat,[data-sablon=fistik] .footer{margin:14px;border-radius:36px;border:0}
+[data-sablon=fistik] .section.tint{margin:14px;border-radius:36px}
+[data-sablon=fistik] .wizard,[data-sablon=fistik] .teslimat{border:0}
+[data-sablon=fistik] .hakkinda{align-items:center}
+[data-sablon=fistik] .contact-card{background:var(--surface-2);border:0}
+[data-sablon=fistik] .page-hero{border:0;background:var(--surface-2);margin:14px;border-radius:36px}
+[data-sablon=fistik] .links{margin:14px;border-radius:36px}
+[data-sablon=fistik] .linkgrid a{border-color:#A9B98A}
+@media(max-width:860px){[data-sablon=fistik] .giris{padding:8px;gap:8px}[data-sablon=fistik] .giris-metin,[data-sablon=fistik] .giris-foto{border-radius:24px}[data-sablon=fistik] .giris-metin{padding:28px 20px}[data-sablon=fistik] .giris-metin h1{font-size:calc(clamp(3.4rem,15.4vw,5.2rem)*var(--fo))}[data-sablon=fistik] .sadakat,[data-sablon=fistik] .footer,[data-sablon=fistik] .section.tint,[data-sablon=fistik] .page-hero,[data-sablon=fistik] .links{margin:8px;border-radius:24px}}
+@media(max-width:760px){[data-sablon=fistik] #galeri .duvar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}[data-sablon=fistik] .duvar a:nth-child(n){grid-column:auto;aspect-ratio:1/1;border-radius:22px}[data-sablon=fistik] .dizin{padding:16px;border-radius:24px}[data-sablon=fistik] .dizin-liste a{padding:14px 18px;font-size:calc(2.2rem*var(--fo))}}
+@media(max-width:420px){[data-sablon=fistik] .yazi-satir{border-radius:24px}}

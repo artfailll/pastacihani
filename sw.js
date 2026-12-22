@@ -1,4 +1,4 @@
-const VERSION = 'v7';
+const VERSION = 'v8';
 const PAGES = 'pastacihani-pages-' + VERSION;
 const ASSETS = 'pastacihani-assets-' + VERSION;
 const SHELL = ['/', '/site.webmanifest', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/brand-logo.jpeg', '/pwa-install.js'];

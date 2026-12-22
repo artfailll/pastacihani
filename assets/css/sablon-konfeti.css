@@ -1,0 +1,60 @@
+/* KONFETİ — animasyonlu. Şekerleme renkleri; öğeler zıplar, şekerler fareden kaçar. */
+:root[data-sablon=konfeti]{
+  --bg:#fff;--surface:#fff;--surface-2:#E3F1FF;--kart:#fff;--nav-bg:#fff;
+  --ink:#172554;--ink-2:#2D3C6E;--muted:#53618E;--line:#C9D8F2;--line-2:#8FA3CE;
+  --brand:#1D4ED8;--brand-hover:#1739A6;--brand-tint:#E3F1FF;--accent:#FFD43B;
+  --dark:#172554;--on-dark:#fff;--on-dark-muted:#BCC8EA;--serit:#1D4ED8;--bant:#FFD43B;--bant-yazi:#172554;
+  --kirmizi:#E11D48;--pembe:#FF9EBB;--mavi:#7CC4FF;--sari:#FFD43B;
+  --kose:28px;--btn-kose:999px;--h1:clamp(4.4rem,9.4vw,8.4rem);--h2:clamp(3.2rem,6vw,5.4rem);--ba:-.03em;
+  --zipla:cubic-bezier(.34,1.56,.64,1);
+}
+[data-sablon=konfeti] .nav,[data-sablon=konfeti] .nav.scrolled{border-bottom:0}
+[data-sablon=konfeti] .btn,[data-sablon=konfeti] .nav-links a{transition:transform .35s var(--zipla),background .2s,color .2s}
+@media(hover:hover){[data-sablon=konfeti] .btn:hover{transform:translateY(-3px) rotate(-1.5deg)}[data-sablon=konfeti] .nav-links a:hover{transform:translateY(-2px) rotate(-2deg)}}
+[data-sablon=konfeti] .giris{position:relative;background:var(--pembe);border:0;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);overflow:hidden;isolation:isolate}
+[data-sablon=konfeti] .sekerler{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+[data-sablon=konfeti] .giris-metin h1 .sz{display:inline-block;animation:konfeti-dus .7s var(--zipla) both;animation-delay:calc(var(--n)*80ms)}
+@keyframes konfeti-dus{from{opacity:0;transform:translateY(-60px) rotate(-8deg)}to{opacity:1;transform:none}}
+[data-sablon=konfeti] .giris-metin .lead{color:var(--ink)}
+[data-sablon=konfeti] .giris-foto{align-self:center;justify-self:center;width:min(82%,470px);min-height:0;aspect-ratio:1/1;border:12px solid #fff;border-radius:50%;overflow:visible;margin-block:clamp(36px,5vw,64px);animation:konfeti-gir .9s .2s var(--zipla) both,konfeti-salla 6s 1.2s ease-in-out infinite}
+[data-sablon=konfeti] .giris-foto img,[data-sablon=konfeti] .giris-video{border-radius:50%;object-position:50% 46%}
+@keyframes konfeti-gir{from{transform:scale(.3) rotate(-40deg);opacity:0}to{transform:rotate(-3deg);opacity:1}}
+@keyframes konfeti-salla{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg) translateY(-8px)}}
+[data-sablon=konfeti] .giris-foto .kod{left:auto;right:4%;bottom:6%;background:var(--kirmizi);color:#fff;border-radius:99px;padding:10px 16px;transform:rotate(-8deg)}
+[data-sablon=konfeti] .video-dur{border-radius:50%;left:12%;bottom:2%}
+[data-sablon=konfeti] .yazi-satir{border:0}
+[data-sablon=konfeti] .yazi-satir input{padding-left:22px}
+/* eriyen krema: giriş bölümünün altı */
+[data-sablon=konfeti] .damla{display:block;width:100%;height:clamp(40px,6vw,86px);margin-top:-1px;color:var(--pembe);transform-origin:top;animation:konfeti-damla 5s ease-in-out infinite alternate}
+@keyframes konfeti-damla{from{transform:scaleY(.72)}to{transform:scaleY(1.06)}}
+[data-sablon=konfeti] .akan{background:var(--dark);color:#fff;transform:rotate(-1.6deg) scale(1.03);margin-block:18px 26px;font-size:calc(clamp(2.2rem,4.6vw,4rem)*var(--fo));padding:.45em 0}
+[data-sablon=konfeti] .akan span:nth-child(3n+1){color:var(--sari)}[data-sablon=konfeti] .akan span:nth-child(3n+2){color:var(--pembe)}
+[data-sablon=konfeti] .duvar{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 22px;padding:10px}
+[data-sablon=konfeti] .duvar a,[data-sablon=konfeti] .duvar a.buyuk{grid-row:auto;grid-column:auto;aspect-ratio:1/1;border:8px solid #fff;border-radius:26px;overflow:visible;box-shadow:0 6px 0 var(--renk,var(--mavi));background:var(--surface-2);transform:rotate(var(--egim,-2deg));transition:transform .45s var(--zipla),opacity .3s}
+[data-sablon=konfeti] .duvar a img{border-radius:18px}
+[data-sablon=konfeti] .duvar a:nth-child(even){--egim:2.4deg;--renk:var(--sari)}[data-sablon=konfeti] .duvar a:nth-child(3n){--egim:-3.4deg;--renk:var(--pembe)}[data-sablon=konfeti] .duvar a:nth-child(5n){--egim:1.2deg;--renk:var(--kirmizi)}
+@media(hover:hover){[data-sablon=konfeti] .duvar a:hover{transform:rotate(0) scale(1.07);z-index:2}[data-sablon=konfeti] .duvar a:hover img{transform:none}}
+[data-sablon=konfeti] .kod{left:8px;bottom:8px;border-radius:99px}
+[data-sablon=konfeti] .dizin-liste{border:0;display:flex;flex-wrap:wrap;gap:12px}
+[data-sablon=konfeti] .dizin-liste a{border:0;border-radius:99px;padding:16px 28px;align-items:center;line-height:1;background:var(--mavi);transition:transform .4s var(--zipla);font-size:calc(clamp(2rem,3.6vw,3.2rem)*var(--fo));color:var(--ink)}
+[data-sablon=konfeti] .dizin-liste a span{color:inherit}
+[data-sablon=konfeti] .dizin-liste a:nth-child(2n){background:var(--sari)}[data-sablon=konfeti] .dizin-liste a:nth-child(3n){background:var(--pembe)}[data-sablon=konfeti] .dizin-liste a:nth-child(7){background:var(--dark);color:#fff}
+@media(hover:hover){[data-sablon=konfeti] .dizin-liste a:hover{transform:scale(1.06) rotate(-2deg);color:var(--ink)}[data-sablon=konfeti] .dizin-liste a:nth-child(7):hover{color:#fff}}
+[data-sablon=konfeti] .dizin-foto{border-radius:50%;aspect-ratio:1/1}
+[data-sablon=konfeti] .sadakat{border:0}
+[data-sablon=konfeti] .merdiven b{color:var(--ink)}
+[data-sablon=konfeti] .merdiven li:last-child b{color:var(--kirmizi);width:fit-content;animation:konfeti-nabiz 1.8s ease-in-out infinite;transform-origin:left bottom}
+@keyframes konfeti-nabiz{50%{transform:scale(1.08) rotate(-3deg)}}
+[data-sablon=konfeti] .wizard,[data-sablon=konfeti] .teslimat{border:0}
+[data-sablon=konfeti] .hakkinda{align-items:center}
+[data-sablon=konfeti] .page-hero{background:var(--pembe);border:0}
+[data-sablon=konfeti] .page-hero .crumb,[data-sablon=konfeti] .page-hero p{color:var(--ink)}
+.hareketli .gir{transition:clip-path 1s cubic-bezier(.16,1,.3,1),transform .8s var(--zipla,cubic-bezier(.16,1,.3,1)),opacity .4s;transition-delay:calc(var(--n,0)*70ms)}
+[data-sablon=konfeti].hareketli .gir.bekle{opacity:0;transform:translateY(60px) scale(.7) rotate(-10deg)}
+.konfeti-tuval{position:fixed;inset:0;width:100%;height:100%;z-index:500;pointer-events:none}
+.akan{overflow:hidden;white-space:nowrap;font-family:var(--serif);font-stretch:var(--bw);font-weight:var(--bk);line-height:1.1;letter-spacing:var(--ba)}
+.akan > div{display:inline-flex;animation:akan 30s linear infinite;will-change:transform}
+.akan span{padding-right:.7em}
+@keyframes akan{to{transform:translateX(-50%)}}
+@media(max-width:860px){[data-sablon=konfeti] .giris{grid-template-columns:1fr}[data-sablon=konfeti] .giris-foto{order:-1;width:min(74%,340px);max-height:none;margin:26px auto 4px;border-width:9px}[data-sablon=konfeti] .giris-metin{text-align:center;align-items:center;padding:14px var(--gut) 26px}[data-sablon=konfeti] .giris-metin h1{font-size:calc(clamp(3.7rem,16.4vw,5.8rem)*var(--fo))}[data-sablon=konfeti] .yazi-form{width:100%}[data-sablon=konfeti] .giris-linkler{justify-content:center}[data-sablon=konfeti] .duvar{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;padding:4px}[data-sablon=konfeti] .dizin-liste a{padding:13px 20px}}
+@media(max-width:420px){[data-sablon=konfeti] .yazi-satir{border-radius:26px}}

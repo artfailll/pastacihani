@@ -1,6 +1,8 @@
 // Cloudflare Worker giriş noktası.
-// /api/* ve eski /.netlify/functions/* adresleri buraya gelir; geri kalan her şey statik dosyadır.
+// /api/* ve eski /.netlify/functions/* adresleri buraya gelir; sayfalar seçili şablonla gönderilir (gorunum.js);
+// görsel, stil ve betikler doğrudan statik dosyadır (wrangler.jsonc → run_worker_first).
 import { json } from './lib.js';
+import { gorunum, sayfa } from './gorunum.js';
 import {
   adminAuth, aiCaption, instagramArtwork, instagramArtworkStatus,
   instagramPost, instagramPostStatus, realisticCake, realisticCakeStatus
@@ -10,6 +12,7 @@ import {
 const routes = {
   'admin-auth': { handler: adminAuth, limit: 'RL_AUTH' },
   'ai-caption': { handler: aiCaption, limit: 'RL_JOB' },
+  'gorunum': { handler: gorunum, limit: 'RL_STATUS' },
   'instagram-artwork': { handler: instagramArtwork, limit: 'RL_JOB' },
   'instagram-artwork-status': { handler: instagramArtworkStatus, limit: 'RL_STATUS' },
   'instagram-post': { handler: instagramPost, limit: 'RL_HEAVY' },
@@ -29,7 +32,7 @@ export default {
     const url = new URL(request.url);
     const name = routeName(url.pathname);
     const route = name && Object.hasOwn(routes, name) ? routes[name] : null;
-    if (!route) return env.ASSETS.fetch(request);
+    if (!route) return name ? env.ASSETS.fetch(request) : sayfa(request, env);
 
     const limiter = env[route.limit];
     if (limiter) {

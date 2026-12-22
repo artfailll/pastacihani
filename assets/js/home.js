@@ -19,11 +19,45 @@
     var d = document.getElementById("dizin"), foto = document.getElementById("dizinFoto");
     if (!d || !foto) return;
     d.querySelectorAll("a").forEach(function (a) {
+      if (a.dataset.foto) a.style.setProperty("--foto", 'url("' + a.dataset.foto + '")');
       var goster = function () { if (a.dataset.foto) foto.src = a.dataset.foto; };
       a.addEventListener("mouseenter", goster);
       a.addEventListener("focus", goster);
       if (a.dataset.kat && window.cldList) window.cldList(a.dataset.kat).then(function (l) { if (l.length) a.querySelector("span").textContent = l.length + " tasarım"; });
     });
+  })();
+
+  /* ---------- yönetimden yüklenen giriş videosu ---------- */
+  (function video() {
+    var kutu = document.querySelector(".giris-foto[data-video]");
+    if (!kutu) return;
+    var baglanti = navigator.connection || {};
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches || baglanti.saveData) return;
+    window.pcGirisVideosu = function (adres) {
+      var eski = kutu.querySelector("video"), dugme = kutu.querySelector(".video-dur");
+      if (eski) eski.remove();
+      if (dugme) dugme.remove();
+      if (!adres) return;
+      var v = document.createElement("video");
+      v.className = "giris-video"; v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.setAttribute("aria-hidden", "true"); v.preload = "auto"; v.tabIndex = -1;
+      v.style.opacity = 0;                                 /* oynamaya başlayana kadar kapak fotoğrafı görünür */
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "video-dur"; b.hidden = true;
+      var ciz = function () {
+        var d = v.paused;
+        b.setAttribute("aria-label", d ? "Videoyu oynat" : "Videoyu durdur");
+        b.innerHTML = d ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+      };
+      b.addEventListener("click", function () { if (v.paused) v.play().catch(function () {}); else v.pause(); });
+      v.addEventListener("playing", function () { v.style.opacity = ""; b.hidden = false; ciz(); });
+      v.addEventListener("pause", ciz);
+      v.addEventListener("error", function () { v.remove(); b.remove(); });
+      v.src = adres;
+      kutu.append(v, b);
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    };
+    window.pcGirisVideosu(innerWidth < 760 ? kutu.dataset.videoKucuk || kutu.dataset.video : kutu.dataset.video);
   })();
 
   /* ---------- sadakat indirimi penceresi ---------- */

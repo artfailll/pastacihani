@@ -12,7 +12,11 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/.netlify/*"]
+    // Sayfalar Worker'dan geçer (şablon ve yazı tipi eklenir); dosyalar geçmez.
+    "run_worker_first": [
+      "/*", "!/assets/*", "!/*.png", "!/*.jpg", "!/*.jpeg", "!/*.ico", "!/*.txt", "!/*.xml",
+      "!/seo.css", "!/sw.js", "!/pwa-install.js", "!/site.webmanifest"
+    ]
   },
 
   // İş durumları için KV deposu (pastacihani-jobs).

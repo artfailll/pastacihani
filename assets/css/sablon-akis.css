@@ -1,0 +1,49 @@
+/* AKIŞ — animasyonlu. Girişte durmadan akan pasta sütunları, üst üste binen bölümler, eğilen kartlar. */
+:root[data-sablon=akis]{
+  --bg:#fff;--surface:#fff;--surface-2:#EFE6FB;--kart:#fff;--nav-bg:#D9C4F7;
+  --ink:#2C1245;--ink-2:#46305E;--muted:#594571;--line:#DCCDEF;--line-2:#A78FC4;
+  --brand:#6B21C8;--brand-hover:#51149C;--brand-tint:#EFE6FB;--accent:#D9C4F7;
+  --dark:#2C1245;--on-dark:#fff;--on-dark-muted:#C6B4DB;--serit:#2C1245;--bant:#2C1245;--bant-yazi:#D9C4F7;
+  --kose:20px;--btn-kose:10px;--h1:clamp(4.4rem,8.4vw,7rem);--h2:clamp(3.2rem,6vw,5.4rem);--ba:-.045em;
+}
+.ilerleme{position:fixed;left:0;top:0;height:4px;width:100%;transform:scaleX(var(--ilerle,0));transform-origin:left;background:var(--brand);z-index:150;pointer-events:none}
+[data-sablon=akis] .nav,[data-sablon=akis] .nav.scrolled{border-bottom:0}
+[data-sablon=akis] .giris{background:var(--accent);border:0;overflow:hidden}
+[data-sablon=akis] .giris-foto{background:none;min-height:min(86vh,760px)}
+[data-sablon=akis] .giris-metin h1 .sz{display:inline-block;overflow:hidden;vertical-align:top;padding-block:.1em .2em;margin-block:-.1em -.2em;padding-right:.06em;margin-right:-.06em}
+[data-sablon=akis] .giris-metin h1 .sz > i{display:inline-block;font-style:normal;animation:akis-gel .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n)*60ms)}
+@keyframes akis-gel{from{transform:translateX(-105%)}to{transform:none}}
+[data-sablon=akis] .giris-metin .lead{color:var(--ink-2)}
+[data-sablon=akis] .sutunlar{position:absolute;inset:-12% -4% -12% 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;transform:rotate(5deg)}
+[data-sablon=akis] .sutunlar > div{display:flex;flex-direction:column;animation:akis-yukari 38s linear infinite;will-change:transform}
+[data-sablon=akis] .sutunlar > div:nth-child(2){animation-direction:reverse;animation-duration:46s}
+[data-sablon=akis] .sutunlar > div:nth-child(3){animation-duration:32s}
+[data-sablon=akis] .giris-foto .sutunlar img{position:static;height:auto;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;margin-bottom:16px;flex:none}
+@keyframes akis-yukari{to{transform:translateY(-50%)}}
+@media(hover:hover){[data-sablon=akis] .giris-foto:hover .sutunlar > div{animation-play-state:paused}}
+[data-sablon=akis] .giris-foto:has(.sutunlar) > img,[data-sablon=akis] .giris-foto:has(.sutunlar) > .kod{display:none}
+[data-sablon=akis] .giris-foto[data-video]{margin:28px 28px 28px 0;border-radius:24px;overflow:hidden}
+[data-sablon=akis] .duvar{perspective:1100px}
+[data-sablon=akis] .duvar a{border-radius:20px;transform:rotateX(var(--ex,0deg)) rotateY(var(--ey,0deg));transition:transform .25s ease-out,clip-path 1s cubic-bezier(.16,1,.3,1),opacity .6s;transform-style:preserve-3d}
+[data-sablon=akis] .kod{left:12px;bottom:12px;border-radius:8px}
+[data-sablon=akis] .dizin-liste{border-color:var(--ink)}
+[data-sablon=akis] .dizin-liste a{position:relative;isolation:isolate;transition:color .3s;padding-inline:14px;line-height:1.05;overflow:hidden}
+[data-sablon=akis] .dizin-liste a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--brand);transform:scaleY(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+@media(hover:hover){[data-sablon=akis] .dizin-liste a:hover{color:#fff}[data-sablon=akis] .dizin-liste a:hover span{color:#fff}[data-sablon=akis] .dizin-liste a:hover::before{transform:none}}
+[data-sablon=akis] .sadakat{border:0}
+[data-sablon=akis] .h-dalga .hf{display:inline-block;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .4s;transition-delay:calc(var(--n)*18ms)}
+[data-sablon=akis] .h-dalga .kl{display:inline-block;white-space:nowrap}
+[data-sablon=akis].hareketli .h-dalga.bekle .hf{opacity:0;transform:translateY(.7em) rotate(14deg)}
+[data-sablon=akis] .hakkinda,[data-sablon=akis] .arac{align-items:center}
+[data-sablon=akis] .page-hero{background:var(--accent);border:0}
+[data-sablon=akis] .btn{will-change:transform}
+/* üst üste binen bölümler: --yuk bölümün yüksekliği (betik verir) */
+[data-sablon=akis].hareketli #icerik > *{position:relative;background-color:var(--bg)}
+[data-sablon=akis].hareketli #icerik > .giris{background:var(--accent)}[data-sablon=akis].hareketli #icerik > .sadakat{background:var(--bant)}[data-sablon=akis].hareketli #icerik > .tint{background:var(--surface-2)}
+[data-sablon=akis].hareketli #icerik > .yigin{position:sticky;top:min(var(--nav-h),calc(100vh - var(--yuk,100vh)))}
+[data-sablon=akis].hareketli #icerik > .yigin + *{border-radius:36px 36px 0 0}
+.hareketli .gir{transition:clip-path 1.1s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),opacity .6s;transition-delay:calc(var(--n,0)*70ms)}
+[data-sablon=akis].hareketli .gir.bekle{clip-path:inset(0 100% 0 0 round 20px)}
+@media(max-width:860px){[data-sablon=akis] .giris{grid-template-columns:1fr}[data-sablon=akis] .giris-foto{min-height:0;aspect-ratio:1/1;max-height:56svh;overflow:hidden}[data-sablon=akis] .giris-foto[data-video]{margin:14px 14px 0;width:auto}[data-sablon=akis] .sutunlar{gap:10px}[data-sablon=akis] .giris-foto .sutunlar img{margin-bottom:10px;border-radius:12px}[data-sablon=akis] .giris-metin h1{font-size:calc(clamp(3.7rem,16.4vw,5.8rem)*var(--fo))}}
+[data-sablon=akis] #kutlama{padding-top:clamp(48px,6vw,88px)}
+[data-sablon=akis] #kutlama,[data-sablon=akis].hareketli #icerik > #kutlama{background:var(--surface-2)}

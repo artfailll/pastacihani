@@ -59,27 +59,27 @@
 @media(max-width:520px){.page-hero .actions .btn{flex:1 1 100%}}
 
 /* Katalog düzeni */
-.page-hero{border-bottom:2px solid var(--ink)}
-.page-hero h1{font-size:clamp(3rem,6.6vw,5.6rem);margin:14px 0 18px}
+.page-hero{border-bottom:var(--kenar)}
+.page-hero h1{font-size:calc(clamp(3rem,6.6vw,5.6rem) * var(--fo));margin:14px 0 18px}
 .crumb a,.content a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .content a:hover{color:var(--brand)}
-.content h2{font-size:clamp(2.1rem,3.4vw,2.9rem);margin:48px 0 14px;line-height:.95}
-.content h3{font-size:1.65rem}
+.content h2{font-size:calc(clamp(2.1rem,3.4vw,2.9rem) * var(--fo));margin:48px 0 14px;line-height:max(var(--bs),.95)}
+.content h3{font-size:calc(1.65rem * var(--fo))}
 .content strong{font-weight:700}
-.content table{border:2px solid var(--ink)}
+.content table{border:var(--kenar)}
 .content th{font-weight:700}
 .callout{background:var(--accent);border-left:0;color:var(--ink);padding:18px 20px}
-.faq details:first-of-type{border-top:2px solid var(--ink)}
+.faq details:first-of-type{border-top:var(--kenar)}
 .faq details{border-bottom-color:var(--ink)}
 .faq summary{font-weight:700}
 .faq summary::after{color:var(--ink)}
-.side-card{border:2px solid var(--ink)}
-.side-card h2{font-size:2rem}
+.side-card{border:var(--kenar)}
+.side-card h2{font-size:calc(2rem * var(--fo))}
 .side-card li{padding-left:0}
 .side-card li::before{display:none}
-.links h2{font-size:clamp(2rem,3.4vw,2.8rem)}
+.links h2{font-size:calc(clamp(2rem,3.4vw,2.8rem) * var(--fo))}
 .linkgrid{gap:0 24px}
-.linkgrid a{background:none;border:0;border-top:1px solid var(--ink);padding:12px 0;font-weight:600;color:var(--ink)}
+.linkgrid a{background:none;border:0;border-top:var(--kenar-ince);padding:12px 0;font-weight:600;color:var(--ink)}
 .ph-photo{aspect-ratio:1/1}
 .chips{gap:4px 0!important;display:block!important}
 .chips li{display:inline;border:0;background:none;padding:0;font-size:1.05rem}

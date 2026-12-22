@@ -5,116 +5,188 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yönetim · Pastacihanı</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
 <style>
-  :root{--rose:#C25B7C;--rose-deep:#8E3B57;--cream:#FBF6F2;--ink:#2A1E22;--line:#ecd9df;--ok:#1f9d57}
-  *{box-sizing:border-box}
-  body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:linear-gradient(180deg,#fff,var(--cream));color:var(--ink);padding:20px 14px}
-  .wrap{max-width:620px;margin:0 auto}
-  h1{font-size:1.35rem;margin:0 0 6px}
-  .tabs{display:flex;gap:8px;margin:16px 0 18px}
-  .tab{flex:1;text-align:center;padding:11px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:.9rem;cursor:pointer}
-  .tab.on{background:var(--rose);color:#fff;border-color:var(--rose)}
-  label{display:block;font-weight:600;font-size:.85rem;margin:13px 0 6px}
-  select,input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
-  textarea{min-height:54px;resize:vertical}
-  .cnt{font-size:.72rem;color:#b09aa1;text-align:right;margin-top:4px}
-  .btn{margin-top:16px;width:100%;padding:14px;border:0;border-radius:14px;background:var(--rose);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
-  .btn[disabled]{opacity:.6}
-  .btn.sec{background:#fff;color:var(--rose-deep);border:1.5px solid var(--rose)}
-  .drop{margin-top:8px;border:2px dashed var(--line);border-radius:14px;padding:16px;text-align:center;color:#9a8087;background:#fff;font-size:.84rem}
-  .log{margin-top:12px;font-size:.85rem;white-space:pre-wrap;color:var(--rose-deep)}
-  .hint{font-size:.76rem;color:#9a8087;margin-top:6px}
-  .gate{max-width:340px;margin:60px auto;text-align:center}
-  .gate .log{min-height:22px}
-  .topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .logout{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--rose-deep);padding:8px 11px;font-weight:650;cursor:pointer}
-  .panel{display:none}.panel.on{display:block}
-  /* yüklenen kartı */
-  .upcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px;display:flex;flex-direction:column;gap:12px}
-  .upcard-top{display:flex;gap:12px}
-  .upcard img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex:0 0 auto}
-  .upcard .body{flex:1;min-width:0}
-  .upcard .cap{font-size:.78rem;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:8px;white-space:pre-wrap;max-height:96px;overflow:auto}
-  .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-  .mini{font-size:.78rem;font-weight:600;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;text-decoration:none;color:var(--ink)}
-  .mini.ig{background:#E1306C;color:#fff;border-color:#E1306C}
-  .mini.del{background:#fff;color:#c0392b;border-color:#e7c3bd}
-  .mini.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
-
-  /* Video Önizleme Modalı */
-  .vprev{margin-top:8px;padding:12px;border-radius:14px;background:#231117;color:#FFF8EF;display:none;text-align:center}
-  .vprev.on{display:block}
-  .vprev video{width:100%;max-height:360px;border-radius:10px;background:#000;margin-top:8px;object-fit:contain}
-  .vprev .vtitle{font-size:.85rem;font-weight:700;color:#F4D99E;display:flex;align-items:center;justify-content:center;gap:6px}
-  .vprev .pubbtn{margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#DDB977,#F4D99E);color:#231117;font-weight:800;font-size:.95rem;cursor:pointer}
-
-  /* yönet listesi */
-  .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-  .mcell{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
-  .mcell img{width:100%;aspect-ratio:1;object-fit:cover}
-  .mcell .meta{padding:6px 8px;font-size:.7rem}
-  .mcell .meta b{color:var(--rose-deep)}
-  .mcell .x{position:absolute;top:6px;right:6px;background:rgba(192,57,43,.92);color:#fff;border:0;width:26px;height:26px;border-radius:50%;font-size:14px;cursor:pointer}
-  #app{display:none}
+@font-face{font-family:'Onest';font-weight:100 900;font-display:swap;src:url(/assets/fonts/y-onest-ext.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:'Onest';font-weight:100 900;font-display:swap;src:url(/assets/fonts/y-onest.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:400 900;font-display:swap;src:url(/assets/fonts/sofia-condensed-ext-v2.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:400 900;font-display:swap;src:url(/assets/fonts/sofia-condensed-v2.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--ink:#17181A;--gri:#5F646B;--cizgi:#DCDFE3;--cizgi2:#AEB4BC;--zemin:#F3F4F6;--kart:#fff;--vurgu:#167A46;--vurgu2:#0F5E35;--secim:#E4F3EA;--hata:#B42318;--kose:12px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.55 Onest,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--zemin);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.015em}h1{font-size:1.6rem}h2{font-size:1.15rem}h3{font-size:1rem}p{margin:0}
+:focus-visible{outline:3px solid #2F6FED;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:1px solid var(--vurgu);border-radius:10px;background:var(--vurgu);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:var(--vurgu2);border-color:var(--vurgu2)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--ink);border-color:var(--cizgi2)}.btn.sec:hover{background:var(--zemin)}
+.btn.sil{background:#fff;color:var(--hata);border-color:#E3B5B0}
+label{display:block;font-weight:600;font-size:.94rem;margin:0 0 6px}
+.alan{margin-bottom:18px}.iki{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+select,input[type=text],input[type=password],input[type=file],textarea{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--cizgi2);border-radius:10px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+.not{font-size:.88rem;color:var(--gri)}.cnt{font-size:.82rem;color:var(--gri);text-align:right;margin-top:4px}
+.log{font-size:.94rem;color:var(--ink);min-height:1.5em;white-space:pre-wrap}.log.hata{color:var(--hata);font-weight:600}
+.onay{display:flex;align-items:center;gap:10px;font-weight:500;cursor:pointer;margin:0}.onay input{width:20px;height:20px;accent-color:var(--vurgu);flex:none}
+/* giriş */
+.gate{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px}
+.gate form{width:min(380px,100%);background:#fff;border:1px solid var(--cizgi);border-radius:16px;padding:32px 28px;display:grid;gap:16px}
+.gate img{width:56px;height:56px}.gate .log{color:var(--hata)}
+/* iskelet */
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.yan{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--cizgi);padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.marka{display:flex;align-items:center;gap:10px;font-weight:700;padding:0 8px 18px}.marka img{width:38px;height:38px}.marka img,.gate img{border-radius:50%}
+.yan nav{display:grid;gap:4px}
+.yan button,.yan a{display:flex;align-items:center;min-height:46px;padding:0 14px;border:0;border-radius:10px;background:none;font-weight:500;cursor:pointer;text-decoration:none;color:var(--ink);text-align:left;width:100%}
+.yan button:hover,.yan a:hover{background:var(--zemin)}.yan button[aria-current=page]{background:var(--ink);color:#fff}
+.yan .alt{margin-top:auto;display:grid;gap:4px}
+.govde{padding:30px clamp(18px,3vw,40px) 120px;min-width:0}
+.bas{margin-bottom:24px}.bas p{color:var(--gri);margin-top:6px;max-width:64ch}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:var(--kose);padding:22px;margin-bottom:20px}
+.kart>h2+p{color:var(--gri);margin:4px 0 18px;font-size:.94rem}.kart>h2:only-of-type{margin-bottom:4px}
+/* görünüm */
+.gor{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,480px);gap:22px;align-items:start}
+.grup{font-size:.92rem;font-weight:600;color:var(--gri);margin:22px 0 10px}.grup:first-child{margin-top:0}
+.sablonlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.sab{position:relative;display:block;margin:0;cursor:pointer;font-weight:400}
+.sab input,.yz input{position:absolute;opacity:0;width:1px;height:1px}
+.sab .ic{display:block;height:100%;border:1px solid var(--cizgi);border-radius:var(--kose);overflow:hidden;background:#fff}
+.sab img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-bottom:1px solid var(--cizgi)}
+.sab .yz2{display:block;padding:12px 14px 14px}.sab b{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+.sab small{display:block;color:var(--gri);font-size:.86rem;line-height:1.45;margin-top:4px}
+.rozet{font-size:.76rem;font-weight:600;background:var(--secim);color:var(--vurgu2);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.sab:hover .ic,.yz:hover .ic{border-color:var(--cizgi2)}
+.sab input:checked+.ic,.yz input:checked+.ic{border-color:var(--vurgu);box-shadow:0 0 0 2px var(--vurgu)}
+.sab input:focus-visible+.ic,.yz input:focus-visible+.ic{outline:3px solid #2F6FED;outline-offset:4px}
+.yazilar{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.yz{position:relative;display:block;margin:0;cursor:pointer;font-weight:400}
+.yz .ic{display:flex;flex-direction:column;height:100%;border:1px solid var(--cizgi);border-radius:var(--kose);padding:12px 14px;background:#fff}
+.yz .or{font-size:1.5rem;line-height:1.25;min-height:2.5em;display:flex;align-items:center;overflow-wrap:anywhere}
+.yz small{color:var(--gri);font-size:.84rem;margin-top:6px}
+/* önizleme */
+.on{position:sticky;top:20px}.on .kart{padding:14px;margin:0}
+.onbas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.sec2{display:inline-flex;border:1px solid var(--cizgi2);border-radius:10px;overflow:hidden}.sec2 button{border:0;background:#fff;min-height:40px;padding:0 14px;cursor:pointer;font-weight:500;font-size:.92rem}.sec2 button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pen{position:relative;overflow:hidden;border:1px solid var(--cizgi);border-radius:10px;background:#fff;height:min(64vh,620px)}
+.pen iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.pen .bekle{position:absolute;inset:0;display:grid;place-items:center;background:#fff;color:var(--gri);z-index:2}
+.on .not{margin-top:10px}.on a{color:var(--ink)}
+/* video */
+.birak{border:1.5px dashed var(--cizgi2);border-radius:var(--kose);padding:26px 18px;text-align:center;background:#FAFBFC}.birak.ust{border-color:var(--vurgu);background:var(--secim)}
+.birak p{color:var(--gri);font-size:.92rem;margin-top:10px}
+.vid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}.vid video{width:100%;max-height:300px;border-radius:10px;background:#000;display:block}
+.vid .dg{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+progress{width:100%;height:12px;accent-color:var(--vurgu);display:block;margin:14px 0 6px}
+/* kaydet çubuğu */
+.kaydet{position:fixed;left:232px;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--cizgi);padding:14px clamp(18px,3vw,40px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kaydet .log{flex:1 1 240px;min-height:0}#gorBtn{display:none}
+/* yükleme ve liste */
+.dar{max-width:760px}
+.upcard{border:1px solid var(--cizgi);border-radius:var(--kose);padding:14px;margin-top:14px;background:#fff}
+.upcard-top{display:flex;gap:14px}.upcard img{width:96px;height:96px;object-fit:cover;border-radius:10px;flex:none}.upcard .body{flex:1;min-width:0}
+.cap{font-size:.88rem;background:var(--zemin);border-radius:8px;padding:10px;white-space:pre-wrap;max-height:130px;overflow:auto}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mini{font-size:.9rem;font-weight:600;min-height:42px;padding:0 14px;border-radius:9px;border:1px solid var(--cizgi2);background:#fff;cursor:pointer}.mini.ig{background:var(--ink);color:#fff;border-color:var(--ink)}.mini.del{color:var(--hata);border-color:#E3B5B0}.mini.ok{background:var(--secim);color:var(--vurgu2);border-color:var(--vurgu)}.mini[disabled]{opacity:.6}
+.vprev{display:none;margin-top:14px;padding:14px;border-radius:10px;background:var(--zemin)}.vprev.on{display:block;position:static}.vprev video{width:100%;max-height:380px;background:#000;border-radius:10px;margin:10px 0}.vtitle{font-weight:600}
+.pubbtn{width:100%;min-height:46px;border:0;border-radius:10px;background:var(--vurgu);color:#fff;font-weight:600;cursor:pointer}.pubbtn[disabled]{opacity:.6}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.mcell{border:1px solid var(--cizgi);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}.mcell img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.mcell .meta{padding:8px 10px;font-size:.84rem;color:var(--gri);flex:1;overflow-wrap:anywhere}.mcell .meta b{display:block;color:var(--ink)}
+.mcell .x{border:0;border-top:1px solid var(--cizgi);background:#fff;color:var(--hata);min-height:42px;font-weight:600;font-size:.88rem;cursor:pointer}.mcell .x:hover{background:#FDF1F0}
+@media(max-width:1180px){#gorBtn{display:inline-flex}.gor{grid-template-columns:minmax(0,1fr)}.on{position:static;order:-1}.pen{height:min(56vh,460px)}}
+@media(max-width:820px){
+.app{display:block}.yan{position:sticky;top:0;z-index:30;height:auto;border-right:0;border-bottom:1px solid var(--cizgi);padding:10px 14px;gap:8px}
+.marka{padding:0;font-size:.98rem}.marka img{width:32px;height:32px}.yan .alt{position:absolute;right:14px;top:8px;margin:0;display:flex;gap:4px}.yan .alt a,.yan .alt button{width:auto;min-height:40px;padding:0 10px;font-size:.92rem}
+.yan nav{grid-template-columns:1fr 1.3fr 1.05fr;gap:6px}.yan nav button{justify-content:center;padding:0 6px;min-height:44px;font-size:.88rem;white-space:nowrap;background:var(--zemin)}
+.govde{padding:20px 14px 150px}.kaydet{left:0;padding:12px 14px}.kaydet .btn{flex:1;padding:0 10px}.kaydet .log{flex-basis:100%}
+.kart{padding:16px}.sablonlar{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sab .yz2{padding:10px}.sab b{flex-wrap:wrap}.sab small{font-size:.82rem}.yazilar{grid-template-columns:repeat(2,minmax(0,1fr))}.yz .or{font-size:1.3rem}
+.iki,.vid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.sab .ic,.yz .ic,.btn{transition:border-color .15s,box-shadow .15s,background .15s}}
 </style>
 </head>
 <body>
 <div class="gate" id="gate">
-  <h1>🔒 Yönetim Girişi</h1>
-  <input type="password" id="pw" placeholder="Şifre" autocomplete="current-password">
-  <button class="btn" onclick="checkPw()">Gir</button>
-  <div class="log" id="gateLog" aria-live="polite"></div>
+  <form id="girisForm">
+    <img src="/brand-logo.jpeg" alt="" width="56" height="56">
+    <h1>Yönetim girişi</h1>
+    <div><label for="pw">Şifre</label><input type="password" id="pw" autocomplete="current-password" required></div>
+    <button class="btn" id="girBtn" type="submit">Giriş yap</button>
+    <div class="log" id="gateLog" aria-live="polite"></div>
+  </form>
 </div>
 
-<div class="wrap" id="app">
-  <div class="topline"><h1>🎂 Galeri & Medya Yönetimi</h1><button class="logout" type="button" id="logout">Çıkış</button></div>
-  <div class="tabs">
-    <div class="tab on" data-t="up" onclick="tab('up')">➕ Yükle</div>
-    <div class="tab" data-t="mng" onclick="tab('mng')">🗂️ Yönet / Sil</div>
-  </div>
+<div class="app" id="app" hidden>
+  <header class="yan">
+    <div class="marka"><img src="/brand-logo.jpeg" alt="" width="38" height="38">Pastacihanı</div>
+    <nav aria-label="Yönetim">
+      <button type="button" data-b="gorunum">Görünüm</button>
+      <button type="button" data-b="yukle">Fotoğraf yükle</button>
+      <button type="button" data-b="fotograflar">Fotoğraflar</button>
+    </nav>
+    <div class="alt"><a href="/" target="_blank" rel="noopener">Siteyi aç</a><button type="button" id="logout">Çıkış</button></div>
+  </header>
 
-  <!-- YÜKLE -->
-  <div class="panel on" id="p-up">
-    <label>Kategori</label>
-    <select id="cat">
-      <option value="dogumgunu">Doğum Günü</option><option value="nisan">Nişan</option>
-      <option value="soz">Söz</option><option value="dugun">Düğün</option>
-      <option value="babyshower">Baby Shower</option><option value="yildonumu">Yıldönümü</option>
-      <option value="diger">Diğer</option>
-    </select>
-    <label>Video Montaj & Edit Stili</label>
-    <select id="montageStyle">
-      <option value="cinematic">🎬 Sinematik Lüks (Işıltılı Çerçeve & Dairesel Logo)</option>
-      <option value="zoom">🔎 Detay Odak & Zoom (Pasta İşçiliği Odaklı)</option>
-      <option value="luxury_gold">✨ Altın Kaplama Lüks Çerçeve</option>
-      <option value="split">📱 Modern Story / Reel Split Kartı</option>
-    </select>
-    <label>Ürün kodu (müşteri bununla arar — örn. DG-001)</label>
-    <input id="code" placeholder="DG-001" maxlength="20">
-    <label>Pazarlama açıklaması (resmin altında + Instagram metni)</label>
-    <textarea id="desc" maxlength="80" placeholder="örn. Pembe çikolatalı, çiçek süslemeli doğum günü pastası"></textarea>
-    <div class="cnt"><span id="cc">0</span>/80</div>
-    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:10px">
-      <input type="checkbox" id="feat" style="width:auto"> ⭐ Galeride öne çıkar (en üstte göster)
-    </label>
-    <label>🎵 Arka Plan Müziği (İsteğe Bağlı - Telefon/Dosyalardan MP3)</label>
-    <input type="file" id="musicFile" accept="audio/*">
-    <label>Fotoğraf(lar)</label>
-    <input type="file" id="file" accept="image/*" multiple>
-    <div class="drop">Birden fazla foto seçersen kod/açıklama hepsine aynı yazılır 📷</div>
-    <button class="btn" id="up">Yükle</button>
-    <div class="log" id="log"></div>
-    <div id="ups"></div>
-  </div>
+  <main class="govde">
+    <!-- GÖRÜNÜM -->
+    <section id="b-gorunum" hidden>
+      <div class="bas"><h1>Görünüm</h1><p id="yayinda">Ayarlar yükleniyor…</p></div>
+      <div class="gor">
+        <div>
+          <div class="kart"><h2>Şablon</h2><p>Yazılarınız, fotoğraflarınız ve sipariş düğmeleri aynı kalır, yalnızca tasarım değişir.</p><div id="sablonlar" role="radiogroup" aria-label="Şablon"></div></div>
+          <div class="kart"><h2>Yazı tipi</h2><p>Bütün sitenin yazısı değişir. Emin değilseniz şablonun kendi yazısını bırakın.</p><div class="yazilar" id="yazilar" role="radiogroup" aria-label="Yazı tipi"></div></div>
+          <div class="kart"><h2>Giriş videosu</h2><p>Ana sayfanın en üstündeki fotoğrafın yerinde sessiz ve tekrar ederek oynar.</p>
+            <div class="vid" id="vVar" hidden>
+              <video id="vOynat" controls muted loop playsinline preload="metadata"></video>
+              <div><label class="onay"><input type="checkbox" id="vAcik"> Videoyu ana sayfada göster</label>
+                <p class="not" style="margin-top:8px">Kapatırsanız fotoğraf geri gelir, video burada kalır.</p>
+                <div class="dg"><button type="button" class="btn sec" id="vDegis">Başka video seç</button><button type="button" class="btn sil" id="vKaldir">Videoyu kaldır</button></div></div>
+            </div>
+            <div class="birak" id="vBirak"><button type="button" class="btn sec" id="vSec">Video seç</button><p>MP4, MOV veya WebM. En fazla 40 MB. İlk 30 saniyesi kullanılır.</p></div>
+            <input type="file" id="vDosya" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" hidden>
+            <progress id="vIler" max="100" value="0" hidden aria-label="Yükleme"></progress>
+            <div class="log" id="vLog" aria-live="polite"></div>
+          </div>
+        </div>
+        <aside class="on"><div class="kart">
+          <div class="onbas"><h2>Önizleme</h2><div class="sec2" role="group" aria-label="Ekran"><button type="button" data-ekran="bilgisayar" aria-pressed="true">Bilgisayar</button><button type="button" data-ekran="telefon" aria-pressed="false">Telefon</button></div></div>
+          <div class="pen" id="pen"><div class="bekle" id="penBekle">Yükleniyor…</div><iframe id="cerceve" title="Site önizlemesi"></iframe></div>
+          <p class="not">Ziyaretçiler bunu siz yayınlayana kadar görmez. <a id="yeniSekme" href="/" target="_blank" rel="noopener">Tam ekranda aç</a></p>
+        </div></aside>
+      </div>
+      <div class="kaydet"><div class="log" id="kLog" aria-live="polite"></div><button type="button" class="btn sec" id="gorBtn">Önizle</button><button type="button" class="btn sec" id="vazgec" disabled>Vazgeç</button><button type="button" class="btn" id="kaydet" disabled>Yayınla</button></div>
+    </section>
 
-  <!-- YÖNET -->
-  <div class="panel" id="p-mng">
-    <p class="hint">Yüklediğin tüm fotoğraflar. Sil butonu son 10 dk içinde yüklenenleri anında siler; eskileri silmek için aşağıdaki Cloudinary butonunu kullan (en güvenlisi).</p>
-    <button class="btn sec" id="loadAll">Fotoğrafları Yükle / Yenile</button>
-    <a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://console.cloudinary.com/console/media_library" target="_blank" rel="noopener">Cloudinary'de Yönet (sil/düzenle) →</a>
-    <div class="log" id="mlog"></div>
-    <div class="mgrid" id="mgrid"></div>
-  </div>
+    <!-- YÜKLE -->
+    <section id="b-yukle" class="dar" hidden>
+      <div class="bas"><h1>Fotoğraf yükle</h1><p>Yüklediğiniz fotoğraflar birkaç dakika içinde galeride görünür.</p></div>
+      <div class="kart">
+        <div class="alan"><label for="file">Fotoğraflar</label><input type="file" id="file" accept="image/*" multiple><p class="not" style="margin-top:6px">Birden fazla seçerseniz kod ve açıklama hepsine aynı yazılır.</p></div>
+        <div class="iki">
+          <div class="alan"><label for="cat">Kategori</label>
+            <select id="cat"><option value="dogumgunu">Doğum günü</option><option value="nisan">Nişan</option><option value="soz">Söz</option><option value="dugun">Düğün</option><option value="babyshower">Baby shower</option><option value="yildonumu">Yıldönümü</option><option value="diger">Diğer</option></select></div>
+          <div class="alan"><label for="code">Ürün kodu</label><input type="text" id="code" placeholder="DG-001" maxlength="20"></div>
+        </div>
+        <div class="alan"><label for="desc">Açıklama</label><textarea id="desc" maxlength="80" placeholder="Pembe çikolatalı, çiçek süslemeli doğum günü pastası"></textarea><div class="cnt"><span id="cc">0</span>/80</div></div>
+        <div class="alan"><label class="onay"><input type="checkbox" id="feat"> Galeride en üstte göster</label></div>
+        <div class="iki">
+          <div class="alan"><label for="montageStyle">Instagram video stili</label>
+            <select id="montageStyle"><option value="cinematic">Sinematik</option><option value="zoom">Yakın çekim</option><option value="luxury_gold">Altın çerçeve</option><option value="split">Hikâye kartı</option></select></div>
+          <div class="alan"><label for="musicFile">Video müziği (isteğe bağlı)</label><input type="file" id="musicFile" accept="audio/*"></div>
+        </div>
+        <button class="btn" type="button" id="up">Fotoğrafları yükle</button>
+        <div class="log" id="log" aria-live="polite" style="margin-top:12px"></div>
+      </div>
+      <div id="ups"></div>
+    </section>
+
+    <!-- FOTOĞRAFLAR -->
+    <section id="b-fotograflar" hidden>
+      <div class="bas"><h1>Fotoğraflar</h1><p>Galerideki bütün fotoğraflar. Silme işlemi Cloudinary hesabınızda yapılır.</p></div>
+      <div class="row"><button class="btn" type="button" id="loadAll">Listeyi yenile</button><a class="btn sec" href="https://console.cloudinary.com/console/media_library" target="_blank" rel="noopener">Cloudinary'yi aç</a></div>
+      <div class="log" id="mlog" aria-live="polite" style="margin-top:14px"></div>
+      <div class="mgrid" id="mgrid"></div>
+    </section>
+  </main>
 </div>
 
 <script>
@@ -129,11 +201,12 @@ const $=id=>document.getElementById(id);
 const TOKEN_KEY='pastacihani_admin_session';
 let adminToken=sessionStorage.getItem(TOKEN_KEY)||'';
 $('desc')&&$('desc').addEventListener('input',e=>$('cc').textContent=e.target.value.length);
-function showApp(){ $('gate').style.display='none';$('app').style.display='block'; }
+function showApp(){ $('gate').hidden=true;$('app').hidden=false;bolum(location.hash.slice(1)||'gorunum'); }
+function oturumBitti(){sessionStorage.removeItem(TOKEN_KEY);adminToken='';$('app').hidden=true;$('gate').hidden=false;$('gateLog').textContent='Oturum süresi doldu, tekrar giriş yapın.';$('pw').focus();}
 function authHeaders(extra){return Object.assign({'Authorization':`Bearer ${adminToken}`},extra||{});}
 async function checkPw(){
   const password=$('pw').value;
-  const btn=$('gate').querySelector('.btn');
+  const btn=$('girBtn');
   btn.disabled=true;$('gateLog').textContent='Giriş yapılıyor…';
   try{
     const r=await fetch('/api/admin-auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
@@ -143,10 +216,8 @@ async function checkPw(){
   }catch(e){$('gateLog').textContent=e.message||'Giriş yapılamadı';}
   finally{btn.disabled=false;}
 }
-$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')checkPw();});
+$('girisForm').addEventListener('submit',e=>{e.preventDefault();checkPw();});
 $('logout').addEventListener('click',()=>{sessionStorage.removeItem(TOKEN_KEY);adminToken='';location.reload();});
-if(adminToken)showApp();
-function tab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$('p-up').classList.toggle('on',t==='up');$('p-mng').classList.toggle('on',t==='mng');}
 
 function hexEncode(s){return Array.from(new TextEncoder().encode(s)).map(b=>b.toString(16).padStart(2,'0')).join('');}
 function hexDecode(h){try{return new TextDecoder().decode(new Uint8Array(h.match(/.{1,2}/g).map(x=>parseInt(x,16))));}catch(e){return"";}}
@@ -226,7 +297,7 @@ $('up').onclick=async()=>{
   const files=$('file').files,cat=$('cat').value,code=$('code').value.trim(),desc=$('desc').value.trim(),feat=$('feat').checked;
   const montageStyle = $('montageStyle').value;
   const musicFile = $('musicFile').files[0];
-  if(!files.length){$('log').textContent='Önce fotoğraf seç.';return;}
+  if(!files.length){$('log').textContent='Önce fotoğraf seçin.';return;}
   $('up').disabled=true;let ok=0;
   let musicUrl = '';
   if (musicFile) {
@@ -251,17 +322,17 @@ function addUpCard(j,cat,desc,montageStyle = 'cinematic',musicUrl = ''){
       <div class="body">
         <div class="cap">${cap.replace(/</g,'&lt;')}</div>
         <div class="row">
-          <button class="mini aibtn">🤖 Hikâyeli Açıklama Yaz</button>
-          <button class="mini" data-cap="1">📋 Kopyala</button>
-          <button class="mini ig">🎬 Video Önizle & Paylaş</button>
-          ${j.delete_token?`<button class="mini del" data-tok="${j.delete_token}">🗑 Sil</button>`:''}
+          <button class="mini aibtn">Hikâyeli açıklama yaz</button>
+          <button class="mini" data-cap="1">Metni kopyala</button>
+          <button class="mini ig">Video hazırla ve paylaş</button>
+          ${j.delete_token?`<button class="mini del" data-tok="${j.delete_token}">Sil</button>`:''}
         </div>
       </div>
     </div>
     <div class="vprev">
-      <div class="vtitle">🎬 Video Önizleme Player (${montageStyle.toUpperCase()})</div>
+      <div class="vtitle">Video önizleme</div>
       <video controls playsinline preload="metadata"></video>
-      <button class="pubbtn" type="button">🚀 Önizleme Tamam, Instagram'a Gönder (Reel + Story)</button>
+      <button class="pubbtn" type="button">Instagram'a gönder (Reel ve hikâye)</button>
     </div>`;
 
   let curCap=cap;
@@ -282,7 +353,7 @@ function addUpCard(j,cat,desc,montageStyle = 'cinematic',musicUrl = ''){
       const r=await fetch('/api/ai-caption',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({imageUrl:j.secure_url,category:cat})});
       const d=await r.json();
       if(d.caption){curCap=d.caption;capBox.textContent=d.caption;aiCaptionReady=true;aiButton.textContent='✓ Hikâye Hazır';aiButton.classList.add('ok');return true;}
-      if(r.status===401){sessionStorage.removeItem(TOKEN_KEY);location.reload();return false;}
+      if(r.status===401){oturumBitti();return false;}
     }catch(err){}
     aiButton.textContent='Tekrar Dene';aiButton.disabled=false;return false;
   }
@@ -325,13 +396,16 @@ $('loadAll').onclick=async()=>{
     if(!res.ok)throw 0;
     const items=((await res.json()).resources||[]).sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
     if(!items.length){$('mlog').textContent='Henüz fotoğraf yok.';return;}
-    $('mlog').textContent=items.length+' fotoğraf:';
+    $('mlog').textContent=items.length+' fotoğraf';
     items.forEach(r=>{
       const {code,desc}=parseMeta(r.public_id);
       const cell=document.createElement('div');cell.className='mcell';
       const u=`https://res.cloudinary.com/${CLOUD_NAME}/image/upload/w_300,c_fill/v${r.version}/${r.public_id}.${r.format}`;
-      cell.innerHTML=`<img src="${u}" alt=""><div class="meta">${code?`<b>${code}</b><br>`:''}${desc||''}</div><button class="x" title="Cloudinary'de sil">×</button>`;
-      cell.querySelector('.x').onclick=()=>{alert('Bu fotoğrafı silmek için açılan Cloudinary panelinde arama kutusuna kodu/adı yazıp fotoğrafı seç ve sil.');window.open('https://console.cloudinary.com/console/media_library','_blank');};
+      const im=new Image();im.src=u;im.alt='';im.loading='lazy';
+      const mt=document.createElement('div');mt.className='meta';const bb=document.createElement('b');bb.textContent=code||'Kodsuz';mt.append(bb,document.createTextNode(desc||''));
+      const x=document.createElement('button');x.type='button';x.className='x';x.textContent='Sil';x.setAttribute('aria-label',(code||'Fotoğraf')+' sil');
+      cell.append(im,mt,x);
+      x.onclick=()=>{$('mlog').textContent=`Silmek için açılan Cloudinary sayfasında arama kutusuna "${code||r.public_id.split('/').pop()}" yazın, fotoğrafı seçip silin.`;window.open('https://console.cloudinary.com/console/media_library','_blank','noopener');};
       $('mgrid').appendChild(cell);
     });
   }catch(e){$('mlog').textContent='Liste alınamadı. Cloudinary Security → "Resource list" açık mı?';}
@@ -368,13 +442,182 @@ async function postToInstagram(btn, imageUrl, cap, cat, montageStyle = 'cinemati
   try{
     const res=await fetch('/api/instagram-post',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({imageUrl,caption:cap,category:cat,montageStyle,musicUrl})});
     const d=await res.json();
-    if(res.status===401){sessionStorage.removeItem(TOKEN_KEY);location.reload();return;}
+    if(res.status===401){oturumBitti();return;}
     if(!res.ok||!d.jobId)throw new Error(d.error||'Paylaşım başlatılamadı');
     btn.textContent='Instagram Reel\'i işliyor…';
     await waitForInstagramJob(d.jobId);
     btn.textContent='✓ Reel + Story Yayınlandı!';btn.classList.add('ok');
   }catch(e){btn.textContent='Hata: '+(e.message||'Bağlantı hatası');btn.disabled=false;console.error(e);}
 }
+
+/* ───────────── Bölümler ───────────── */
+const BOLUM=['gorunum','yukle','fotograflar'];
+function bolum(ad){
+  if(!BOLUM.includes(ad))ad='gorunum';
+  BOLUM.forEach(b=>{$('b-'+b).hidden=b!==ad;});
+  document.querySelectorAll('.yan [data-b]').forEach(x=>{if(x.dataset.b===ad)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});
+  if(location.hash.slice(1)!==ad)history.replaceState(null,'','#'+ad);
+  scrollTo(0,0);
+  if(ad==='gorunum'){if(!G.hazir)gorunumYukle();else penAyarla();}
+  if(ad==='fotograflar'&&!$('mgrid').children.length)$('loadAll').click();
+}
+document.querySelectorAll('.yan [data-b]').forEach(x=>x.onclick=()=>bolum(x.dataset.b));
+addEventListener('hashchange',()=>{if(adminToken)bolum(location.hash.slice(1));});
+
+/* ───────────── Görünüm: şablon, yazı, video ───────────── */
+const G={hazir:false,yayin:null,taslak:null,sablonlar:[],yazilar:[],ekran:'bilgisayar',mesgul:false};
+const SON='pastacihani_son_gorunum';
+const ayni=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const kopya=a=>JSON.parse(JSON.stringify(a));
+const yaz=(id,metin,hata)=>{$(id).textContent=metin;$(id).classList.toggle('hata',Boolean(hata));};
+
+async function api(govde){
+  let r;
+  try{r=await fetch('/api/gorunum',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify(govde)});}
+  catch(e){throw new Error('Bağlantı kurulamadı. İnterneti kontrol edip tekrar deneyin.');}
+  const d=await r.json().catch(()=>({}));
+  if(r.status===401){oturumBitti();throw new Error('Oturum süresi doldu.');}
+  if(r.status===429)throw new Error('Çok hızlı denendi. Bir dakika sonra tekrar deneyin.');
+  if(!r.ok)throw new Error(d.error||'İşlem tamamlanamadı.');
+  return d;
+}
+
+async function gorunumYukle(){
+  try{
+    const d=await api({islem:'oku'});
+    G.sablonlar=d.sablonlar;G.yazilar=d.yazilar;G.yayin=d.ayar;
+    /* yayınlanan ayarın her yere ulaşması 1 dakika sürebilir; az önce kaydedilen esas alınır */
+    try{const s=JSON.parse(sessionStorage.getItem(SON)||'null');if(s&&Date.now()-s.zaman<120000)G.yayin=s.ayar;}catch(e){}
+    G.taslak=kopya(G.yayin);G.hazir=true;
+    kartlar();videoGoster();yenile(true);
+  }catch(e){yaz('yayinda',e.message,true);}
+}
+
+function sec(ad,deger,icerik,sinif){
+  const l=document.createElement('label');l.className=sinif;
+  const i=document.createElement('input');i.type='radio';i.name=ad;i.value=deger;
+  const k=document.createElement('span');k.className='ic';k.append(...icerik);l.append(i,k);return l;
+}
+const el=(t,c,m)=>{const e=document.createElement(t);if(c)e.className=c;if(m!=null)e.textContent=m;return e;};
+
+function kartlar(){
+  const kap=$('sablonlar');kap.replaceChildren();
+  [...new Set(G.sablonlar.map(s=>s.grup))].forEach(g=>{
+    kap.append(el('h3','grup',g));const iz=el('div','sablonlar');
+    G.sablonlar.filter(s=>s.grup===g).forEach(s=>{
+      const im=new Image(640,400);im.src='/assets/img/sablon-'+s.id+'.webp';im.alt='';im.loading='lazy';
+      const y=el('span','yz2'),b=el('b','',s.ad);b.dataset.rozet=s.id;y.append(b,el('small','',s.aciklama));
+      iz.append(sec('sablon',s.id,[im,y],'sab'));
+    });
+    kap.append(iz);
+  });
+  kap.onchange=e=>{G.taslak.sablon=e.target.value;yenile(true);};
+  const yk=$('yazilar');yk.replaceChildren();
+  const ilk=el('span','or','Şablonun kendi yazısı');
+  yk.append(sec('yazi','sablon',[ilk,el('small','','')],'yz'));
+  G.yazilar.forEach(y=>{
+    if(y.id!=='sofia'){const k=document.createElement('link');k.rel='stylesheet';k.href='/assets/css/yazi-'+y.id+'.css';document.head.append(k);}
+    const o=el('span','or','Nice mutlu yıllara');o.style.fontFamily='"'+y.aile+'",sans-serif';o.style.fontWeight=y.kalin;if(y.genis)o.style.fontStretch=y.genis;if(y.id==='sofia')o.style.fontSize='2rem';
+    yk.append(sec('yazi',y.id,[o,el('small','',y.ad+' · '+y.aciklama)],'yz'));
+  });
+  yk.onchange=e=>{G.taslak.yazi=e.target.value;yenile(true);};
+}
+
+function yenile(cerceve){
+  const s=G.sablonlar.find(x=>x.id===G.taslak.sablon),ys=G.sablonlar.find(x=>x.id===G.yayin.sablon),ad=i=>(G.yazilar.find(x=>x.id===i)||{}).ad;
+  document.querySelectorAll('input[name=sablon]').forEach(i=>{i.checked=i.value===G.taslak.sablon;});
+  document.querySelectorAll('input[name=yazi]').forEach(i=>{i.checked=i.value===G.taslak.yazi;});
+  document.querySelector('input[name=yazi][value=sablon]').nextSibling.querySelector('small').textContent=s.ad+' için '+ad(s.yazi);
+  document.querySelectorAll('[data-rozet]').forEach(b=>{const r=b.querySelector('.rozet');if(r)r.remove();if(b.dataset.rozet===G.yayin.sablon)b.append(el('span','rozet','Yayında'));});
+  const v=G.yayin.video;
+  yaz('yayinda','Yayında olan: '+ys.ad+' şablonu, '+ad(G.yayin.yazi==='sablon'?ys.yazi:G.yayin.yazi)+' yazı tipi, '+(v&&v.acik?'giriş videosu açık.':'giriş videosu yok.'));
+  const degisti=!ayni(G.yayin,G.taslak);
+  $('kaydet').disabled=$('vazgec').disabled=!degisti||G.mesgul;
+  if(!G.mesgul)yaz('kLog',degisti?'Yayınlanmamış değişiklikler var.':($('kLog').dataset.son||'Değişiklik yok.'));
+  if(cerceve)onizle();
+}
+
+function onizle(){
+  const a='/?sablon='+G.taslak.sablon+'&yazi='+G.taslak.yazi;
+  try{localStorage.setItem('pc_promo_seen',String(Date.now()));}catch(e){}
+  $('yeniSekme').href=a;$('penBekle').hidden=false;$('cerceve').src=a;penAyarla();
+}
+$('cerceve').addEventListener('load',()=>{$('penBekle').hidden=true;});
+function penAyarla(){
+  const p=$('pen'),c=$('cerceve'),tel=G.ekran==='telefon',g=tel?390:1280,yer=p.clientWidth;if(!yer)return;
+  const o=tel?Math.min(1,yer/g,p.clientHeight/760):yer/g;
+  c.style.width=g+'px';c.style.height=Math.ceil(p.clientHeight/o)+'px';c.style.transform='scale('+o+')';c.style.left=Math.max(0,(yer-g*o)/2)+'px';
+}
+addEventListener('resize',penAyarla);
+document.querySelectorAll('[data-ekran]').forEach(b=>b.onclick=()=>{G.ekran=b.dataset.ekran;document.querySelectorAll('[data-ekran]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));penAyarla();});
+
+$('gorBtn').onclick=()=>document.querySelector('.on').scrollIntoView({block:'center'});
+if(innerWidth<820)document.querySelector('[data-ekran=telefon]').click();
+$('vazgec').onclick=()=>{G.taslak=kopya(G.yayin);videoGoster();yaz('vLog','');yenile(true);};
+$('kaydet').onclick=async()=>{
+  G.mesgul=true;$('kaydet').disabled=$('vazgec').disabled=true;yaz('kLog','Yayınlanıyor…');
+  try{
+    const d=await api({islem:'kaydet',ayar:G.taslak});
+    G.yayin=d.ayar;G.taslak=kopya(d.ayar);
+    try{sessionStorage.setItem(SON,JSON.stringify({ayar:d.ayar,zaman:Date.now()}));}catch(e){}
+    G.mesgul=false;$('kLog').dataset.son='Yayınlandı. Ziyaretçiler yaklaşık 1 dakika içinde görür.';
+    yenile(false);
+  }catch(e){G.mesgul=false;yenile(false);yaz('kLog',e.message,true);}
+};
+addEventListener('beforeunload',e=>{if(G.hazir&&adminToken&&!ayni(G.yayin,G.taslak))e.preventDefault();});
+
+/* Giriş videosu */
+const EN_COK=40*1024*1024;
+async function videoGoster(){
+  const v=G.taslak.video;$('vVar').hidden=!v;$('vBirak').hidden=Boolean(v);
+  if(!v){$('vOynat').removeAttribute('src');$('vOynat').load();return;}
+  $('vAcik').checked=v.acik;
+  try{const d=await api({islem:'video',video:v});if($('vOynat').getAttribute('src')!==d.adresler.kucuk){$('vOynat').poster=d.adresler.kapak;$('vOynat').src=d.adresler.kucuk;}}catch(e){yaz('vLog',e.message,true);}
+}
+$('vSec').onclick=$('vDegis').onclick=()=>$('vDosya').click();
+$('vDosya').onchange=()=>{const f=$('vDosya').files[0];$('vDosya').value='';if(f)videoYukle(f);};
+$('vAcik').onchange=()=>{G.taslak.video.acik=$('vAcik').checked;yenile(false);};
+$('vKaldir').onclick=()=>{G.taslak.video=null;videoGoster();yaz('vLog','Video kaldırılacak. Onaylamak için Yayınla düğmesine basın.');yenile(false);};
+['dragover','dragenter'].forEach(o=>$('vBirak').addEventListener(o,e=>{e.preventDefault();$('vBirak').classList.add('ust');}));
+['dragleave','drop'].forEach(o=>$('vBirak').addEventListener(o,e=>{e.preventDefault();$('vBirak').classList.remove('ust');}));
+$('vBirak').addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)videoYukle(f);});
+
+function gonder(dosya,tam){
+  return new Promise((ok,red)=>{
+    const fd=new FormData();fd.append('file',dosya);fd.append('upload_preset',UPLOAD_PRESET);fd.append('tags','site-video');
+    if(tam)fd.append('public_id','giris_'+Date.now());
+    const x=new XMLHttpRequest();x.open('POST','https://api.cloudinary.com/v1_1/'+CLOUD_NAME+'/video/upload');x.responseType='json';
+    x.upload.onprogress=e=>{if(e.lengthComputable){const y=Math.round(e.loaded/e.total*100);$('vIler').value=y;yaz('vLog',y<100?'Yükleniyor… %'+y:'Yüklendi, video işleniyor…');}};
+    x.onload=()=>{const j=x.response||{};if(j.public_id&&j.version)ok(j);else{const h=new Error((j.error&&j.error.message)||'Video yüklenemedi.');h.sunucu=true;red(h);}};
+    x.onerror=()=>red(new Error('Yükleme yarıda kesildi. İnterneti kontrol edip tekrar deneyin.'));
+    x.send(fd);
+  });
+}
+function oynarMi(adres){
+  return new Promise((ok,red)=>{const v=document.createElement('video');v.muted=true;v.preload='auto';const z=setTimeout(()=>son(red),60000);
+    function son(f){clearTimeout(z);v.removeAttribute('src');v.load();f();}
+    v.addEventListener('canplay',()=>son(ok),{once:true});v.addEventListener('error',()=>son(red),{once:true});v.src=adres;});
+}
+async function videoYukle(f){
+  if(!/\.(mp4|mov|webm|m4v)$/i.test(f.name)&&!/^video\//.test(f.type)){yaz('vLog','Bu bir video dosyası değil. MP4, MOV veya WebM seçin.',true);return;}
+  if(f.size>EN_COK){yaz('vLog','Video '+Math.ceil(f.size/1048576)+' MB. En fazla 40 MB olabilir; videoyu kısaltıp tekrar deneyin.',true);return;}
+  if(!f.size){yaz('vLog','Dosya boş görünüyor.',true);return;}
+  $('vSec').disabled=$('vDegis').disabled=$('vKaldir').disabled=true;$('vIler').hidden=false;$('vIler').value=0;yaz('vLog','Yükleniyor…');
+  try{
+    let j;
+    try{j=await gonder(f,true);}catch(h){if(!h.sunucu)throw h;j=await gonder(f,false);}
+    const video={id:j.public_id,surum:j.version,acik:true};
+    const d=await api({islem:'video',video});
+    /* iki boyut da hazır olmadan yayınlanamaz: ziyaretçi yarım video görmez */
+    let hazir=false;
+    for(let i=0;i<4&&!hazir;i++){try{await Promise.all([oynarMi(d.adresler.kucuk),oynarMi(d.adresler.buyuk)]);hazir=true;}catch(e){await new Promise(r=>setTimeout(r,4000));}}
+    if(!hazir)throw new Error('Video işlenemedi. Daha kısa bir videoyla veya MP4 olarak tekrar deneyin.');
+    G.taslak.video=d.video;await videoGoster();yaz('vLog','Video hazır. Sitede görünmesi için Yayınla düğmesine basın.');yenile(false);
+  }catch(e){yaz('vLog',e.message,true);}
+  finally{$('vSec').disabled=$('vDegis').disabled=$('vKaldir').disabled=false;$('vIler').hidden=true;}
+}
+
+if(adminToken)showApp();
 </script>
 </body>
 </html>

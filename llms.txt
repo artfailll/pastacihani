@@ -1,32 +1,35 @@
 # Pastacihanı
 
-> Pastacihanı, İstanbul Silivri'de 2022'den beri el yapımı, siparişe özel butik pasta hazırlayan bir pasta atölyesidir. Doğum günü, nişan, söz, düğün, baby shower ve yıldönümü pastaları; 3D tasarım aracı veya WhatsApp ile sipariş; Silivri'nin tüm mahalle ve köylerine (merkeze elden, çevre bölgelere kurye ile) ve Bayrampaşa'ya elden teslimat.
+> Pastacihanı, 2022'den beri siparişe özel, el yapımı pasta hazırlayan bir butik pasta atölyesidir. Doğum günü, nişan, söz, düğün, baby shower ve yıldönümü pastaları ile şirketler için logolu pasta yapar. Sipariş WhatsApp'tan ya da 3D tasarım aracından verilir.
 
 Önemli bilgiler:
-- Hizmet bölgesi: Silivri ilçesinin tamamı (merkez, Selimpaşa, Kumburgaz, Değirmenköy, Gümüşyaka, Ortaköy, Çanta ve köyler) ve Bayrampaşa ilçesinin tamamı (elden teslim).
-- Sipariş: 3D pasta tasarım aracı (https://pastacihani.com/tasarla) veya WhatsApp / telefon: +90 554 810 63 01
-- Sipariş süresi: özel tasarım pastalar için en az 2-3 gün önce; acil talepler WhatsApp'tan değerlendirilir.
-- Özel beslenme: glutensiz, şekersiz ve vegan alternatifler sipariş sırasında belirtilerek hazırlanabilir.
-- Fiyat: sabit liste yoktur; kişi sayısı, kat, kaplama, süsleme ve teslimat bölgesine göre belirlenir.
+- Sipariş: WhatsApp veya telefon +90 554 810 63 01, 3D tasarım aracı https://pastacihani.com/tasarla
+- Sipariş süresi: en az 2-3 gün önceden; logolu ve kalabalık siparişlerde 3-5 gün önceden. Daha yakın tarihler WhatsApp'tan sorulabilir.
+- Teslimat bölgesi: Silivri'nin tüm mahalle ve köyleri ile Bayrampaşa'nın tüm mahalleleri. Silivri merkeze ve Bayrampaşa'ya elden, diğer yerlere kurye ile.
+- Özel beslenme: glutensiz, şekersiz ve vegan pasta yapılır.
+- Fiyat: sabit liste yoktur; kişi sayısı, kat, kaplama, süs ve teslimat adresine göre değişir.
+- İndirim: PASTACIHANIM koduyla 2. siparişte %5, 3. siparişte %10, 4. siparişte %15, 10. siparişte %50.
+- Çalışma saatleri: hafta içi 09:00-20:00, hafta sonu 10:00-18:00
+- Atölye: Silivri, İstanbul
 - Instagram: https://www.instagram.com/pastacihani.online/
 - Dil: Türkçe
 
 ## Ana sayfalar
-- [Ana sayfa](https://pastacihani.com/): Pastacihanı tanıtımı, sipariş sihirbazı, teslimat bölgeleri ve sık sorulan sorular
-- [Silivri pasta teslimatı ve sipariş rehberi](https://pastacihani.com/silivri): Silivri'nin tüm mahalle ve köylerine teslimat, sipariş adımları, SSS
-- [Pasta galerisi](https://pastacihani.com/galeri): El yapımı pasta tasarımları; kategoriye veya ürün koduna göre arama
-- [3D pasta tasarım aracı](https://pastacihani.com/tasarla): Boyut, kaplama, renk, süsleme, yazı ve kat tatlarını seçerek pastayı 3D tasarlama ve WhatsApp'tan gönderme
+- [Anasayfa](https://pastacihani.com/): Örnekler, üç soruda sipariş, teslimat bölgeleri ve sık sorulan sorular
+- [Pasta galerisi](https://pastacihani.com/galeri): Yapılan pastalardan örnekler; türüne veya koduna göre arama
+- [3D pasta tasarım aracı](https://pastacihani.com/tasarla): Boyut, renk, süs, yazı ve kat tatlarını seçip WhatsApp'tan gönderme
 
-## Sipariş rehberleri
-- [Doğum günü pastası](https://pastacihani.com/dogum-gunu-pastasi-silivri): Kişi sayısı, tema ve teslimat planı
-- [Nişan ve söz pastası](https://pastacihani.com/nisan-soz-pastasi-silivri): Masa dekoruna uyumlu tasarım
-- [Düğün pastası](https://pastacihani.com/dugun-pastasi-silivri): Kat, kaplama, süsleme ve teslimat kontrol listesi
-- [Baby shower pastası](https://pastacihani.com/baby-shower-pastasi-silivri): Tema ve renklere göre tasarım
-- [Yıldönümü pastası](https://pastacihani.com/yildonumu-pastasi-silivri): İsim, yıl ve mesajla kişiselleştirme
-- [Kurumsal ve logolu pasta](https://pastacihani.com/kurumsal-pasta-silivri): Şirket, okul ve kurum etkinlikleri için logolu pasta
-- [Pasta fiyatları rehberi](https://pastacihani.com/pasta-fiyatlari-silivri): Fiyatı hangi etkenler belirler
+## Pastalar
+- [Doğum günü pastası](https://pastacihani.com/dogum-gunu-pastasi-silivri)
+- [Nişan ve söz pastası](https://pastacihani.com/nisan-soz-pastasi-silivri)
+- [Düğün pastası](https://pastacihani.com/dugun-pastasi-silivri)
+- [Baby shower pastası](https://pastacihani.com/baby-shower-pastasi-silivri)
+- [Yıldönümü pastası](https://pastacihani.com/yildonumu-pastasi-silivri)
+- [Logolu ve kurumsal pasta](https://pastacihani.com/kurumsal-pasta-silivri)
+- [Butik pasta fiyatları](https://pastacihani.com/pasta-fiyatlari-silivri)
 
 ## Teslimat bölgeleri
+- [Silivri](https://pastacihani.com/silivri)
 - [Selimpaşa](https://pastacihani.com/selimpasa-pasta-siparisi)
 - [Kumburgaz](https://pastacihani.com/kumburgaz-pasta-siparisi)
 - [Değirmenköy](https://pastacihani.com/degirmenkoy-pasta-siparisi)
@@ -34,5 +37,5 @@
 - [Bayrampaşa](https://pastacihani.com/bayrampasa-pasta-siparisi)
 
 ## Optional
-- [Tam metin özet (llms-full.txt)](https://pastacihani.com/llms-full.txt)
+- [Uzun özet](https://pastacihani.com/llms-full.txt)
 - [Site haritası](https://pastacihani.com/sitemap.xml)

@@ -51,7 +51,7 @@
     var banner = document.createElement('aside');
     banner.className = 'pc-install';
     banner.setAttribute('aria-label', 'Pastacihanı uygulamasını yükle');
-    banner.innerHTML = '<button class="pc-x" type="button" aria-label="Kapat">×</button><img src="/apple-touch-icon.png" alt="" width="54" height="54"><div><strong>Pastacihanı cebinde olsun</strong><span>Daha hızlı aç, tasarla ve sipariş ver.</span></div><button class="pc-go" type="button">Uygulamayı Yükle</button>';
+    banner.innerHTML = '<button class="pc-x" type="button" aria-label="Kapat">×</button><img src="/apple-touch-icon.png" alt="" width="54" height="54"><div><strong>Pastacihanı uygulaması</strong><span>Telefonunuza ekleyin, tek dokunuşla açın.</span></div><button class="pc-go" type="button">Uygulamayı Yükle</button>';
     document.body.appendChild(banner);
     requestAnimationFrame(function () { banner.classList.add('on'); });
     banner.querySelector('.pc-x').addEventListener('click', function () { rememberDismiss(); banner.remove(); });

@@ -138,7 +138,7 @@
       soon.innerHTML = `
         <div class="ps-mark">+</div>
         <h4>Yeni tasarımlar ekleniyor</h4>
-        <p>Bu koleksiyona özenle hazırlanmış yeni pastalar yakında eklenecek. Aklınızdaki tasarımı hemen birlikte oluşturalım.</p>
+        <p>Bu bölüme yakında yeni pastalar ekleyeceğiz. Aklınızdaki pastayı WhatsApp'tan yazabilirsiniz.</p>
         <a class="order-btn" target="_blank" rel="noopener" href="${waURL(cat.waIntro)}">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.3-.9-2.8-1.2-4.5-4.1-4.6-4.3-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.5c-.2.2-.3.3-.1.6.5.8 1 1.3 1.7 1.8.2.1.4.1.5 0l.7-.8c.2-.2.3-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.9-.1 1.6Z"/></svg>
           Tasarımını Anlat
@@ -373,7 +373,7 @@
           x.fillText(v, cx, cy + 40);
         });
         x.textAlign = "center"; x.fillStyle = "#6E5C61"; x.font = "500 26px Jost, sans-serif";
-        x.fillText("0554 810 6301   ·   İstanbul Silivri   ·   pastacihanı.com", W / 2, H - 52);
+        x.fillText("0554 810 63 01   ·   pastacihani.com", W / 2, H - 52);
         triggerDownload(x.canvas.toDataURL("image/png"));
       };
       const img = new Image();
@@ -458,7 +458,7 @@
           item.setAttribute("aria-label",`${GAL_LABELS[slug]} pastalarını galeride gör`);
           // NOT: reveal kullanma — sonradan JS ile eklenen kartlar gözlemciye bağlanmıyor, boş kalıyor
           item.className="gal-item"+(span?" "+span:"");
-          item.innerHTML=`<img class="gal-ph" decoding="async" loading="lazy" width="${w}" height="${h}" alt="${GAL_LABELS[slug]} pasta tasarımı — Pastacihanı Silivri" src="${cldGal(list[0],w,h)}"/><div class="gov"><span class="gt">${GAL_LABELS[slug]} · Galeride Gör →</span></div>`;
+          item.innerHTML=`<img class="gal-ph" decoding="async" loading="lazy" width="${w}" height="${h}" alt="${GAL_LABELS[slug]} pastası örneği — Pastacihanı" src="${cldGal(list[0],w,h)}"/><div class="gov"><span class="gt">${GAL_LABELS[slug]} · Galeride Gör →</span></div>`;
           galGrid.appendChild(item);
         }
 
@@ -645,8 +645,12 @@
   (function renderIgQr() {
     const cv = $("#igQr");
     if (!cv || typeof QRCode === "undefined") return;
-    try {
+    const ciz = () => { try {
       QRCode.render(cv, "https://www.instagram.com/pastacihani.online/", { ecl: "M", size: 270, dark: "#161616", light: "#ffffff", quiet: 2 });
-    } catch (e) {}
+    } catch (e) {} };
+    // Sayfa açılışını yavaşlatmasın: bölüme yaklaşınca çizilir
+    if (!("IntersectionObserver" in window)) return ciz();
+    const go = new IntersectionObserver((g) => { if (g.some((x) => x.isIntersecting)) { go.disconnect(); ciz(); } }, { rootMargin: "600px" });
+    go.observe(cv);
   })();
 })();

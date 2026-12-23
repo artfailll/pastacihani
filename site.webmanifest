@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Pastacihanı — Silivri Butik Pasta",
+  "name": "Pastacihanı Butik Pasta",
   "short_name": "Pastacihanı",
-  "description": "Silivri'de el yapımı butik pasta siparişi: 3D tasarla, WhatsApp'tan sipariş ver.",
+  "description": "Kişiye özel, el yapımı pasta. 3D tasarlayın, WhatsApp'tan sipariş verin.",
   "lang": "tr",
   "dir": "ltr",
   "start_url": "/?source=pwa",
@@ -10,7 +10,7 @@
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#FFFFFF",
-  "theme_color": "#161616",
+  "theme_color": "#4A0820",
   "categories": ["food", "shopping", "lifestyle"],
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

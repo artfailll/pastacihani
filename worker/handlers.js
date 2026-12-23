@@ -211,7 +211,7 @@ function normalizeCaption(value) {
   const body = input.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 
   const exploreHooks = [
-    '✨ Silivri’nin en çok konuşulan özel tasarım pastası!',
+    '✨ Kutlamanıza özel, el yapımı pasta!',
     '🎂 Bu detaylara hazır mısınız? Özel sipariş tasarımımız.',
     '💎 Kişiye özel butik pasta sanatı · Pastacihanı',
     '🎉 Özel günleriniz için tatlı bir dokunuş!'

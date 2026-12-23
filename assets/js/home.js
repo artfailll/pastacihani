@@ -93,7 +93,14 @@
       else done();
     });
     // İlk ziyarette (3 günde bir), ziyaretçi sayfayı gördükten sonra göster
-    if (!seenRecently()) setTimeout(open, 6000);
+    // Girişteki pasta animasyonunu ve yazı yazan ziyaretçiyi bölmez.
+    function sirasiGelince() {
+      var a = document.activeElement;
+      if (!modal.hidden) return;
+      if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { setTimeout(sirasiGelince, 8000); return; }
+      open();
+    }
+    if (!seenRecently()) setTimeout(sirasiGelince, document.querySelector("[data-pasta]") ? 15000 : 6000);
   })();
 
   /* ---------- uygulama indirme ---------- */

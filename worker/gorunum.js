@@ -7,7 +7,7 @@ const KAYIT = 'site:gorunum';
 
 // Şablonlar. "yazi": şablonun kendi yazı tipi, "renk": telefon tarayıcısının üst çubuğu.
 export const SABLONLAR = [
-  { id: 'katalog', ad: 'Katalog', grup: 'Mevcut', yazi: 'sofia', renk: '#161616', aciklama: 'Şu ana kadarki tasarım. Beyaz zemin, kalın siyah çizgiler, ürün kodları.' },
+  { id: 'vitrin', ad: 'Vitrin', grup: 'Ana tasarım', yazi: 'shrikhand', renk: '#4A0820', aciklama: 'Girişte 3D pastalar kendi kendine kurulur. Yazılan mesaj pastanın üstünde görünür. Pembe, limon, fıstık yeşili ve kiraz.' },
   { id: 'sahne', ad: 'Sahne', grup: 'Animasyonlu', yazi: 'archivo', renk: '#3A0A18', js: true, aciklama: 'Bordo zemin. Kaydırınca giriş fotoğrafı ekranı kaplar, pastalar yana doğru akar.' },
   { id: 'konfeti', ad: 'Konfeti', grup: 'Animasyonlu', yazi: 'baloo', renk: '#1D4ED8', js: true, aciklama: 'Neşeli renkler. Fareden kaçan şekerlemeler, zıplayan pastalar, konfeti patlaması.' },
   { id: 'akis', ad: 'Akış', grup: 'Animasyonlu', yazi: 'bricolage', renk: '#2C1245', js: true, aciklama: 'Lila ve mor. Girişte sürekli akan pasta sütunları, üst üste binen bölümler.' },
@@ -17,10 +17,13 @@ export const SABLONLAR = [
   { id: 'lacivert', ad: 'Lacivert', grup: 'Kurumsal', yazi: 'plex', renk: '#10264A', aciklama: 'Lacivert giriş, bilgi şeridi ve öne alınmış sipariş formu. Firmalara uygun.' },
   { id: 'ofis', ad: 'Ofis', grup: 'Kurumsal', yazi: 'redhat', renk: '#0E4A41', aciklama: 'Menü solda sabit durur. Koyu yeşil, düzenli ve ciddi.' },
   { id: 'pudra', ad: 'Pudra', grup: 'Butik', yazi: 'bodoni', renk: '#F9E6E4', aciklama: 'Pudra pembesi ve bordo. Fotoğraf kenarları krema sıkılmış gibi dalgalı.' },
-  { id: 'davetiye', ad: 'Davetiye', grup: 'Butik', yazi: 'gilda', renk: '#F2F5EE', aciklama: 'Düğün davetiyesi gibi. Çift çerçeve, ortalı yazı, koyu yeşil.' }
+  { id: 'davetiye', ad: 'Davetiye', grup: 'Butik', yazi: 'gilda', renk: '#F2F5EE', aciklama: 'Düğün davetiyesi gibi. Çift çerçeve, ortalı yazı, koyu yeşil.' },
+  { id: 'eski', ad: 'Katalog', grup: 'Önceki', yazi: 'sofia', renk: '#161616', aciklama: 'Önceki tasarım. Beyaz zemin, kalın siyah çizgiler, ürün kodları.' }
 ];
 
 export const YAZILAR = [
+  { id: 'shrikhand', ad: 'Shrikhand', aile: 'Shrikhand', kalin: 400, aciklama: 'Pastane tabelası gibi, dolgun' },
+  { id: 'paytone', ad: 'Paytone', aile: 'Paytone One', kalin: 400, aciklama: 'Oyun yazısı gibi, yuvarlak' },
   { id: 'sofia', ad: 'Sofia Condensed', aile: 'Sofia Sans Extra Condensed', kalin: 800, aciklama: 'Dar ve kalın' },
   { id: 'archivo', ad: 'Archivo', aile: 'Archivo', kalin: 800, genis: '125%', aciklama: 'Geniş ve güçlü' },
   { id: 'baloo', ad: 'Baloo', aile: 'Baloo 2', kalin: 800, aciklama: 'Yuvarlak ve neşeli' },
@@ -35,7 +38,7 @@ export const YAZILAR = [
   { id: 'gilda', ad: 'Gilda', aile: 'Gilda Display', kalin: 400, aciklama: 'Klasik ve zarif' }
 ];
 
-const VARSAYILAN = { sablon: 'katalog', yazi: 'sablon', video: null };
+const VARSAYILAN = { sablon: 'vitrin', yazi: 'sablon', video: null };
 const sablonBul = (id) => SABLONLAR.find((s) => s.id === id);
 const yaziBul = (id) => YAZILAR.find((y) => y.id === id);
 
@@ -119,6 +122,9 @@ export function videoAdresleri(video) {
   };
 }
 
+// Pastanın üstündeki el yazısı (yalnızca 3D sahnede kullanılır)
+const EL_YAZISI = `<style>@font-face{font-family:Caveat;font-weight:700;src:url(/assets/fonts/5b59be73.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-02BA}@font-face{font-family:Caveat;font-weight:700;src:url(/assets/fonts/8a01467a.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131}</style>`;
+
 const YONETIM = /^\/(claudeninsahibiagritutaklimi|icerik)(\.html)?$/;
 
 export async function sayfa(request, env) {
@@ -144,7 +150,7 @@ export async function sayfa(request, env) {
   const sablon = sablonBul(ayar.sablon);
   const yazi = ayar.yazi === 'sablon' ? sablon.yazi : ayar.yazi;
   const videoAcik = ayar.video && ayar.video.acik;
-  const degisik = sablon.id !== 'katalog' || yazi !== 'sofia' || videoAcik;
+  const degisik = sablon.id !== 'eski' || yazi !== 'sofia' || videoAcik;
   const cikti = new Response(yanit.body, yanit);
   if (onizleme) {
     cikti.headers.set('X-Robots-Tag', 'noindex');
@@ -163,23 +169,35 @@ export async function sayfa(request, env) {
   if (!degisik) return cikti;
 
   const ek = [];
-  if (sablon.id !== 'katalog') {
+  if (sablon.id !== 'eski') {
     ek.push('<link rel="stylesheet" href="/assets/css/sablon-ortak.css">', `<link rel="stylesheet" href="/assets/css/sablon-${sablon.id}.css">`);
   }
   ek.push(`<link rel="stylesheet" href="/assets/css/yazi-${yazi}.css">`);
   if (sablon.js) ek.push('<script defer src="/assets/js/hareket.js"></script>');
+  // Vitrin'in girişi: 3D pasta sahnesi (yönetimden video açıksa onun yerine video oynar)
+  const anasayfa = url.pathname === '/' || url.pathname === '/index.html';
+  const pasta = anasayfa && sablon.id === 'vitrin' && !videoAcik;
+  if (yazi === 'shrikhand') ek.unshift(...['y-shrikhand', 'y-figtree'].map((d) => `<link rel="preload" href="/assets/fonts/${d}.woff2" as="font" type="font/woff2" crossorigin>`));
+  if (pasta) ek.push(EL_YAZISI, '<script async src="/assets/js/three.min.js"></script>', '<script defer src="/assets/js/pasta-giris.js"></script>');
 
   const donustur = new HTMLRewriter()
     .on('html', { element(e) {
       e.setAttribute('data-sablon', sablon.id);
       e.setAttribute('data-yazi', yazi);
       if (/^\/tasarla(\.html)?$/.test(url.pathname)) e.setAttribute('data-sayfa', 'tasarla');
-      else if (url.pathname === '/' || url.pathname === '/index.html') e.setAttribute('data-sayfa', 'anasayfa');
+      else if (anasayfa) e.setAttribute('data-sayfa', 'anasayfa');
     } })
     .on('meta[name="theme-color"]', { element(e) { e.setAttribute('content', sablon.renk); } })
     .on('head', { element(e) { e.append(ek.join('\n') + '\n', { html: true }); } });
   // Sofia seçili değilse onun ön yüklemesi boşuna indirilmesin
   if (yazi !== 'sofia') donustur.on('link[rel="preload"][as="font"]', { element(e) { e.remove(); } });
+  if (pasta) {
+    donustur
+      .on('link[rel="preload"][as="image"]', { element(e) { e.remove(); } })
+      .on('.giris-foto', { element(e) { e.setAttribute('data-pasta', ''); } })
+      .on('.giris-foto img', { element(e) { e.setAttribute('src', '/assets/img/pasta-kapak.webp'); e.setAttribute('alt', 'Kirazlı, beyaz kremalı kırmızı kalp pasta; üstünde “İyi ki doğdun!” yazıyor'); e.setAttribute('width', '900'); e.setAttribute('height', '900'); } })
+      .on('.giris-foto .kod', { element(e) { e.remove(); } });
+  }
   if (videoAcik) {
     const v = videoAdresleri(ayar.video);
     donustur

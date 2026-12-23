@@ -594,7 +594,7 @@ h1 em,h2 em{font-style:normal}
 .video-dur[hidden]{display:none}
 .video-dur svg{width:18px;height:18px}
 
-/* Katalog'un büyük harfli başlıkları yalnızca dar Sofia yazısına göre ölçüldü; başka yazı seçilirse normal harf */
-:root[data-sablon=katalog][data-yazi]:not([data-yazi=sofia]){--harf:none;--ba:-.02em}
+/* Katalog'un ("eski") büyük harfli başlıkları yalnızca dar Sofia yazısına göre ölçüldü; başka yazı seçilirse normal harf */
+:root[data-sablon=eski][data-yazi]:not([data-yazi=sofia]){--harf:none;--ba:-.02em}
 /* Dar bilgisayar ekranı: seçilen yazı geniş olsa da menü tek satıra sığar */
 @media(min-width:1021px) and (max-width:1240px){:root[data-yazi]:not([data-yazi=sofia]) .nav-links{gap:4px}:root[data-yazi]:not([data-yazi=sofia]) .nav-links a{padding-inline:7px;font-size:.92rem}:root[data-yazi]:not([data-yazi=sofia]) .nav-cta{gap:8px}:root[data-yazi]:not([data-yazi=sofia]) .nav-cta .btn{padding-inline:14px;font-size:.92rem}}

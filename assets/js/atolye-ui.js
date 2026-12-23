@@ -469,7 +469,7 @@
         lines.slice(0, 4).forEach((l, i) => x.fillText(l, W / 2, 990 + i * 52));
                 x.fillStyle = "#333436"; x.font = "500 28px 'Sofia Sans', Arial, sans-serif";
         x.fillText("Sipariş ve detaylar için WhatsApp'tan yazın", W / 2, 1292);
-        x.fillText("0554 810 63 01 · Silivri, Bayrampaşa · pastacihani.com", W / 2, H - 50);
+        x.fillText("0554 810 63 01 · pastacihani.com", W / 2, H - 50);
         const a = document.createElement("a");
         a.href = x.canvas.toDataURL("image/png");
         a.download = "pastacihani-tasarimim.png";

@@ -329,8 +329,8 @@
     if (window.matchMedia("(max-width: 900px)").matches) { bubble.remove(); return; }
     try { if (sessionStorage.getItem("pcBubble")) { bubble.remove(); return; } } catch (e) {}
     const remember = () => { try { sessionStorage.setItem("pcBubble", "1"); } catch (e) {} };
-    titleEl.textContent = "Sipariş detaylarını paylaşın";
-    subEl.textContent = "Tarih, kişi sayısı ve temanızı WhatsApp'tan yazın";
+    titleEl.textContent = "Sipariş vermek ister misiniz?";
+    subEl.textContent = "Tarihi ve kişi sayısını WhatsApp'tan yazın";
     let timer;
     closeBtn.addEventListener("click", (e) => {
       e.preventDefault(); e.stopPropagation();

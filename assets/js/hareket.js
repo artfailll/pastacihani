@@ -84,12 +84,12 @@
         var el = g.target, son = +el.dataset.son, bas = performance.now();
         (function adim(z) {
           var p = Math.min(1, Math.max(0, (z - bas) / 1100)), e = 1 - Math.pow(1 - p, 4);
-          el.textContent = "%" + Math.round(son * e);
+          el.textContent = el.dataset.sonra ? Math.round(son * e) + "%" : "%" + Math.round(son * e);
           if (p < 1) requestAnimationFrame(adim);
         })(bas);
       });
     }, { threshold: .4 });
-    $$(".merdiven b").forEach(function (b) { var m = /^%(\d+)$/.exec(b.textContent.trim()); if (m) { b.dataset.son = m[1]; s.observe(b); } });
+    $$(".merdiven b").forEach(function (b) { var m = /^(%?)(\d+)%?$/.exec(b.textContent.trim()); if (m) { b.dataset.son = m[2]; if (!m[1]) b.dataset.sonra = 1; s.observe(b); } });
   }
 
   /* ───────────── SAHNE ───────────── */

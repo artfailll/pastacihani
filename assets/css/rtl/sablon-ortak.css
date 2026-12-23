@@ -1,0 +1,84 @@
+/* Yeni şablonların ortak zemini: ince çizgi, cümle düzeni, yuvarlatılabilir köşe.
+   Her şablon yalnızca kendi renk, köşe ve yerleşimini sablon-<ad>.css içinde tanımlar. */
+:root[data-sablon]{
+  --kenar:1px solid var(--line);--kenar-ince:1px solid var(--line);
+  --harf:none;--ba:-.02em;
+  --h1:clamp(3.7rem,8.2vw,6.8rem);--h2:clamp(2.7rem,5vw,4.2rem);--h3:clamp(1.75rem,2.3vw,2.1rem);
+  --kose:0px;--foto-kose:var(--kose);--btn-kose:var(--kose);
+  /* 3D araç sayfasının takma adları */
+  --cream:var(--bg);--cream-2:var(--surface-2);--paper:var(--surface);--ink-soft:var(--muted);--ink-faint:var(--muted);
+  --rose:var(--brand);--rose-deep:var(--brand-hover);--gold:var(--brand);--line-soft:var(--line);
+  --r-sm:var(--btn-kose);--r:var(--kose);--r-lg:var(--kose);--r-chip:min(var(--btn-kose),14px);--r-card:min(var(--kose),14px);--r-btn:var(--btn-kose);
+}
+[data-sablon] body{background:var(--bg)}
+[data-sablon] .btn{border-radius:var(--btn-kose);border-width:1px;font-weight:600;transition:background .2s,color .2s,border-color .2s,transform .2s}
+[data-sablon] .btn:active{transform:scale(.98)}
+[data-sablon] .btn-line,[data-sablon] .btn-outline{border-color:var(--ink)}
+[data-sablon] .link-arrow{font-weight:600;text-decoration-thickness:1px;text-underline-offset:6px}
+[data-sablon] .brand-name{letter-spacing:-.02em}
+[data-sablon] .nav-links a{font-weight:500}
+[data-sablon] .nav-links a[aria-current=page]{text-decoration-thickness:1px}
+[data-sablon] .utilbar{border-bottom:0}
+[data-sablon] .yazi-satir{background:var(--kart);border:var(--kenar);border-radius:var(--btn-kose);overflow:hidden}
+[data-sablon] .yazi-satir input{color:var(--ink)}
+[data-sablon] .yazi-satir input::placeholder,[data-sablon] .searchwrap input::placeholder{color:var(--muted);opacity:1}
+[data-sablon] .kod,[data-sablon] .item .code{background:var(--kart);color:var(--ink);font-weight:600;font-size:.8rem}
+[data-sablon] .duvar{gap:clamp(8px,1.4vw,20px)}
+[data-sablon] .duvar a,[data-sablon] .dizin-foto,[data-sablon] .arac img,[data-sablon] .hakkinda img,[data-sablon] .ph-photo,[data-sablon] .kat-ph,[data-sablon] .cover img,[data-sablon] .item{border-radius:var(--foto-kose);overflow:hidden}
+[data-sablon] .duvar img,[data-sablon] .cover img,[data-sablon] .kat-ph{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+[data-sablon] .dizin-liste a,[data-sablon] .merdiven b,[data-sablon] .teslimat h3{letter-spacing:var(--ba)}
+[data-sablon] .dizin-liste a span{letter-spacing:0;font-size:.95rem}
+[data-sablon] .merdiven b{font-variant-numeric:lining-nums}
+[data-sablon] .sadakat .btn{background:var(--bant-yazi);color:var(--bant)}
+[data-sablon] .sadakat-ust p,[data-sablon] .sadakat-ust strong,[data-sablon] .sadakat h2,[data-sablon] .merdiven li{color:inherit}
+[data-sablon] .merdiven,[data-sablon] .sadakat{border-color:color-mix(in srgb,var(--bant-yazi) 30%,transparent)}
+[data-sablon] .arac img{border:0}
+[data-sablon] .wizard,[data-sablon] .contact-card,[data-sablon] .hours,[data-sablon] .teslimat,[data-sablon] .area-cols,[data-sablon] .facts,[data-sablon] .side-card{border-radius:var(--kose)}
+[data-sablon] .teslimat,[data-sablon] .area-cols{overflow:hidden}
+[data-sablon] .contact-card,[data-sablon] .hours,[data-sablon] .wizard,[data-sablon] .side-card,[data-sablon] .facts,[data-sablon] .content table{background:var(--kart)}
+[data-sablon] .wiz-opt,[data-sablon] .wiz-chip,[data-sablon] .wiz-num{border:1px solid var(--line-2);border-radius:var(--btn-kose);background:var(--kart)}
+[data-sablon] .wiz-opt{border-radius:min(var(--btn-kose),18px)}
+[data-sablon] .wiz-dot .num{border-width:1px;border-radius:min(var(--btn-kose),50%)}
+[data-sablon] .wiz-opt:hover,[data-sablon] .wiz-chip:hover{background:var(--surface-2)}
+[data-sablon] .wiz-opt.sel,[data-sablon] .wiz-chip.sel{background:var(--brand);border-color:var(--brand);color:var(--brand-yazi)}
+[data-sablon] .wiz-dot.done .num{background:var(--brand-tint);border-color:var(--brand);color:var(--ink)}
+[data-sablon] .ig-card,[data-sablon] .callout{border-radius:var(--kose)}
+[data-sablon] .socials a{border-width:1px;border-radius:min(var(--btn-kose),50%)}
+[data-sablon] .footer{background:var(--dark);color:var(--on-dark-muted)}
+[data-sablon] .footer .brand-name,[data-sablon] .foot-col h5,[data-sablon] .socials a{color:var(--on-dark)}
+[data-sablon] .footer .brand-name small,[data-sablon] .foot-about p,[data-sablon] .foot-col a,[data-sablon] .foot-col p{color:var(--on-dark-muted)}
+[data-sablon] .foot-bottom{border-color:color-mix(in srgb,var(--on-dark) 20%,transparent)}
+[data-sablon] .foot-col a:hover{color:var(--on-dark)}
+[data-sablon] .seo-more .sm-ic{border:1px solid var(--line-2);border-radius:min(var(--btn-kose),50%)}
+[data-sablon] .faq-q h3,[data-sablon] .faq-q h4,[data-sablon] .faq summary{font-weight:600}
+[data-sablon] .cta-band{border-top:0}
+[data-sablon] .cta-band .btn-primary{background:var(--brand-yazi);color:var(--brand)}
+[data-sablon] .searchwrap{border:1px solid var(--line-2);border-radius:var(--btn-kose);background:var(--kart)}
+[data-sablon] .searchwrap button{background:var(--brand);color:var(--brand-yazi)}
+[data-sablon] .promo-modal .pm-card{background:var(--bant);color:var(--bant-yazi);border:0;border-radius:var(--kose)}
+[data-sablon] .pm-visual{border:0}
+[data-sablon] .pm-body h2,[data-sablon] .pm-fine,[data-sablon] .pm-ladder li,[data-sablon] .pm-ladder li.gold b{color:inherit}
+[data-sablon] .pm-ladder,[data-sablon] .pm-ladder li{border-color:color-mix(in srgb,var(--bant-yazi) 30%,transparent)}
+[data-sablon] .pm-code{border:0;border-radius:var(--btn-kose);overflow:hidden;background:var(--kart)}
+[data-sablon] .pm-code strong{color:var(--ink)}
+[data-sablon] .merdiven li:last-child b{color:inherit}
+[data-sablon] .wa-float{border-color:var(--bg)}
+[data-sablon] .app-note{color:var(--muted)}
+[data-sablon] .item .hov .d,[data-sablon] .item .hov .o{color:var(--brand-yazi)}
+@media(max-width:1020px){[data-sablon] .nav-links a{padding:14px 0}}
+@media(hover:hover){[data-sablon] .duvar a:hover img,[data-sablon] .cover:hover img,[data-sablon] .kat-card:hover .kat-ph{transform:scale(1.04)}}
+
+/* Kategori kartları: listeyi fotoğraflı karta çeviren şablonlar için (.dizin-liste a → --foto) */
+.kunye li{list-style:none}
+
+/* 3D araç sayfası: her şablonda açık zeminli kalır, yalnızca renk ve yazı uyar */
+[data-sayfa=tasarla] .atl-brand-logo{border:0;box-shadow:none}
+[data-sayfa=tasarla] .atl-header-wa{border-radius:min(var(--btn-kose),50%)}
+[data-sablon] .merdiven b{color:inherit}
+[data-sablon] .faq-ic::before,[data-sablon] .faq-ic::after{background:currentColor}
+[data-sablon] #icerik{overflow-x:clip}
+[data-sablon] .giris-foto{overflow:clip}
+[data-sablon] .pm-ladder li b{color:inherit}
+[data-sablon] .pm-code button{background:var(--bant-yazi);color:var(--bant)}
+[data-sablon] .wiz-gallery-grid img,[data-sablon] .wiz-gallery-grid a{border-radius:min(var(--kose),12px)}
+@media(max-width:1020px){[data-sablon] .nav-links a{border-radius:0}}

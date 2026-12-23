@@ -1,45 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://pastacihani.com/</loc>
     <lastmod>2026-12-24</lastmod>
-    <image:image><image:loc>https://pastacihani.com/og-pastacihani.jpg</image:loc><image:title>Pastacihanı kişiye özel pasta</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://pastacihani.com/silivri</loc>
-    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/"/>
+    <image:image><image:loc>https://pastacihani.com/og-pastacihani.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pastacihani.com/galeri</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/galeri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/gallery"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/gallery"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/galeri"/>
   </url>
   <url>
     <loc>https://pastacihani.com/tasarla</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/tasarla"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/design-your-cake"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/design-your-cake"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/design-your-cake"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/tasarla"/>
   </url>
   <url>
     <loc>https://pastacihani.com/dogum-gunu-pastasi-silivri</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/dogum-gunu-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/birthday-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/birthday-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/birthday-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/dogum-gunu-pastasi-silivri"/>
   </url>
   <url>
     <loc>https://pastacihani.com/nisan-soz-pastasi-silivri</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/nisan-soz-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/engagement-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/engagement-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/engagement-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/nisan-soz-pastasi-silivri"/>
   </url>
   <url>
     <loc>https://pastacihani.com/dugun-pastasi-silivri</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/dugun-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/wedding-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/wedding-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/wedding-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/dugun-pastasi-silivri"/>
   </url>
   <url>
     <loc>https://pastacihani.com/baby-shower-pastasi-silivri</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/baby-shower-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/baby-shower-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/baby-shower-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/baby-shower-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/baby-shower-pastasi-silivri"/>
   </url>
   <url>
     <loc>https://pastacihani.com/yildonumu-pastasi-silivri</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/yildonumu-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/anniversary-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/anniversary-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/anniversary-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/yildonumu-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/kurumsal-pasta-silivri</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/kurumsal-pasta-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/corporate-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/corporate-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/corporate-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/kurumsal-pasta-silivri"/>
   </url>
   <url>
     <loc>https://pastacihani.com/pasta-fiyatlari-silivri</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/pasta-fiyatlari-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/prices"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/prices"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/prices"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/pasta-fiyatlari-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/silivri</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/delivery-silivri"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/delivery-silivri"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/delivery-silivri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/bayrampasa-pasta-siparisi</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/bayrampasa-pasta-siparisi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/delivery-bayrampasa"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/delivery-bayrampasa"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/delivery-bayrampasa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/bayrampasa-pasta-siparisi"/>
   </url>
   <url>
     <loc>https://pastacihani.com/selimpasa-pasta-siparisi</loc>
@@ -58,11 +126,330 @@
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
-    <loc>https://pastacihani.com/kurumsal-pasta-silivri</loc>
+    <loc>https://pastacihani.com/en/</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/"/>
+    <image:image><image:loc>https://pastacihani.com/og-pastacihani.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://pastacihani.com/bayrampasa-pasta-siparisi</loc>
+    <loc>https://pastacihani.com/en/gallery</loc>
     <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/galeri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/gallery"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/gallery"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/galeri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/en/design-your-cake</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/tasarla"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/design-your-cake"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/design-your-cake"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/design-your-cake"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/tasarla"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/en/birthday-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/dogum-gunu-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/birthday-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/birthday-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/birthday-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/dogum-gunu-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/en/engagement-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/nisan-soz-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/engagement-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/engagement-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/engagement-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/nisan-soz-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/en/wedding-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/dugun-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/wedding-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/wedding-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/wedding-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/dugun-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/en/baby-shower-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/baby-shower-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/baby-shower-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/baby-shower-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/baby-shower-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/baby-shower-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/en/anniversary-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/yildonumu-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/anniversary-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/anniversary-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/anniversary-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/yildonumu-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/en/corporate-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/kurumsal-pasta-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/corporate-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/corporate-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/corporate-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/kurumsal-pasta-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/en/prices</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/pasta-fiyatlari-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/prices"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/prices"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/prices"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/pasta-fiyatlari-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/en/delivery-silivri</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/delivery-silivri"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/delivery-silivri"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/delivery-silivri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/en/delivery-bayrampasa</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/bayrampasa-pasta-siparisi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/delivery-bayrampasa"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/delivery-bayrampasa"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/delivery-bayrampasa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/bayrampasa-pasta-siparisi"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ar/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/"/>
+    <image:image><image:loc>https://pastacihani.com/og-pastacihani.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ar/gallery</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/galeri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/gallery"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/gallery"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/galeri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ar/design-your-cake</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/tasarla"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/design-your-cake"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/design-your-cake"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/design-your-cake"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/tasarla"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ar/birthday-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/dogum-gunu-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/birthday-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/birthday-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/birthday-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/dogum-gunu-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ar/engagement-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/nisan-soz-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/engagement-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/engagement-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/engagement-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/nisan-soz-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ar/wedding-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/dugun-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/wedding-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/wedding-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/wedding-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/dugun-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ar/baby-shower-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/baby-shower-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/baby-shower-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/baby-shower-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/baby-shower-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/baby-shower-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ar/anniversary-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/yildonumu-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/anniversary-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/anniversary-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/anniversary-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/yildonumu-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ar/corporate-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/kurumsal-pasta-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/corporate-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/corporate-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/corporate-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/kurumsal-pasta-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ar/prices</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/pasta-fiyatlari-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/prices"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/prices"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/prices"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/pasta-fiyatlari-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ar/delivery-silivri</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/delivery-silivri"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/delivery-silivri"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/delivery-silivri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ar/delivery-bayrampasa</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/bayrampasa-pasta-siparisi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/delivery-bayrampasa"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/delivery-bayrampasa"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/delivery-bayrampasa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/bayrampasa-pasta-siparisi"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ru/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/"/>
+    <image:image><image:loc>https://pastacihani.com/og-pastacihani.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ru/gallery</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/galeri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/gallery"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/gallery"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/galeri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ru/design-your-cake</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/tasarla"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/design-your-cake"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/design-your-cake"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/design-your-cake"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/tasarla"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ru/birthday-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/dogum-gunu-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/birthday-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/birthday-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/birthday-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/dogum-gunu-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ru/engagement-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/nisan-soz-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/engagement-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/engagement-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/engagement-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/nisan-soz-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ru/wedding-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/dugun-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/wedding-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/wedding-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/wedding-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/dugun-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ru/baby-shower-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/baby-shower-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/baby-shower-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/baby-shower-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/baby-shower-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/baby-shower-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ru/anniversary-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/yildonumu-pastasi-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/anniversary-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/anniversary-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/anniversary-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/yildonumu-pastasi-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ru/corporate-cakes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/kurumsal-pasta-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/corporate-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/corporate-cakes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/corporate-cakes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/kurumsal-pasta-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ru/prices</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/pasta-fiyatlari-silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/prices"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/prices"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/prices"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/pasta-fiyatlari-silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ru/delivery-silivri</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/silivri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/delivery-silivri"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/delivery-silivri"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/delivery-silivri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/silivri"/>
+  </url>
+  <url>
+    <loc>https://pastacihani.com/ru/delivery-bayrampasa</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pastacihani.com/bayrampasa-pasta-siparisi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pastacihani.com/en/delivery-bayrampasa"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pastacihani.com/ar/delivery-bayrampasa"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pastacihani.com/ru/delivery-bayrampasa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pastacihani.com/bayrampasa-pasta-siparisi"/>
   </url>
 </urlset>

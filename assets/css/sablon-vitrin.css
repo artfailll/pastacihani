@@ -146,3 +146,4 @@
 [data-sablon=vitrin] .linkgrid a{border-radius:0}
 [data-sablon=vitrin] main:has(> .page-hero:last-child) + .footer{padding-top:120px}
 @media(max-width:680px){[data-sablon=vitrin] .cover .ov b,[data-sablon=vitrin] .cover .ov span{display:block}[data-sablon=vitrin] .cover .ov span{margin-top:2px}}
+@media(max-width:350px){[data-sablon=vitrin] .merdiven li{font-size:.72rem;padding-inline:6px}[data-sablon=vitrin] .merdiven b,[data-sablon=vitrin] .merdiven li:nth-child(4) b{font-size:calc(1.8rem*var(--fo))}}

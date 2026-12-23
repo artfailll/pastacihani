@@ -598,3 +598,21 @@ h1 em,h2 em{font-style:normal}
 :root[data-sablon=eski][data-yazi]:not([data-yazi=sofia]){--harf:none;--ba:-.02em}
 /* Dar bilgisayar ekranı: seçilen yazı geniş olsa da menü tek satıra sığar */
 @media(min-width:1021px) and (max-width:1240px){:root[data-yazi]:not([data-yazi=sofia]) .nav-links{gap:4px}:root[data-yazi]:not([data-yazi=sofia]) .nav-links a{padding-inline:7px;font-size:.92rem}:root[data-yazi]:not([data-yazi=sofia]) .nav-cta{gap:8px}:root[data-yazi]:not([data-yazi=sofia]) .nav-cta .btn{padding-inline:14px;font-size:.92rem}}
+
+/* Dil menüsü (bütün sayfalar; konum özellikleri sağdan sola düzende kendiliğinden döner) */
+.dil{position:relative;flex:none}
+.dil summary{display:flex;align-items:center;gap:3px;min-height:44px;padding:0 8px;border-radius:var(--btn-kose,8px);font-weight:700;font-size:.92rem;color:inherit;cursor:pointer;list-style:none;white-space:nowrap}
+.dil summary::-webkit-details-marker{display:none}
+.dil summary svg{width:15px;height:15px;transition:transform .2s}
+.dil[open] summary svg{transform:rotate(180deg)}
+.dil summary:hover{color:var(--brand)}
+.dil-liste{position:absolute;z-index:60;top:calc(100% + 6px);inset-inline-end:0;min-width:172px;padding:6px;background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:14px;box-shadow:0 14px 34px rgba(30,8,16,.18)}
+.dil-liste a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:9px;font:600 1rem/1.2 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:#2A1118;text-decoration:none;text-transform:none;letter-spacing:0}
+.dil-liste a:hover,.dil-liste a[aria-current]{background:rgba(204,13,44,.09)}
+/* Çevrilen menü yazıları daha uzun: numara ancak geniş ekranda görünür */
+@media(max-width:1500px){html:not(:lang(tr)) .nav-call .nc-num{display:none}}
+@media(min-width:1021px) and (max-width:1240px){html:not(:lang(tr)) .nav-cta .btn-wa{display:none}}
+@media(max-width:380px){.nav-cta .nav-call{display:none}.nav>.wrap{gap:8px}}
+html:not(:lang(tr)) :is(h1,h2,h3){overflow-wrap:break-word;hyphens:manual}
+.dil-liste a[aria-current]::after{content:"✓";margin-inline-start:auto}
+.page-grid>*{min-width:0}

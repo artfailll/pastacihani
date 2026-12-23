@@ -1,5 +1,16 @@
 (function () {
   'use strict';
+  var T = window.pcT || String;
+
+  // Dil menüsü: dışarı dokununca ya da Escape ile kapanır
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.dil[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var d = document.querySelector('details.dil[open]');
+    if (d) { d.open = false; d.querySelector('summary').focus(); }
+  });
 
   // Tüm sayfalarda <head> içinde zaten var; yalnızca eksikse tamamlar.
   [
@@ -50,8 +61,8 @@
     if (!deferredPrompt || dismissedRecently() || document.querySelector('.pc-install')) return;
     var banner = document.createElement('aside');
     banner.className = 'pc-install';
-    banner.setAttribute('aria-label', 'Pastacihanı uygulamasını yükle');
-    banner.innerHTML = '<button class="pc-x" type="button" aria-label="Kapat">×</button><img src="/apple-touch-icon.png" alt="" width="54" height="54"><div><strong>Pastacihanı uygulaması</strong><span>Telefonunuza ekleyin, tek dokunuşla açın.</span></div><button class="pc-go" type="button">Uygulamayı Yükle</button>';
+    banner.setAttribute('aria-label', T('Pastacihanı uygulamasını yükle'));
+    banner.innerHTML = '<button class="pc-x" type="button" aria-label="' + T('Kapat') + '">×</button><img src="/apple-touch-icon.png" alt="" width="54" height="54"><div><strong>' + T('Pastacihanı uygulaması') + '</strong><span>' + T('Telefonunuza ekleyin, tek dokunuşla açın.') + '</span></div><button class="pc-go" type="button">' + T('Uygulamayı Yükle') + '</button>';
     document.body.appendChild(banner);
     requestAnimationFrame(function () { banner.classList.add('on'); });
     banner.querySelector('.pc-x').addEventListener('click', function () { rememberDismiss(); banner.remove(); });

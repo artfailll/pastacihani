@@ -7,6 +7,8 @@
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
+    "node-html-parser": "^7.1.0",
+    "rtlcss": "^4.5.0",
     "wrangler": "^4.50.0"
   }
 }

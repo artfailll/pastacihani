@@ -1,6 +1,9 @@
 /* Pastacihanı anasayfa: yazı formu, kategori dizini, sadakat indirimi penceresi, uygulama indirme */
 (function () {
   "use strict";
+  /* Diğer dillerde /assets/js/dil-*.js çevirir; Türkçe sayfada metin olduğu gibi kalır */
+  var T = window.pcT || function (s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }); };
+  var MSJ = window.pcMsj || T;
 
   /* ---------- "Pastanın üstüne ne yazalım?" -> WhatsApp mesajı ---------- */
   (function yazi() {
@@ -9,7 +12,7 @@
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var t = i.value.trim();
-      var m = t ? "Merhaba Pastacihanı, pastanın üstüne şunu yazdırmak istiyorum:\n\"" + t + "\"" : "Merhaba Pastacihanı, pasta siparişi vermek istiyorum.";
+      var m = t ? MSJ("Merhaba Pastacihanı, pastanın üstüne şunu yazdırmak istiyorum: \"{yazi}\"", { yazi: t }) : MSJ("Merhaba Pastacihanı, pasta siparişi vermek istiyorum.", {});
       window.open("https://wa.me/905548106301?text=" + encodeURIComponent(m), "_blank", "noopener");
     });
   })();
@@ -23,7 +26,7 @@
       var goster = function () { if (a.dataset.foto) foto.src = a.dataset.foto; };
       a.addEventListener("mouseenter", goster);
       a.addEventListener("focus", goster);
-      if (a.dataset.kat && window.cldList) window.cldList(a.dataset.kat).then(function (l) { if (l.length) a.querySelector("span").textContent = l.length + " tasarım"; });
+      if (a.dataset.kat && window.cldList) window.cldList(a.dataset.kat).then(function (l) { if (l.length) a.querySelector("span").textContent = T("{n} tasarım", { n: l.length }); });
     });
   })();
 
@@ -46,7 +49,7 @@
       b.type = "button"; b.className = "video-dur"; b.hidden = true;
       var ciz = function () {
         var d = v.paused;
-        b.setAttribute("aria-label", d ? "Videoyu oynat" : "Videoyu durdur");
+        b.setAttribute("aria-label", d ? T("Videoyu oynat", {}) : T("Videoyu durdur", {}));
         b.innerHTML = d ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
       };
       b.addEventListener("click", function () { if (v.paused) v.play().catch(function () {}); else v.pause(); });
@@ -88,7 +91,7 @@
     var copy = document.getElementById("promoCopy");
     if (copy) copy.addEventListener("click", function () {
       var code = "PASTACIHANIM";
-      var done = function () { copy.textContent = "Kopyalandı"; setTimeout(function () { copy.textContent = "Kopyala"; }, 1800); };
+      var done = function () { copy.textContent = T("Kopyalandı", {}); setTimeout(function () { copy.textContent = T("Kopyala", {}); }, 1800); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, done);
       else done();
     });
@@ -117,14 +120,14 @@
       if (p) {
         window.__pcInstallPrompt = null;
         p.prompt();
-        if (p.userChoice) p.userChoice.then(function (c) { if (c && c.outcome === "accepted") btn.textContent = "Yüklendi"; });
+        if (p.userChoice) p.userChoice.then(function (c) { if (c && c.outcome === "accepted") btn.textContent = T("Yüklendi", {}); });
       } else if (ios) {
         document.getElementById("appIos").hidden = false;
-        if (note) note.textContent = "iPhone'da üç adımda ana ekrana ekleyin:";
+        if (note) note.textContent = T("iPhone'da üç adımda ana ekrana ekleyin:", {});
       } else if (note) {
-        note.textContent = "Tarayıcı menüsünden (⋮) \"Uygulamayı yükle\" veya \"Ana ekrana ekle\"yi seçin.";
+        note.textContent = T("Tarayıcı menüsünden (⋮) \"Uygulamayı yükle\" veya \"Ana ekrana ekle\"yi seçin.", {});
       }
     });
-    window.addEventListener("appinstalled", function () { btn.textContent = "Yüklendi"; btn.disabled = true; });
+    window.addEventListener("appinstalled", function () { btn.textContent = T("Yüklendi", {}); btn.disabled = true; });
   })();
 })();

@@ -177,7 +177,7 @@ window.AtelierParts = (function () {
 
   /* el yazısı altın topper ("Mutlu Yıllar" / isim) — iki çubuk üstünde */
   function makeScriptTopper(text, topR) {
-    text = (text || "").slice(0, 18);
+    text = (text || "").slice(0, 22);
     const fs = 150, pad = 60;
     const meas = document.createElement("canvas").getContext("2d");
     const fontStr = `700 ${fs}px 'Caveat', 'Segoe Script', cursive`;

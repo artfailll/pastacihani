@@ -125,6 +125,14 @@ export function videoAdresleri(video) {
 // Pastanın üstündeki el yazısı (yalnızca 3D sahnede kullanılır)
 const EL_YAZISI = `<style>@font-face{font-family:Caveat;font-weight:700;src:url(/assets/fonts/5b59be73.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-02BA}@font-face{font-family:Caveat;font-weight:700;src:url(/assets/fonts/8a01467a.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131}</style>`;
 
+// Diğer dillerdeki sayfalar (scripts/diller/uret.mjs üretir). Arapça ve Rusça harfler şablonların
+// yazı tiplerinde olmadığı için bu dillerin kendi yazı tipi kullanılır; Arapçada stil sağdan soladır.
+const DILLER = {
+  en: { kapak: 'Red heart cake with white cream and cherries; it says “Happy Birthday!”', video: 'Pastacihanı video' },
+  ar: { yazi: 'ar', rtl: true, onyukle: ['y-lalezar-arabic', 'y-readex-arabic'], kapak: 'كيكة حمراء على شكل قلب بالكريمة البيضاء والكرز، مكتوب عليها «عيد ميلاد سعيد»', video: 'فيديو Pastacihanı' },
+  ru: { yazi: 'ru', onyukle: ['y-rubik-cyrillic', 'y-onest-c-cyrillic'], kapak: 'Красный торт-сердце с белым кремом и вишней, надпись «С днём рождения!»', video: 'Видео Pastacihanı' }
+};
+
 const YONETIM = /^\/(claudeninsahibiagritutaklimi|icerik)(\.html)?$/;
 
 export async function sayfa(request, env) {
@@ -148,7 +156,10 @@ export async function sayfa(request, env) {
   if (onizleme) ayar = ayarTemizle({ ...ayar, sablon: onSablon || ayar.sablon, yazi: onYazi || (onSablon ? 'sablon' : ayar.yazi) });
 
   const sablon = sablonBul(ayar.sablon);
-  const yazi = ayar.yazi === 'sablon' ? sablon.yazi : ayar.yazi;
+  const [, dilKodu, dilYolu] = url.pathname.match(/^\/(en|ar|ru)(?:\/(.*))?$/) || [];
+  const dil = DILLER[dilKodu];
+  const yazi = (dil && dil.yazi) || (ayar.yazi === 'sablon' ? sablon.yazi : ayar.yazi);
+  const stil = dil && dil.rtl ? '/assets/css/rtl' : '/assets/css';
   const videoAcik = ayar.video && ayar.video.acik;
   const degisik = sablon.id !== 'eski' || yazi !== 'sofia' || videoAcik;
   const cikti = new Response(yanit.body, yanit);
@@ -170,21 +181,22 @@ export async function sayfa(request, env) {
 
   const ek = [];
   if (sablon.id !== 'eski') {
-    ek.push('<link rel="stylesheet" href="/assets/css/sablon-ortak.css">', `<link rel="stylesheet" href="/assets/css/sablon-${sablon.id}.css">`);
+    ek.push(`<link rel="stylesheet" href="${stil}/sablon-ortak.css">`, `<link rel="stylesheet" href="${stil}/sablon-${sablon.id}.css">`);
   }
   ek.push(`<link rel="stylesheet" href="/assets/css/yazi-${yazi}.css">`);
   if (sablon.js) ek.push('<script defer src="/assets/js/hareket.js"></script>');
   // Vitrin'in girişi: 3D pasta sahnesi (yönetimden video açıksa onun yerine video oynar)
-  const anasayfa = url.pathname === '/' || url.pathname === '/index.html';
+  const anasayfa = url.pathname === '/' || url.pathname === '/index.html' || (dil && (!dilYolu || dilYolu === 'index.html'));
   const pasta = anasayfa && sablon.id === 'vitrin' && !videoAcik;
-  if (yazi === 'shrikhand') ek.unshift(...['y-shrikhand', 'y-figtree'].map((d) => `<link rel="preload" href="/assets/fonts/${d}.woff2" as="font" type="font/woff2" crossorigin>`));
+  const onyukle = dil && dil.onyukle ? dil.onyukle : yazi === 'shrikhand' ? ['y-shrikhand', 'y-figtree'] : [];
+  if (onyukle.length) ek.unshift(...onyukle.map((d) => `<link rel="preload" href="/assets/fonts/${d}.woff2" as="font" type="font/woff2" crossorigin>`));
   if (pasta) ek.push(EL_YAZISI, '<script async src="/assets/js/three.min.js"></script>', '<script defer src="/assets/js/pasta-giris.js"></script>');
 
   const donustur = new HTMLRewriter()
     .on('html', { element(e) {
       e.setAttribute('data-sablon', sablon.id);
       e.setAttribute('data-yazi', yazi);
-      if (/^\/tasarla(\.html)?$/.test(url.pathname)) e.setAttribute('data-sayfa', 'tasarla');
+      if (/^\/(tasarla|(en|ar|ru)\/design-your-cake)(\.html)?$/.test(url.pathname)) e.setAttribute('data-sayfa', 'tasarla');
       else if (anasayfa) e.setAttribute('data-sayfa', 'anasayfa');
     } })
     .on('meta[name="theme-color"]', { element(e) { e.setAttribute('content', sablon.renk); } })
@@ -195,14 +207,14 @@ export async function sayfa(request, env) {
     donustur
       .on('link[rel="preload"][as="image"]', { element(e) { e.remove(); } })
       .on('.giris-foto', { element(e) { e.setAttribute('data-pasta', ''); } })
-      .on('.giris-foto img', { element(e) { e.setAttribute('src', '/assets/img/pasta-kapak.webp'); e.setAttribute('alt', 'Kirazlı, beyaz kremalı kırmızı kalp pasta; üstünde “İyi ki doğdun!” yazıyor'); e.setAttribute('width', '900'); e.setAttribute('height', '900'); } })
+      .on('.giris-foto img', { element(e) { e.setAttribute('src', `/assets/img/pasta-kapak${dil ? '-' + dilKodu : ''}.webp`); e.setAttribute('alt', dil ? dil.kapak : 'Kirazlı, beyaz kremalı kırmızı kalp pasta; üstünde “İyi ki doğdun!” yazıyor'); e.setAttribute('width', '900'); e.setAttribute('height', '900'); } })
       .on('.giris-foto .kod', { element(e) { e.remove(); } });
   }
   if (videoAcik) {
     const v = videoAdresleri(ayar.video);
     donustur
       .on('.giris-foto', { element(e) { e.setAttribute('data-video', v.buyuk); e.setAttribute('data-video-kucuk', v.kucuk); } })
-      .on('.giris-foto img', { element(e) { e.setAttribute('src', v.kapak); e.setAttribute('alt', 'Pastacihanı tanıtım videosu'); e.removeAttribute('width'); e.removeAttribute('height'); } })
+      .on('.giris-foto img', { element(e) { e.setAttribute('src', v.kapak); e.setAttribute('alt', dil ? dil.video : 'Pastacihanı tanıtım videosu'); e.removeAttribute('width'); e.removeAttribute('height'); } })
       .on('.giris-foto .kod', { element(e) { e.remove(); } });
   }
   return donustur.transform(cikti);

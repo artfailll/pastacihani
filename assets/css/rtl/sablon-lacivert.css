@@ -1,0 +1,37 @@
+/* LACİVERT — kurumsal. Koyu giriş, bilgi şeridi, öne alınmış sipariş formu. */
+:root[data-sablon=lacivert]{
+  --bg:#fff;--surface:#fff;--surface-2:#EEF2F7;--kart:#fff;--nav-bg:#fff;
+  --ink:#10264A;--ink-2:#31435F;--muted:#586881;--line:#D3DBE6;--line-2:#9DACC1;
+  --brand:#1B57B5;--brand-hover:#12428F;--brand-tint:#E3ECF9;--accent:#E3ECF9;
+  --dark:#10264A;--on-dark:#fff;--on-dark-muted:#B8C5D9;--serit:#0B1B36;--bant:#E3ECF9;--bant-yazi:#10264A;
+  --kose:6px;--h1:clamp(3.7rem,6.6vw,5.7rem);--h2:clamp(2.5rem,4.2vw,3.5rem);--ba:-.025em;
+}
+[data-sablon=lacivert] #icerik{display:flex;flex-direction:column}
+[data-sablon=lacivert] #icerik > *{order:5}
+[data-sablon=lacivert] #anasayfa{order:1}[data-sablon=lacivert] #kunye{order:2}[data-sablon=lacivert] #sihirbaz{order:3}[data-sablon=lacivert] #galeri{order:4}
+[data-sablon=lacivert] .giris{background:var(--dark);border:0;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);padding-left:max(var(--gut),calc((100vw - var(--maxw))/2 + var(--gut)))}
+[data-sablon=lacivert] .giris-metin{color:#fff;padding-left:clamp(24px,5vw,88px)}
+[data-sablon=lacivert] .giris-metin h1,[data-sablon=lacivert] .giris-metin .lead,[data-sablon=lacivert] .giris-metin .link-arrow,[data-sablon=lacivert] .yazi-form label{color:#fff}
+[data-sablon=lacivert] .giris-foto{min-height:min(70vh,620px);margin-block:clamp(28px,4vw,56px) -56px;border-radius:6px;overflow:hidden;z-index:2}
+[data-sablon=lacivert] .yazi-satir{border:0}
+[data-sablon=lacivert] .kunye{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:100%;max-width:var(--maxw);margin:0 auto;padding:96px var(--gut) 0}
+[data-sablon=lacivert] .kunye li{border-right:3px solid var(--brand);padding:2px 16px 2px 16px;font-size:.95rem;line-height:1.45;color:var(--ink-2)}
+[data-sablon=lacivert] .kunye b{display:block;font-weight:600;font-size:1.12rem}
+[data-sablon=lacivert] #sihirbaz{background:none}
+[data-sablon=lacivert] .wizard{background:var(--surface-2);border:0}
+[data-sablon=lacivert] #galeri{background:var(--surface-2)}
+[data-sablon=lacivert] #kutlama{padding-top:clamp(56px,7vw,104px)}
+[data-sablon=lacivert] .duvar{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+[data-sablon=lacivert] .duvar a,[data-sablon=lacivert] .duvar a.buyuk{grid-column:auto;grid-row:auto;aspect-ratio:4/5}
+[data-sablon=lacivert] .dizin-liste{border:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+[data-sablon=lacivert] .dizin-liste a{border:1px solid var(--line);border-radius:6px;padding:20px;font-size:calc(1.9rem*var(--fo));line-height:1.2;align-items:center}
+[data-sablon=lacivert] .dizin-liste a:last-child{grid-column:1/-1;background:var(--dark);color:#fff}
+[data-sablon=lacivert] .dizin-liste a:last-child span{color:var(--on-dark-muted)}
+[data-sablon=lacivert] .dizin-liste a:hover{border-color:var(--brand)}
+[data-sablon=lacivert] .dizin-foto{aspect-ratio:1/1}
+[data-sablon=lacivert] .hakkinda{align-items:center;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+[data-sablon=lacivert] .hakkinda img{order:2;aspect-ratio:1/1}
+[data-sablon=lacivert] .merdiven b{font-size:calc(clamp(3.2rem,7vw,6rem)*var(--fo))}
+[data-sablon=lacivert] .page-hero{background:var(--surface-2);border:0}
+@media(max-width:860px){[data-sablon=lacivert] .giris{grid-template-columns:1fr;padding-left:0}[data-sablon=lacivert] .giris-foto{order:2;margin:0 var(--gut) -40px;width:auto;min-height:0;aspect-ratio:4/3}[data-sablon=lacivert] .giris-metin{padding:36px var(--gut) 30px}[data-sablon=lacivert] .giris-metin h1{font-size:calc(clamp(3.3rem,14vw,4.8rem)*var(--fo))}[data-sablon=lacivert] .kunye{grid-template-columns:1fr 1fr;gap:22px 8px;padding-top:72px}[data-sablon=lacivert] .duvar{grid-template-columns:repeat(2,minmax(0,1fr))}[data-sablon=lacivert] .hakkinda{grid-template-columns:1fr}[data-sablon=lacivert] .hakkinda img{order:0}}
+@media(max-width:520px){[data-sablon=lacivert] .dizin-liste{grid-template-columns:1fr}[data-sablon=lacivert] .dizin-liste a{padding:16px}}

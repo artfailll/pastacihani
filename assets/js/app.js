@@ -34,7 +34,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   const burger = $(".hamburger");
-  const setMenu = (open) => { nav.classList.toggle("open", open); burger.setAttribute("aria-expanded", String(open)); burger.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç"); };
+  const setMenu = (open) => { nav.classList.toggle("open", open); burger.setAttribute("aria-expanded", String(open)); burger.setAttribute("aria-label", (window.pcT || String)(open ? "Menüyü kapat" : "Menüyü aç")); };
   burger.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
   $$(".nav-links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));

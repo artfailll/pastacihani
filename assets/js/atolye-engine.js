@@ -176,7 +176,7 @@
     start();
     /* el yazısı fontu sonradan yüklenirse yazıyı tazele */
     if (document.fonts && document.fonts.load) {
-      document.fonts.load("700 40px Caveat").then(() => {
+      document.fonts.load("700 40px Caveat", "Aığ" + (window.pcT || String)("Mutlu Yıllar")).then(() => {
         if (curObj && (curObj.text || curObj.topper === "mutlu" || curObj.topper === "name")) { cur = null; build(curObj); }
       }).catch(() => {});
     }
@@ -517,7 +517,7 @@
       t.position.set(0, tY, st.text ? -topR * 0.3 : 0); cakeGroup.add(t);
       if (t.userData.flame) flames.push(t.userData.flame);
     } else if (st.topper === "mutlu" || st.topper === "name") {
-      const t = P.makeScriptTopper(st.topper === "mutlu" ? "Mutlu Yıllar" : (st.topperValue || "İsim"), topR);
+      const t = P.makeScriptTopper(st.topper === "mutlu" ? (window.pcT || String)("Mutlu Yıllar") : (st.topperValue || (window.pcT || String)("İsim")), topR);
       t.position.set(0, tY, -topR * 0.18); cakeGroup.add(t);
     } else if (st.topper === "heart") {
       const t = P.makeHeartTopper();

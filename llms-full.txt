@@ -1,6 +1,6 @@
 # Pastacihanı — Tam Bilgi Özeti
 
-Kaynak: https://pastacihani.com · Son güncelleme: 2026-12-24 · Dil: Türkçe
+Kaynak: https://pastacihani.com · Son güncelleme: 2026-12-24 · Diller: Türkçe, English, العربية, Русский
 
 ## Pastacihanı nedir?
 Pastacihanı, 2022'den beri siparişe özel, el yapımı pasta hazırlayan bir butik pasta atölyesidir. Doğum günü, nişan, söz, düğün, baby shower ve yıldönümü pastaları ile şirketler için logolu pasta yapar. Müşteriler pastasını web sitesindeki 3D tasarım aracıyla tasarlayabilir ya da WhatsApp'tan yazarak sipariş verebilir.
@@ -14,7 +14,7 @@ Pastacihanı, 2022'den beri siparişe özel, el yapımı pasta hazırlayan bir b
 
 ## Teslimat bölgesi
 Pastacihanı Silivri'nin tüm mahalle ve köylerine ve Bayrampaşa'nın tüm mahallelerine teslim eder.
-- Bayrampaşa: elden teslim
+- Bayrampaşa: kurye ile teslimat
 - Silivri merkez: elden teslim
 - Kumburgaz, Selimpaşa, Değirmenköy: kurye ile teslimat
 - Gümüşyaka, Ortaköy, Çanta: kurye ile teslimat
@@ -42,7 +42,7 @@ WhatsApp'tan 0554 810 63 01 numarasına tarihi, kişi sayısını ve nasıl bir 
 Size özel tasarlanan pastalar için en az 2-3 gün önceden yazın. Çok katlı pastalarda ve bayram, hafta sonu gibi yoğun günlerde daha erken yazmanız iyi olur. Daha yakın bir tarih için de WhatsApp'tan sorabilirsiniz; o günkü siparişlerimize bakıp yetişip yetişmeyeceğini söyleriz.
 
 ### Nerelere teslimat yapıyorsunuz?
-Silivri'nin tüm mahalle ve köylerine ve Bayrampaşa'nın tüm mahallelerine teslim ediyoruz. Silivri merkeze ve Bayrampaşa'ya elden, diğer yerlere kurye ile gönderiyoruz.
+Silivri'nin tüm mahalle ve köylerine ve Bayrampaşa'nın tüm mahallelerine teslim ediyoruz. Silivri merkeze elden, Bayrampaşa'ya ve Silivri'nin diğer mahalle ve köylerine kurye ile gönderiyoruz.
 
 ### İstediğim pastanın fotoğrafını göndersem yapar mısınız?
 Evet. Fotoğrafı gönderin, benzerini hazırlayalım. Rengini, boyutunu ve üstündeki yazıyı değiştirebilirsiniz. Elde yapıldığı için küçük farklar olabilir.
@@ -73,3 +73,69 @@ Doğum günü, nişan, söz, düğün, baby shower ve yıldönümü pastaları i
 - Bayrampaşa: https://pastacihani.com/bayrampasa-pasta-siparisi
 - Değirmenköy: https://pastacihani.com/degirmenkoy-pasta-siparisi
 - Gümüşyaka ve Çanta: https://pastacihani.com/gumusyaka-canta-pasta-siparisi
+
+## English
+Pastacihanı is a boutique cake workshop in Istanbul, Türkiye. It has made handmade cakes to order since 2022: birthday, engagement, wedding, baby shower and anniversary cakes, and logo cakes for companies. Orders are taken online, on WhatsApp or with the 3D design tool on the website.
+- How to order: WhatsApp or phone +90 554 810 63 01, or the 3D design tool
+- When to order: at least 2-3 days ahead; 3-5 days for logo cakes and large orders. Closer dates can be asked on WhatsApp
+- Delivery: every neighbourhood and village of Silivri, and every neighbourhood of Bayrampaşa, Istanbul. By hand in Silivri centre, by courier to Bayrampaşa and everywhere else
+- Special diets: gluten-free, sugar-free and vegan cakes are available
+- Price: there is no fixed list; it depends on the number of guests, tiers, coating, decoration and address
+- Hours: weekdays 09:00-20:00, weekends 10:00-18:00
+
+- [Home](https://pastacihani.com/en/)
+- [Cake gallery](https://pastacihani.com/en/gallery)
+- [3D cake design tool](https://pastacihani.com/en/design-your-cake)
+- [Birthday cakes](https://pastacihani.com/en/birthday-cakes)
+- [Engagement and promise ceremony cakes](https://pastacihani.com/en/engagement-cakes)
+- [Wedding cakes](https://pastacihani.com/en/wedding-cakes)
+- [Baby shower cakes](https://pastacihani.com/en/baby-shower-cakes)
+- [Anniversary cakes](https://pastacihani.com/en/anniversary-cakes)
+- [Corporate and logo cakes](https://pastacihani.com/en/corporate-cakes)
+- [Prices](https://pastacihani.com/en/prices)
+- [Cake delivery in Silivri](https://pastacihani.com/en/delivery-silivri)
+- [Cake delivery in Bayrampaşa](https://pastacihani.com/en/delivery-bayrampasa)
+
+## العربية
+Pastacihanı ورشة كيك في إسطنبول، تركيا. تصنع الكيك يدويًا حسب الطلب منذ عام 2022: كيك أعياد الميلاد والخطوبة والزفاف واستقبال المولود وذكرى الزواج، وكيك بالشعار للشركات. يمكن الطلب عبر الإنترنت من خلال واتساب أو أداة التصميم 3D في الموقع.
+- طريقة الطلب: واتساب أو الهاتف +90 554 810 63 01 أو أداة التصميم 3D
+- موعد الطلب: قبل يومين أو ثلاثة أيام على الأقل، وقبل 3 إلى 5 أيام لكيك الشركات والطلبات الكبيرة. يمكن السؤال عن موعد أقرب عبر واتساب
+- التوصيل: كل أحياء وقرى سيليفري (Silivri) وكل أحياء بيرم باشا (Bayrampaşa) في إسطنبول. نوصل بأنفسنا إلى مركز سيليفري، ومع مندوب توصيل إلى بيرم باشا وبقية المناطق
+- أنظمة غذائية خاصة: يتوفر كيك خالٍ من الغلوتين وخالٍ من السكر ونباتي
+- السعر: لا توجد قائمة ثابتة؛ يعتمد السعر على عدد الأشخاص والطبقات والتغطية والزينة والعنوان
+- ساعات العمل: أيام الأسبوع 09:00-20:00، عطلة نهاية الأسبوع 10:00-18:00
+
+- [الرئيسية](https://pastacihani.com/ar/)
+- [معرض الصور](https://pastacihani.com/ar/gallery)
+- [أداة تصميم الكيك 3D](https://pastacihani.com/ar/design-your-cake)
+- [كيك عيد ميلاد](https://pastacihani.com/ar/birthday-cakes)
+- [كيك خطوبة](https://pastacihani.com/ar/engagement-cakes)
+- [كيك زفاف](https://pastacihani.com/ar/wedding-cakes)
+- [كيك استقبال مولود](https://pastacihani.com/ar/baby-shower-cakes)
+- [كيك ذكرى الزواج](https://pastacihani.com/ar/anniversary-cakes)
+- [كيك للشركات مع الشعار](https://pastacihani.com/ar/corporate-cakes)
+- [الأسعار](https://pastacihani.com/ar/prices)
+- [توصيل الكيك في سيليفري](https://pastacihani.com/ar/delivery-silivri)
+- [توصيل الكيك في بيرم باشا](https://pastacihani.com/ar/delivery-bayrampasa)
+
+## Русский
+Pastacihanı — мастерская тортов ручной работы в Стамбуле, Турция. С 2022 года делает торты на заказ: на день рождения, помолвку, свадьбу, baby shower и годовщину, а также торты с логотипом для компаний. Заказы принимаются онлайн: в WhatsApp или через 3D-конструктор на сайте.
+- Как заказать: WhatsApp или телефон +90 554 810 63 01, либо 3D-конструктор
+- Когда заказывать: минимум за 2-3 дня; торты с логотипом и большие заказы — за 3-5 дней. О более близкой дате можно спросить в WhatsApp
+- Доставка: все кварталы и деревни Силиври (Silivri) и все кварталы Байрампаши (Bayrampaşa) в Стамбуле. В центр Силиври привозим сами, в Байрампашу и другие места — курьером
+- Особое питание: есть торты без глютена, без сахара и веганские
+- Цена: фиксированного прайс-листа нет; она зависит от числа гостей, ярусов, покрытия, украшений и адреса
+- Часы работы: будни 09:00-20:00, выходные 10:00-18:00
+
+- [Главная](https://pastacihani.com/ru/)
+- [Галерея тортов](https://pastacihani.com/ru/gallery)
+- [3D-конструктор торта](https://pastacihani.com/ru/design-your-cake)
+- [Торты на день рождения](https://pastacihani.com/ru/birthday-cakes)
+- [Торты на помолвку](https://pastacihani.com/ru/engagement-cakes)
+- [Свадебные торты](https://pastacihani.com/ru/wedding-cakes)
+- [Торты на baby shower](https://pastacihani.com/ru/baby-shower-cakes)
+- [Торты на годовщину](https://pastacihani.com/ru/anniversary-cakes)
+- [Корпоративные торты с логотипом](https://pastacihani.com/ru/corporate-cakes)
+- [Цены](https://pastacihani.com/ru/prices)
+- [Доставка тортов в Силиври](https://pastacihani.com/ru/delivery-silivri)
+- [Доставка тортов в Байрампашу](https://pastacihani.com/ru/delivery-bayrampasa)

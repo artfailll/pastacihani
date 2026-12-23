@@ -5,6 +5,9 @@
    ============================================================ */
 (function () {
   "use strict";
+  /* Diğer dillerde /assets/js/dil-*.js çevirir; Türkçe sayfada metin olduğu gibi kalır */
+  var T = window.pcT || function (s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }); };
+  var MSJ = window.pcMsj || T;
   const $ = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => [...(c || document).querySelectorAll(s)];
   const PC = window.PC || {};
@@ -152,7 +155,7 @@
       });
       backBtn.classList.toggle("hidden", n === 1);
       nav.style.display = n === 4 ? "none" : "flex";
-      nextBtn.textContent = n === 3 ? "Sonuçları Gör" : "Devam";
+      nextBtn.textContent = n === 3 ? T("Sonuçları Gör", {}) : T("Devam", {});
       refreshNext();
     }
     function canAdvance() {
@@ -208,13 +211,13 @@
       // ALL_PRODUCTS kartları kaldırıldı — sadece Cloudinary galeri göster
       results.innerHTML = "";
       results.style.display = "none";
-      summary.textContent = `${state.day} · ${state.people} kişilik · ${state.catName}`;
+      summary.textContent = T("{gun} · {n} kişilik · {tur}", { gun: state.day, n: state.people, tur: state.catName });
       // Galeriyle eşli çalışma: seçilen kategoriyi galeride aç
       if (galBtn) {
-        galBtn.href = `/galeri?kat=${encodeURIComponent(state.cat)}`;
-        galBtn.textContent = `Galeride ${state.catName} Tasarımları`;
+        galBtn.href = `${T("/galeri", {})}?kat=${encodeURIComponent(state.cat)}`;
+        galBtn.textContent = T("Galeride {tur} Tasarımları", { tur: state.catName });
       }
-      const msg = `Merhaba Pastacihanı, hızlı sipariş tercihlerim:\n• Tarih: ${state.day}\n• Kişi: ${state.people} kişilik\n• Tür: ${state.catName}\nUygun seçenekler için bilgi alabilir miyim?`;
+      const msg = MSJ("Merhaba Pastacihanı, hızlı sipariş tercihlerim:\n• Tarih: {gun}\n• Kişi: {n} kişilik\n• Tür: {tur}\nUygun seçenekler için bilgi alabilir miyim?", { gun: state.day, n: state.people, tur: state.catName });
       waBtn.href = waURL(msg);
 
       // Galeriden örnekler (Cloudinary) — seçilen kategoriye göre 10 görsel
@@ -232,7 +235,7 @@
 
     function renderGalleryStrip(slug) {
       if (!strip || !stripGrid) return;
-      const galHref = `/galeri?kat=${encodeURIComponent(slug)}`;
+      const galHref = `${T("/galeri", {})}?kat=${encodeURIComponent(slug)}`;
       if (stripMore) stripMore.href = galHref;
       strip.hidden = false;
       // iskelet
@@ -243,11 +246,11 @@
         stripGrid.innerHTML = "";
         const pics = (resources || []).slice(0, 9);
         if (!pics.length) { strip.hidden = true; return; }
-        const lbItems = pics.map((r) => ({ img: cldBig(r), title: CAT_NAMES[slug] || "Pastacihanı" }));
+        const lbItems = pics.map((r) => ({ img: cldBig(r), title: T(CAT_NAMES[slug] || "Pastacihanı", {}) }));
         pics.forEach((r, i) => {
           const cell = document.createElement("button");
           cell.type = "button"; cell.className = "wg-cell";
-          cell.innerHTML = `<img loading="lazy" decoding="async" alt="${(CAT_NAMES[slug] || "Pasta")} örneği" src="${cldThumb(r)}">`;
+          cell.innerHTML = `<img loading="lazy" decoding="async" alt="${T("{tur} örneği", { tur: CAT_NAMES[slug] || "Pasta" })}" src="${cldThumb(r)}">`;
           cell.addEventListener("click", () => { if (PC.openLightbox) PC.openLightbox(lbItems, i); });
           stripGrid.appendChild(cell);
         });
@@ -329,8 +332,8 @@
     if (window.matchMedia("(max-width: 900px)").matches) { bubble.remove(); return; }
     try { if (sessionStorage.getItem("pcBubble")) { bubble.remove(); return; } } catch (e) {}
     const remember = () => { try { sessionStorage.setItem("pcBubble", "1"); } catch (e) {} };
-    titleEl.textContent = "Sipariş vermek ister misiniz?";
-    subEl.textContent = "Tarihi ve kişi sayısını WhatsApp'tan yazın";
+    titleEl.textContent = T("Sipariş vermek ister misiniz?", {});
+    subEl.textContent = T("Tarihi ve kişi sayısını WhatsApp'tan yazın", {});
     let timer;
     closeBtn.addEventListener("click", (e) => {
       e.preventDefault(); e.stopPropagation();

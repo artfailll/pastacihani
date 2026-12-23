@@ -204,7 +204,7 @@ const FAVORITES = FAVORITE_CODES.map((code) => ALL_PRODUCTS.find((p) => p.code =
 const FAQS = [
   { q: "Pasta siparişi nasıl verilir?", a: "WhatsApp'tan 0554 810 63 01 numarasına tarihi, kişi sayısını ve nasıl bir pasta istediğinizi yazın. Galeriden bir örnek seçebilir ya da pastanızı 3D tasarım aracında kendiniz hazırlayıp gönderebilirsiniz. Fiyatı söyleriz, siz onaylayınca hazırlamaya başlarız." },
   { q: "Kaç gün önceden sipariş vermeliyim?", a: "Size özel tasarlanan pastalar için en az 2-3 gün önceden yazın. Çok katlı pastalarda ve bayram, hafta sonu gibi yoğun günlerde daha erken yazmanız iyi olur. Daha yakın bir tarih için de WhatsApp'tan sorabilirsiniz; o günkü siparişlerimize bakıp yetişip yetişmeyeceğini söyleriz." },
-  { q: "Nerelere teslimat yapıyorsunuz?", a: "Silivri'nin tüm mahalle ve köylerine ve Bayrampaşa'nın tüm mahallelerine teslim ediyoruz. Silivri merkeze ve Bayrampaşa'ya elden, diğer yerlere kurye ile gönderiyoruz." },
+  { q: "Nerelere teslimat yapıyorsunuz?", a: "Silivri'nin tüm mahalle ve köylerine ve Bayrampaşa'nın tüm mahallelerine teslim ediyoruz. Silivri merkeze elden, Bayrampaşa'ya ve Silivri'nin diğer mahalle ve köylerine kurye ile gönderiyoruz." },
   { q: "İstediğim pastanın fotoğrafını göndersem yapar mısınız?", a: "Evet. Fotoğrafı gönderin, benzerini hazırlayalım. Rengini, boyutunu ve üstündeki yazıyı değiştirebilirsiniz. Elde yapıldığı için küçük farklar olabilir." },
   { q: "Glutensiz, şekersiz veya vegan pasta yapıyor musunuz?", a: "Evet, üçünü de hazırlayabiliyoruz. Sipariş verirken belirtmeniz yeterli. Alerjiniz varsa onu da mutlaka yazın." },
   { q: "Pasta fiyatları ne kadar?", a: "Fiyat; kişi sayısına, kat sayısına, kaplamaya, süslere ve teslimat adresine göre değişir. İstediğiniz pastayı WhatsApp'tan yazın, net fiyatı söyleyelim. Ayrıntılar pasta fiyatları sayfamızda." },
@@ -217,7 +217,7 @@ const DELIVERY_ZONES = [
   { zone: "Kumburgaz · Selimpaşa · Değirmenköy", note: "Kurye ile teslimat" },
   { zone: "Gümüşyaka · Ortaköy · Çanta", note: "Kurye ile teslimat" },
   { zone: "Silivri'nin tüm köyleri", note: "Kurye ile teslimat" },
-  { zone: "Bayrampaşa", note: "Elden teslim" },
+  { zone: "Bayrampaşa", note: "Kurye ile teslimat" },
 ];
 
 /* Güven rozetleri */

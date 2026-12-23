@@ -1,0 +1,149 @@
+/* VİTRİN — varsayılan tasarım. Girişte kendi kendine kurulan 3D pastalar.
+   Renkler girişteki dört pastadan gelir: kiraz, şeker pembesi, limon, fıstık, bebe mavisi. */
+:root[data-sablon=vitrin]{
+  --pembe:#FFC2D2;--limon:#FFDC7C;--fistik:#B5E0CB;--mavi:#BFD6F8;--visne:#4A0820;
+  --zemin:var(--pembe);--isik:#FFD3DE;
+  --bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#FFE9EF;--kart:#FFFFFF;--nav-bg:var(--zemin);
+  --ink:#4A0820;--ink-2:#5F2437;--muted:#7D4C5B;--line:#EBCBD5;--line-2:#C08C9D;
+  --brand:#CC0D2C;--brand-hover:#A00A23;--brand-tint:#FFE1E8;--accent:#FFC2D2;
+  --dark:#4A0820;--on-dark:#FFFFFF;--on-dark-muted:#EDC3CF;--serit:#4A0820;--serit-yazi:#FFE1E8;--bant:#FFDC7C;--bant-yazi:#4A0820;
+  --kose:28px;--btn-kose:999px;--foto-kose:24px;--ba:-.005em;
+  --h1:clamp(4.4rem,8.3vw,8rem);--h2:clamp(3.1rem,5.4vw,5rem);--h3:clamp(1.8rem,2.4vw,2.2rem);
+  --damla:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 564 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0V12V13a17 17 0 0 0 34 0V12a11 9 0 0 1 22 0V37a15 15 0 0 0 30 0V12a9 9 0 0 1 18 0V18a20 20 0 0 0 40 0V12a13 9 0 0 1 26 0V12a14 14 0 0 0 28 0V12a10 9 0 0 1 20 0V40a18 18 0 0 0 36 0V12a12 9 0 0 1 24 0V18a16 16 0 0 0 32 0V12a9 9 0 0 1 18 0V25a21 21 0 0 0 42 0V12a14 9 0 0 1 28 0V12a15 15 0 0 0 30 0V12a10 9 0 0 1 20 0V36a18 18 0 0 0 36 0V12a11 9 0 0 1 22 0V19a17 17 0 0 0 34 0V12a12 9 0 0 1 24 0V0z'/%3E%3C/svg%3E");
+}
+[data-sablon=vitrin] h1,[data-sablon=vitrin] h2{text-wrap:balance}
+[data-sablon=vitrin] .btn{font-weight:700}
+[data-sablon=vitrin] .btn-line{border-width:2px}
+[data-sablon=vitrin] .nav,[data-sablon=vitrin] .nav.scrolled{border-bottom:0;transition:background .45s}
+[data-sablon=vitrin] .nav.scrolled{background:#fff;box-shadow:0 1px 0 var(--line)}
+[data-sablon=vitrin] .nav-links a{font-weight:600}
+[data-sablon=vitrin] .brand img{border-radius:50%}
+[data-sablon=vitrin] .brand-name small{font-weight:600;color:var(--ink-2)}
+[data-sablon=vitrin] .footer .brand-name small{color:var(--on-dark-muted)}
+
+/* Giriş */
+[data-sablon=vitrin] .giris{position:relative;z-index:3;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);min-height:clamp(520px,calc(100svh - 170px),800px);background:var(--zemin);border:0;transition:background .45s}
+[data-sablon=vitrin] .giris::after,[data-sablon=vitrin] .page-hero::after{content:"";position:absolute;right:0;left:0;top:calc(100% - 1px);height:51px;background:var(--zemin);-webkit-mask:var(--damla) 0 0/479px 51px repeat-x;mask:var(--damla) 0 0/479px 51px repeat-x;transition:background .45s;pointer-events:none}
+[data-sablon=vitrin] .giris + *{padding-top:clamp(104px,11vw,160px)}
+[data-sablon=vitrin] .giris-metin{grid-area:1/1/2/2;position:relative;z-index:2;pointer-events:none;padding-block:28px 40px}
+[data-sablon=vitrin] .giris-metin > *{pointer-events:auto}
+[data-sablon=vitrin] .giris-metin h1{margin-bottom:18px}
+[data-sablon=vitrin] .giris-metin .lead{max-width:44ch;margin-bottom:24px;font-size:1.14rem;line-height:1.5}
+[data-sablon=vitrin] .giris-foto:not([data-video]){grid-area:1/1/2/3;min-height:0;background:none;--pasta-sol:.43;--pasta-ust:.03;--pasta-alt:.1}
+[data-sablon=vitrin] .giris-foto[data-video]{margin:24px 0 32px var(--gut);border-radius:32px;overflow:hidden;min-height:0}
+[data-sablon=vitrin] .giris-foto[data-pasta] > img{inset:3% auto 10% 0;width:57%;height:87%;object-fit:contain;animation:vitrin-kapak .4s 2.4s both}
+[data-sablon=vitrin] .giris-foto.hazir > img{display:none}
+@keyframes vitrin-kapak{from{opacity:0}}
+.pasta-tuval{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;animation:vitrin-kapak .25s both}
+.pasta-tuval:active{cursor:grabbing}
+.pasta-dugme{position:absolute;z-index:3;left:28.5%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;background:#fff;border-radius:99px}
+.pasta-dugme button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.pasta-sec::before{content:"";width:24px;height:24px;border-radius:50%;background:var(--r);box-shadow:inset 0 0 0 1px rgba(74,8,32,.28);transition:transform .25s}
+.pasta-sec[aria-pressed=true]::before{transform:scale(.72);box-shadow:inset 0 0 0 1px rgba(74,8,32,.28),0 0 0 5px #fff,0 0 0 8px var(--ink)}
+.pasta-dugme svg{width:18px;height:18px}
+[data-sablon=vitrin] .yazi-form{max-width:560px}
+[data-sablon=vitrin] .yazi-satir{border:0;padding:6px;overflow:visible}
+[data-sablon=vitrin] .yazi-satir:focus-within{outline:3px solid var(--ink)}
+[data-sablon=vitrin] .yazi-satir button{border-radius:99px;min-height:50px}
+[data-sablon=vitrin] .yazi-satir input{height:50px;padding-right:18px}
+[data-sablon=vitrin] .giris-linkler .link-arrow{color:var(--ink);font-weight:700}
+
+/* Fotoğraf duvarı */
+[data-sablon=vitrin] .duvar{gap:14px}
+[data-sablon=vitrin] .kod{right:10px;bottom:10px;border-radius:99px;padding:7px 12px}
+[data-sablon=vitrin] .item .code{border-radius:99px}
+
+/* Kutlama kartları */
+[data-sablon=vitrin] .dizin{display:block}
+[data-sablon=vitrin] .dizin-foto{display:none}
+[data-sablon=vitrin] .dizin-liste{border:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+[data-sablon=vitrin] .dizin-liste a{--z:var(--pembe);display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;padding:10px 10px 18px;border:0;border-radius:32px;background:var(--z);font-size:calc(2.3rem*var(--fo));line-height:1.05;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+[data-sablon=vitrin] .dizin-liste a::before{content:"";display:block;aspect-ratio:1/1;border-radius:24px;background:#fff var(--foto,none) 50% 45%/cover;margin-bottom:16px}
+[data-sablon=vitrin] .dizin-liste a:first-child{grid-column:span 2}
+[data-sablon=vitrin] .dizin-liste a:first-child::before{aspect-ratio:auto;flex:1;min-height:200px}
+[data-sablon=vitrin] .dizin-liste a:nth-child(4n+2){--z:var(--limon)}
+[data-sablon=vitrin] .dizin-liste a:nth-child(4n+3){--z:var(--fistik)}
+[data-sablon=vitrin] .dizin-liste a:nth-child(4n+4){--z:var(--mavi)}
+[data-sablon=vitrin] .dizin-liste a span{color:var(--ink-2);margin-top:4px}
+[data-sablon=vitrin] .dizin-liste a:not(:has(> i)){padding-inline:10px}
+[data-sablon=vitrin] .dizin-liste a{text-indent:8px}
+[data-sablon=vitrin] .dizin-liste a:hover,[data-sablon=vitrin] .dizin-liste a:focus-visible{color:var(--ink);transform:translateY(-6px) rotate(1deg)}
+
+/* İndirim basamakları: her sipariş bir kat daha */
+[data-sablon=vitrin] .sadakat{border:0}
+[data-sablon=vitrin] .sadakat .btn{background:var(--ink);color:#fff}
+[data-sablon=vitrin] .sadakat .btn:hover{background:var(--brand)}
+[data-sablon=vitrin] .sadakat .wrap{padding-bottom:0}
+[data-sablon=vitrin] .merdiven{border:0;gap:12px;align-items:end}
+[data-sablon=vitrin] .merdiven li{display:flex;flex-direction:column;padding:20px 22px;font-weight:700;background:#fff;border-radius:28px 28px 0 0;min-height:var(--yuk)}
+[data-sablon=vitrin] .merdiven li:nth-child(1){--yuk:150px}
+[data-sablon=vitrin] .merdiven li:nth-child(2){--yuk:195px;background:var(--fistik)}
+[data-sablon=vitrin] .merdiven li:nth-child(3){--yuk:240px;background:var(--pembe)}
+[data-sablon=vitrin] .merdiven li:nth-child(4){--yuk:330px;background:var(--brand);color:#fff}
+[data-sablon=vitrin] .merdiven b{font-size:calc(clamp(4rem,7vw,6.6rem)*var(--fo));line-height:1.1;margin-top:4px}
+[data-sablon=vitrin] .merdiven li:nth-child(4) b{font-size:calc(clamp(5rem,10.5vw,10rem)*var(--fo))}
+
+/* 3D araç, sipariş, teslimat */
+[data-sablon=vitrin] .arac{background:var(--fistik);border-radius:36px;padding:clamp(16px,2.4vw,28px);padding-left:clamp(24px,5vw,72px);max-width:calc(var(--maxw) - 2*var(--gut));margin-inline:auto}
+[data-sablon=vitrin] #arac{padding-inline:var(--gut)}
+[data-sablon=vitrin] .arac .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+[data-sablon=vitrin] .arac .btn:hover{background:var(--brand);border-color:var(--brand)}
+[data-sablon=vitrin] .wizard{border:0}
+[data-sablon=vitrin] .hakkinda{align-items:center}
+[data-sablon=vitrin] .hakkinda img{border-radius:36px}
+[data-sablon=vitrin] #teslimat{background:var(--mavi)}
+[data-sablon=vitrin] .teslimat{border:0;background:none;gap:14px;overflow:visible}
+[data-sablon=vitrin] .teslimat > div{background:#fff;border:0!important;border-radius:32px}
+[data-sablon=vitrin] .teslimat h3{font-size:calc(clamp(2.6rem,4.4vw,4rem)*var(--fo))}
+[data-sablon=vitrin] .contact-card{background:var(--limon);border:0}
+[data-sablon=vitrin] .contact-card .cinfo,[data-sablon=vitrin] .contact-card .cinfo-row{border-color:rgba(74,8,32,.22)}
+[data-sablon=vitrin] .contact-card .ck{color:var(--ink-2)}
+[data-sablon=vitrin] .hours{background:var(--surface-2);border:0}
+[data-sablon=vitrin] .hours dt,[data-sablon=vitrin] .hours p{color:var(--ink-2)!important}
+[data-sablon=vitrin] .hours .ig-card{background:#fff}
+[data-sablon=vitrin] .faq-wrap{border-top:0}
+[data-sablon=vitrin] .faq-item{border:0;background:var(--surface-2);border-radius:22px;margin-bottom:10px;padding-inline:22px}
+[data-sablon=vitrin] .faq-q{padding:18px 0}
+[data-sablon=vitrin] .app-sec{border-top:0;background:var(--fistik)}
+[data-sablon=vitrin] .app-note{color:var(--ink-2)}
+[data-sablon=vitrin] .promo-modal{background:rgba(74,8,32,.6)}
+[data-sablon=vitrin] .promo-modal .pm-card{background:var(--limon)}
+[data-sablon=vitrin] .pm-ladder li.gold b{color:var(--brand)}
+[data-sablon=vitrin] .pm-x{top:12px;left:12px;width:44px;height:44px;border-radius:50%}
+[data-sablon=vitrin] .pm-x:focus{outline:0}
+[data-sablon=vitrin] .pm-x:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+
+/* İç sayfalar */
+[data-sablon=vitrin] .page-hero{position:relative;z-index:2;background:var(--zemin);border:0}
+[data-sablon=vitrin] .page-hero + *{padding-top:clamp(92px,9vw,130px)}
+[data-sablon=vitrin] .side-card,[data-sablon=vitrin] .area-cols{border:0;background:var(--surface-2)}
+[data-sablon=vitrin] .area-col{background:none;border:0!important}
+[data-sablon=vitrin] .callout{background:var(--limon);border:0}
+
+@media(max-width:1020px){[data-sablon=vitrin] .nav-links{background:#fff}}
+@media(max-width:1000px){[data-sablon=vitrin] .dizin-liste{grid-template-columns:repeat(2,minmax(0,1fr))}[data-sablon=vitrin] .dizin-liste a:first-child::before{flex:none;aspect-ratio:2/1;min-height:0}}
+@media(max-width:860px){
+  [data-sablon=vitrin] .giris{display:flex;flex-direction:column;min-height:0}
+  [data-sablon=vitrin] .giris-foto:not([data-video]){order:-1;width:100%;aspect-ratio:auto;height:min(41svh,100vw);max-height:none;--pasta-sol:0;--pasta-ust:0;--pasta-alt:.14}
+  [data-sablon=vitrin] .giris-foto[data-video]{margin:12px var(--gut) 0;width:auto;aspect-ratio:1/1}
+  [data-sablon=vitrin] .giris-foto[data-pasta] > img{inset:0 0 12% 0;width:100%;height:88%}
+  [data-sablon=vitrin] .giris-metin{padding:14px var(--gut) 22px}
+  [data-sablon=vitrin] .giris-metin h1{font-size:calc(clamp(3.5rem,16.4vw,6rem)*var(--fo));margin-bottom:12px}
+  [data-sablon=vitrin] .giris-metin .lead{font-size:1.05rem;margin-bottom:18px}
+  .pasta-dugme{left:50%;bottom:6px}
+  [data-sablon=vitrin] .arac{padding:12px 12px 28px;gap:20px}
+  [data-sablon=vitrin] .arac > div{padding-inline:12px}
+}
+@media(max-width:760px){
+  [data-sablon=vitrin] .duvar{gap:10px}
+  [data-sablon=vitrin] .merdiven{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  [data-sablon=vitrin] .merdiven li{padding:12px 8px;border-radius:18px 18px 0 0;font-size:.82rem;line-height:1.25;min-height:calc(var(--yuk)*.82)}
+  [data-sablon=vitrin] .merdiven b,[data-sablon=vitrin] .merdiven li:nth-child(4) b{font-size:calc(clamp(2.3rem,10.5vw,4.4rem)*var(--fo))}
+}
+@media(max-width:480px){[data-sablon=vitrin] .dizin-liste{gap:10px}[data-sablon=vitrin] .dizin-liste a{font-size:calc(1.95rem*var(--fo));border-radius:26px;padding:8px 8px 14px}[data-sablon=vitrin] .dizin-liste a::before{border-radius:19px;margin-bottom:12px}[data-sablon=vitrin] .dizin-liste a span{font-size:.86rem}}
+@media(max-width:420px){[data-sablon=vitrin] .yazi-satir{border-radius:32px}[data-sablon=vitrin] .yazi-satir button{height:50px}}
+[data-sablon=vitrin] .sec-head .meta{max-width:64ch}
+[data-sablon=vitrin] .linkgrid a{border-radius:0}
+[data-sablon=vitrin] main:has(> .page-hero:last-child) + .footer{padding-top:120px}
+@media(max-width:680px){[data-sablon=vitrin] .cover .ov b,[data-sablon=vitrin] .cover .ov span{display:block}[data-sablon=vitrin] .cover .ov span{margin-top:2px}}
+@media(max-width:350px){[data-sablon=vitrin] .merdiven li{font-size:.72rem;padding-inline:6px}[data-sablon=vitrin] .merdiven b,[data-sablon=vitrin] .merdiven li:nth-child(4) b{font-size:calc(1.8rem*var(--fo))}}

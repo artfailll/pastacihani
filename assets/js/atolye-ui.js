@@ -5,6 +5,9 @@
    ============================================================ */
 (function () {
   "use strict";
+  /* Diğer dillerde /assets/js/dil-*.js çevirir; WhatsApp mesajı müşterinin dilinde ve Türkçe gider */
+  const TR = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+  const T = window.pcT || TR;
   const $ = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => [...(c || document).querySelectorAll(s)];
 
@@ -102,6 +105,9 @@
   const COATING_LABEL = { santi: "krem şanti", butter: "buttercream", fondant: "fondant", naked: "naked cake" };
   const DRIP_LABEL = { sutlu: "sütlü çikolata drip", beyaz: "beyaz çikolata drip", karamel: "karamel drip" };
 
+  /* ekranda görünen adlar sayfanın dilinde; durumdaki (state) değerler hep Türkçe */
+  const L = (s) => T(s, {});
+
   /* ---- hazır şablonlar ---- */
   const blank = { drip: null, flowers: false, fruit: false, macaron: false, pearls: false, ganache: false, leaf: null, text: "", topper: "none", topperValue: "", candles: 0 };
   const TEMPLATES = [
@@ -178,7 +184,7 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "atl-pill" + (isSel(it) ? " sel" : "");
-      b.innerHTML = render ? render(it) : it.name;
+      b.innerHTML = render ? render(it) : L(it.name);
       b.addEventListener("click", () => { onPick(it); renderControls(); commit(); });
       el.appendChild(b);
     });
@@ -189,13 +195,13 @@
     pillRow($("#optLayers"), [1, 2, 3], null, (n) => state.layers === n, (n) => {
       state.layers = n;
       while (state.flavors.length < n) state.flavors.push("vanilya");
-    }, (n) => `${n} Kat`);
+    }, (n) => T("{n} Kat", { n }));
     const shapeEl = $("#optShape"); shapeEl.innerHTML = "";
     SHAPES.forEach((s) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "atl-shape" + (state.shape === s.key ? " sel" : "");
-      b.innerHTML = `${s.icon}<span>${s.name}</span>`;
+      b.innerHTML = `${s.icon}<span>${L(s.name)}</span>`;
       b.addEventListener("click", () => { state.shape = s.key; renderControls(); commit(); });
       shapeEl.appendChild(b);
     });
@@ -204,7 +210,7 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "atl-size" + (state.size === s.key ? " sel" : "");
-      b.innerHTML = `<strong>${s.label}</strong><span>${s.sub}</span>`;
+      b.innerHTML = `<strong>${s.label}</strong><span>${L(s.sub)}</span>`;
       b.addEventListener("click", () => { state.size = s.key; renderControls(); commit(); });
       sizeEl.appendChild(b);
     });
@@ -215,7 +221,7 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "atl-coat" + (state.coating === c.key ? " sel" : "");
-      b.innerHTML = `<strong>${c.name}</strong><span>${c.sub}</span>`;
+      b.innerHTML = `<strong>${L(c.name)}</strong><span>${L(c.sub)}</span>`;
       b.addEventListener("click", () => { state.coating = c.key; renderControls(); commit(); });
       coatEl.appendChild(b);
     });
@@ -224,13 +230,13 @@
       const w = document.createElement("button");
       w.type = "button";
       w.className = "atl-swatch" + (state.color === c.hex ? " sel" : "");
-      w.title = c.name;
-      w.setAttribute("aria-label", c.name);
+      w.title = L(c.name);
+      w.setAttribute("aria-label", L(c.name));
       w.style.background = c.hex;
       w.addEventListener("click", () => { state.color = c.hex; state.colorName = c.name; renderControls(); commit(); });
       colEl.appendChild(w);
     });
-    $("#colorName").textContent = state.colorName;
+    $("#colorName").textContent = L(state.colorName);
     pillRow($("#optColorMode"), COLOR_MODES, null, (m) => state.colorMode === m.key, (m) => { state.colorMode = m.key; });
 
     /* 3 — süsleme */
@@ -240,7 +246,7 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "atl-chip" + (on ? " sel" : "");
-      b.innerHTML = `<span class="tick"></span>${d.name}`;
+      b.innerHTML = `<span class="tick"></span>${L(d.name)}`;
       b.addEventListener("click", () => {
         if (d.key === "drip") state.drip = state.drip ? null : "sutlu";
         else state[d.key] = !state[d.key];
@@ -252,7 +258,7 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "atl-chip" + (state.leaf === l.key ? " sel" : "");
-      b.innerHTML = `<span class="tick"></span>${l.name}`;
+      b.innerHTML = `<span class="tick"></span>${L(l.name)}`;
       b.addEventListener("click", () => { state.leaf = state.leaf === l.key ? null : l.key; renderControls(); commit(); });
       decEl.appendChild(b);
     });
@@ -270,17 +276,17 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "atl-pill" + (state.topper === t.key ? " sel" : "");
-      b.textContent = t.name;
+      b.textContent = L(t.name);
       b.addEventListener("click", () => { state.topper = t.key; renderControls(); commit(); });
       topEl.appendChild(b);
     });
     const sub = $("#topperSub");
     if (state.topper === "number") {
       sub.className = "topper-sub show";
-      sub.innerHTML = `<label>Rakam</label><input type="text" id="inpTopperVal" maxlength="2" inputmode="numeric" placeholder="örn. 5" value="${state.topperValue.replace(/"/g, "")}" />`;
+      sub.innerHTML = `<label>${L("Rakam")}</label><input type="text" id="inpTopperVal" maxlength="2" inputmode="numeric" placeholder="${L("örn. 5")}" value="${state.topperValue.replace(/"/g, "")}" />`;
     } else if (state.topper === "name") {
       sub.className = "topper-sub show";
-      sub.innerHTML = `<label>İsim</label><input type="text" id="inpTopperVal" maxlength="14" placeholder="örn. Elif" value="${state.topperValue.replace(/"/g, "")}" />`;
+      sub.innerHTML = `<label>${L("İsim")}</label><input type="text" id="inpTopperVal" maxlength="14" placeholder="${L("örn. Ela")}" value="${state.topperValue.replace(/"/g, "")}" />`;
     } else {
       sub.className = "topper-sub";
       sub.innerHTML = "";
@@ -295,13 +301,13 @@
     for (let i = 0; i < state.layers; i++) {
       const row = document.createElement("div");
       row.className = "flavor-row";
-      row.innerHTML = `<div class="fr-label">${labels[i]}</div><div class="fr-opts"></div>`;
+      row.innerHTML = `<div class="fr-label">${L(labels[i])}</div><div class="fr-opts"></div>`;
       const opts = row.querySelector(".fr-opts");
       FLAVORS.forEach((f) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "atl-flavor" + (state.flavors[i] === f.key ? " sel" : "");
-        b.innerHTML = `<span class="fdot" style="background:${f.c}"></span>${f.name}`;
+        b.innerHTML = `<span class="fdot" style="background:${f.c}"></span>${L(f.name)}`;
         b.addEventListener("click", () => { state.flavors[i] = f.key; renderControls(); commit(); });
         opts.appendChild(b);
       });
@@ -311,7 +317,7 @@
 
   /* ============================================================ fiyat */
   const round50 = (n) => Math.round(n / 50) * 50;
-  const fmt = (n) => n.toLocaleString("tr-TR");
+  const fmt = (n) => n.toLocaleString(window.pcT ? "en-US" : "tr-TR");
   function priceRange() {
     let t = PRICING.taban[state.size] || PRICING.taban.m;
     t += (state.layers - 1) * PRICING.katEk;
@@ -334,33 +340,33 @@
   }
 
   /* ============================================================ özet */
-  function flavorName(k) { const f = FLAVORS.find((x) => x.key === k); return f ? f.name.toLowerCase() : k; }
-  function summaryParts() {
+  function flavorName(k, D) { const f = FLAVORS.find((x) => x.key === k); return f ? D(f.name, {}).toLowerCase() : k; }
+  function summaryParts(D = T) {
     const p = [];
-    p.push(`${state.layers} katlı`);
-    p.push(SHAPE_LABEL[state.shape]);
-    let cc = `${state.colorName.toLowerCase()} ${COATING_LABEL[state.coating]}`;
-    if (state.colorMode === "ombre") cc += " (ombre)";
-    if (state.colorMode === "marble") cc += " (mermer)";
+    p.push(D("{n} katlı", { n: state.layers }));
+    p.push(D(SHAPE_LABEL[state.shape], {}));
+    let cc = D("{renk} {kaplama}", { renk: state.colorName, kaplama: COATING_LABEL[state.coating] }).toLowerCase();
+    if (state.colorMode === "ombre") cc += D(" (ombre)", {});
+    if (state.colorMode === "marble") cc += D(" (mermer)", {});
     p.push(cc);
-    if (state.drip) p.push(DRIP_LABEL[state.drip]);
-    if (state.flowers) p.push("şeker çiçekleri");
-    if (state.fruit) p.push("taze meyve");
-    if (state.macaron) p.push("makaron");
-    if (state.leaf) p.push(state.leaf === "gold" ? "altın yaprak" : "gümüş yaprak");
-    if (state.pearls) p.push("inci boncuk");
-    if (state.ganache) p.push("ganaj");
-    if (state.text.trim()) p.push(`“${state.text.trim()}” yazılı`);
-    if (state.topper === "number") p.push(`${state.topperValue || "?"} rakam mumu`);
-    if (state.topper === "mutlu") p.push("“Mutlu Yıllar” topper");
-    if (state.topper === "name") p.push(`“${state.topperValue || "isim"}” topper`);
-    if (state.topper === "heart") p.push("kalp topper");
-    if (state.candles > 0) p.push(`${state.candles} mum`);
+    if (state.drip) p.push(D(DRIP_LABEL[state.drip], {}));
+    if (state.flowers) p.push(D("şeker çiçekleri", {}));
+    if (state.fruit) p.push(D("taze meyve", {}));
+    if (state.macaron) p.push(D("makaron", {}));
+    if (state.leaf) p.push(D(state.leaf === "gold" ? "altın yaprak" : "gümüş yaprak", {}));
+    if (state.pearls) p.push(D("inci boncuk", {}));
+    if (state.ganache) p.push(D("ganaj", {}));
+    if (state.text.trim()) p.push(D("“{yazi}” yazılı", { yazi: state.text.trim() }));
+    if (state.topper === "number") p.push(D("{n} rakam mumu", { n: state.topperValue || "?" }));
+    if (state.topper === "mutlu") p.push(D("“Mutlu Yıllar” topper", {}));
+    if (state.topper === "name") p.push(D("“{yazi}” topper", { yazi: state.topperValue || D("isim", {}) }));
+    if (state.topper === "heart") p.push(D("kalp topper", {}));
+    if (state.candles > 0) p.push(D("{n} mum", { n: state.candles }));
     const fl = state.flavors.slice(0, state.layers);
-    if (state.layers === 1) p.push(`${flavorName(fl[0])} kat`);
-    else if (state.layers === 2) p.push(`alt kat ${flavorName(fl[0])}, üst kat ${flavorName(fl[1])}`);
-    else p.push(`alt ${flavorName(fl[0])}, orta ${flavorName(fl[1])}, üst ${flavorName(fl[2])}`);
-    p.push(SIZE_LABEL[state.size]);
+    if (state.layers === 1) p.push(D("{a} kat", { a: flavorName(fl[0], D) }));
+    else if (state.layers === 2) p.push(D("alt kat {a}, üst kat {b}", { a: flavorName(fl[0], D), b: flavorName(fl[1], D) }));
+    else p.push(D("alt {a}, orta {b}, üst {c}", { a: flavorName(fl[0], D), b: flavorName(fl[1], D), c: flavorName(fl[2], D) }));
+    p.push(D(SIZE_LABEL[state.size], {}));
     return p;
   }
   function renderSummary() {
@@ -383,9 +389,10 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "atl-tpl";
-      b.innerHTML = `<span class="tpl-chip" style="background:${t.chip}"></span><span class="tpl-name">${t.name}</span>`;
+      b.innerHTML = `<span class="tpl-chip" style="background:${t.chip}"></span><span class="tpl-name">${L(t.name)}</span>`;
       b.addEventListener("click", () => {
         Object.assign(state, JSON.parse(JSON.stringify(t.st)));
+        if (state.text) state.text = L(state.text);
         const col = COLORS.find((c) => c.hex === state.color);
         state.colorName = col ? col.name : "Özel";
         while (state.flavors.length < 3) state.flavors.push("vanilya");
@@ -424,18 +431,21 @@
   }
 
   /* ============================================================ WhatsApp + PNG + gerçek pasta */
-  function waMessage() {
+  function waMetin(D) {
     const d = $('#inpDate') && $('#inpDate').value;
-    const a = $('#inpArea') && $('#inpArea').value;
+    const yer = $('#inpArea');
     const extra = [];
-    if (d) extra.push('Teslim tarihi: ' + d.split('-').reverse().join('.'));
-    if (a) extra.push('Teslimat yeri: ' + a);
+    if (d) extra.push(D('Teslim tarihi: {t}', { t: d.split('-').reverse().join('.') }));
+    if (yer && yer.value) extra.push(D('Teslimat yeri: {y}', { y: D === TR ? yer.value : yer.selectedOptions[0].textContent.trim() }));
     return (
-      'Merhaba Pastacihanı, 3D tasarım aracında şu pastayı oluşturdum:\n\n' +
-      summaryParts().join(' · ') + '\n\n' +
+      D('Merhaba Pastacihanı, 3D tasarım aracında şu pastayı oluşturdum:', {}) + '\n\n' +
+      summaryParts(D).join(' · ') + '\n\n' +
       (extra.length ? extra.join('\n') + '\n\n' : '') +
-      'Fiyat ve uygunluk için bilgi alabilir miyim?'
+      D('Fiyat ve uygunluk için bilgi alabilir miyim?', {})
     );
+  }
+  function waMessage() {
+    return T === TR ? waMetin(TR) : waMetin(T) + '\n\n(Türkçe)\n' + waMetin(TR);
   }
   function roundRectPath(x, rx, ry, w, h, r) {
     x.beginPath(); x.moveTo(rx + r, ry);
@@ -468,7 +478,7 @@
         if (line) lines.push(line);
         lines.slice(0, 4).forEach((l, i) => x.fillText(l, W / 2, 990 + i * 52));
                 x.fillStyle = "#333436"; x.font = "500 28px 'Sofia Sans', Arial, sans-serif";
-        x.fillText("Sipariş ve detaylar için WhatsApp'tan yazın", W / 2, 1292);
+        x.fillText(L("Sipariş ve detaylar için WhatsApp'tan yazın"), W / 2, 1292);
         x.fillText("0554 810 63 01 · pastacihani.com", W / 2, H - 50);
         const a = document.createElement("a");
         a.href = x.canvas.toDataURL("image/png");
@@ -502,9 +512,9 @@
   }
 
   function setRealCakeLoading() {
-    $("#realCakeTitle").textContent = "Tasarımın gerçek pastaya dönüşüyor";
+    $("#realCakeTitle").textContent = L("Tasarımın gerçek pastaya dönüşüyor");
     $("#realCakeStatus").style.display = "grid";
-    $("#realCakeStatus").innerHTML = '<div><div class="real-spinner"></div><p>Katları, renkleri ve süslemeleri koruyarak hazırlıyoruz. Genellikle 20–60 saniye sürer; bu pencereyi açık tutabilirsiniz.</p></div>';
+    $("#realCakeStatus").innerHTML = '<div><div class="real-spinner"></div><p>' + L("Katları, renkleri ve süslemeleri koruyarak hazırlıyoruz. Genellikle 20–60 saniye sürer; bu pencereyi açık tutabilirsiniz.") + '</p></div>';
     $("#realCakeResult").classList.remove("show");
   }
 
@@ -551,7 +561,7 @@
       const res = await fetch("/api/realistic-cake", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ imageDataUrl, designSummary: summaryParts().join(" · ") }),
+        body: JSON.stringify({ imageDataUrl, designSummary: summaryParts(TR).join(" · ") }),
         signal: controller.signal
       });
       const data = await res.json().catch(() => ({}));
@@ -561,20 +571,20 @@
       }
       const imageUrl = await waitForRealCake(data.jobId, controller.signal);
       $("#realCakeStatus").style.display = "none";
-      $("#realCakeTitle").textContent = "Gerçek pasta önizlemen hazır";
+      $("#realCakeTitle").textContent = L("Gerçek pasta önizlemen hazır");
       $("#realCakeImage").src = imageUrl;
       $("#realCakeDownload").href = imageUrl;
       $("#realCakeOrder").href = waURL(
-        `${waMessage()}\n\nGerçek pasta önizlemesi: ${imageUrl}`
+        `${waMessage()}\n\n${L("Gerçek pasta önizlemesi:")} ${imageUrl}`
       );
       $("#realCakeResult").classList.add("show");
     } catch (error) {
-      $("#realCakeTitle").textContent = "Görsel hazırlanamadı";
+      $("#realCakeTitle").textContent = L("Görsel hazırlanamadı");
       $("#realCakeStatus").style.display = "grid";
       const message = error?.name === "AbortError"
-        ? "Görsel üretimi beklenenden uzun sürdü. Lütfen tekrar deneyin."
-        : (error.message || "Bir hata oluştu");
-      $("#realCakeStatus").innerHTML = `<div><p>${String(message).replace(/[<>]/g, "")}</p><button type="button" class="btn-ghost" id="realCakeRetry">Tekrar Dene</button></div>`;
+        ? L("Görsel üretimi beklenenden uzun sürdü. Lütfen tekrar deneyin.")
+        : T === TR ? (error.message || "Bir hata oluştu") : L("Görsel üretilemedi. Lütfen tekrar deneyin.");
+      $("#realCakeStatus").innerHTML = `<div><p>${String(message).replace(/[<>]/g, "")}</p><button type="button" class="btn-ghost" id="realCakeRetry">${L("Tekrar Dene")}</button></div>`;
       $("#realCakeRetry").addEventListener("click", createRealCake);
     } finally {
       window.clearTimeout(requestTimeout);

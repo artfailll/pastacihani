@@ -348,7 +348,7 @@
     /* ───────── pastanın üstündeki yazı ───────── */
     var yaziTuval = document.createElement("canvas"); yaziTuval.width = 1024; yaziTuval.height = 760;
     var yaziDoku = new T.CanvasTexture(yaziTuval); yaziDoku.encoding = T.sRGBEncoding; yaziDoku.anisotropy = 8;
-    var YAZI0 = "İyi ki doğdun!", yaziMetin = YAZI0;
+    var YAZI0 = (window.pcT || String)("İyi ki doğdun!"), yaziMetin = YAZI0;
     function yaziCiz(metin) {
       var x = yaziTuval.getContext("2d"), W = 1024, H = 760, kel = metin.replace(/\s+/g, " ").trim().split(" "), en = null, n;
       var font = function (b) { return "700 " + b + "px Caveat, 'Segoe Script', cursive"; };
@@ -475,7 +475,7 @@
       var W = boyutla.W, H = boyutla.H, gw = W * (1 - boyutla.sol), gh = H * (1 - boyutla.ust - boyutla.alt), tg = 2 * Math.tan(kamera.fov * Math.PI / 360);
       var d = Math.max(kam.boy * H / gh, (kam.en + 0.15) * H / gw) / tg + 0.6;
       kamera.aspect = W / H;
-      var dx = W * boyutla.sol / 2, dy = H * (boyutla.ust - boyutla.alt) / 2;
+      var dx = W * boyutla.sol / 2 * (document.dir === "rtl" ? -1 : 1), dy = H * (boyutla.ust - boyutla.alt) / 2;
       kamera.setViewOffset(W, H, -dx, -dy, W, H);
       kamera.position.set(0, kam.bakY + Math.sin(kam.egim) * d, Math.cos(kam.egim) * d); kamera.lookAt(0, kam.bakY, 0); kamera.updateProjectionMatrix();
     }
@@ -535,7 +535,7 @@
     function dokun() { if (durdu) return; ziplaT = zaman; patla = zaman; }
 
     boyutla(); kutu.appendChild(tuval); yaziCiz(yaziMetin); hazir(0); renkVer();
-    if (document.fonts && document.fonts.load) document.fonts.load("700 80px Caveat", "İığşçö").then(function () { yaziCiz(yaziMetin); });
+    if (document.fonts && document.fonts.load) document.fonts.load("700 80px Caveat", "İığşçö" + YAZI0).then(function () { yaziCiz(yaziMetin); });
     if ("ResizeObserver" in window) new ResizeObserver(function () { boyutla(); if (durdu || !acik) ciz(0); }).observe(kutu); else addEventListener("resize", boyutla);
 
     return {
@@ -556,13 +556,14 @@
 
   /* ───────── yükleme, düğmeler, form ───────── */
   function dugmeler(s) {
+    var T = window.pcT || function (s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }); };
     var d = document.createElement("div"); d.className = "pasta-dugme";
     s.adlar.forEach(function (a, i) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "pasta-sec"; b.style.setProperty("--r", a.renk); b.setAttribute("aria-label", a.ad + " göster"); b.title = a.ad;
+      var b = document.createElement("button"); b.type = "button"; b.className = "pasta-sec"; b.style.setProperty("--r", a.renk); b.setAttribute("aria-label", T("{ad} göster", { ad: a.ad })); b.title = T(a.ad, {});
       b.addEventListener("click", function () { s.git(i); }); d.appendChild(b);
     });
     var p = document.createElement("button"), dur = false; p.type = "button"; p.className = "pasta-dur";
-    function ciz() { p.setAttribute("aria-label", dur ? "Animasyonu oynat" : "Animasyonu durdur"); p.innerHTML = dur ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'; }
+    function ciz() { p.setAttribute("aria-label", T(dur ? "Animasyonu oynat" : "Animasyonu durdur", {})); p.innerHTML = dur ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'; }
     p.addEventListener("click", function () { dur = !dur; s.durdur(dur); ciz(); }); ciz(); d.appendChild(p);
     kutu.appendChild(d);
     var isaret = function (i) { d.querySelectorAll(".pasta-sec").forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); }); };

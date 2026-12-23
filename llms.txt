@@ -5,14 +5,14 @@
 Önemli bilgiler:
 - Sipariş: WhatsApp veya telefon +90 554 810 63 01, 3D tasarım aracı https://pastacihani.com/tasarla
 - Sipariş süresi: en az 2-3 gün önceden; logolu ve kalabalık siparişlerde 3-5 gün önceden. Daha yakın tarihler WhatsApp'tan sorulabilir.
-- Teslimat bölgesi: Silivri'nin tüm mahalle ve köyleri ile Bayrampaşa'nın tüm mahalleleri. Silivri merkeze ve Bayrampaşa'ya elden, diğer yerlere kurye ile.
+- Teslimat bölgesi: Silivri'nin tüm mahalle ve köyleri ile Bayrampaşa'nın tüm mahalleleri. Silivri merkeze elden, Bayrampaşa'ya ve diğer yerlere kurye ile.
 - Özel beslenme: glutensiz, şekersiz ve vegan pasta yapılır.
 - Fiyat: sabit liste yoktur; kişi sayısı, kat, kaplama, süs ve teslimat adresine göre değişir.
 - İndirim: PASTACIHANIM koduyla 2. siparişte %5, 3. siparişte %10, 4. siparişte %15, 10. siparişte %50.
 - Çalışma saatleri: hafta içi 09:00-20:00, hafta sonu 10:00-18:00
 - Atölye: Silivri ve Bayrampaşa, İstanbul
 - Instagram: https://www.instagram.com/pastacihani.online/
-- Dil: Türkçe
+- Site dilleri: Türkçe, İngilizce, Arapça, Rusça
 
 ## Ana sayfalar
 - [Anasayfa](https://pastacihani.com/): Örnekler, üç soruda sipariş, teslimat bölgeleri ve sık sorulan sorular
@@ -35,6 +35,54 @@
 - [Değirmenköy](https://pastacihani.com/degirmenkoy-pasta-siparisi)
 - [Gümüşyaka ve Çanta](https://pastacihani.com/gumusyaka-canta-pasta-siparisi)
 - [Bayrampaşa](https://pastacihani.com/bayrampasa-pasta-siparisi)
+
+## English
+Pastacihanı is a boutique cake workshop in Istanbul, Türkiye. It has made handmade cakes to order since 2022: birthday, engagement, wedding, baby shower and anniversary cakes, and logo cakes for companies. Orders are taken online, on WhatsApp or with the 3D design tool on the website.
+
+- [Home](https://pastacihani.com/en/)
+- [Cake gallery](https://pastacihani.com/en/gallery)
+- [3D cake design tool](https://pastacihani.com/en/design-your-cake)
+- [Birthday cakes](https://pastacihani.com/en/birthday-cakes)
+- [Engagement and promise ceremony cakes](https://pastacihani.com/en/engagement-cakes)
+- [Wedding cakes](https://pastacihani.com/en/wedding-cakes)
+- [Baby shower cakes](https://pastacihani.com/en/baby-shower-cakes)
+- [Anniversary cakes](https://pastacihani.com/en/anniversary-cakes)
+- [Corporate and logo cakes](https://pastacihani.com/en/corporate-cakes)
+- [Prices](https://pastacihani.com/en/prices)
+- [Cake delivery in Silivri](https://pastacihani.com/en/delivery-silivri)
+- [Cake delivery in Bayrampaşa](https://pastacihani.com/en/delivery-bayrampasa)
+
+## العربية
+Pastacihanı ورشة كيك في إسطنبول، تركيا. تصنع الكيك يدويًا حسب الطلب منذ عام 2022: كيك أعياد الميلاد والخطوبة والزفاف واستقبال المولود وذكرى الزواج، وكيك بالشعار للشركات. يمكن الطلب عبر الإنترنت من خلال واتساب أو أداة التصميم 3D في الموقع.
+
+- [الرئيسية](https://pastacihani.com/ar/)
+- [معرض الصور](https://pastacihani.com/ar/gallery)
+- [أداة تصميم الكيك 3D](https://pastacihani.com/ar/design-your-cake)
+- [كيك عيد ميلاد](https://pastacihani.com/ar/birthday-cakes)
+- [كيك خطوبة](https://pastacihani.com/ar/engagement-cakes)
+- [كيك زفاف](https://pastacihani.com/ar/wedding-cakes)
+- [كيك استقبال مولود](https://pastacihani.com/ar/baby-shower-cakes)
+- [كيك ذكرى الزواج](https://pastacihani.com/ar/anniversary-cakes)
+- [كيك للشركات مع الشعار](https://pastacihani.com/ar/corporate-cakes)
+- [الأسعار](https://pastacihani.com/ar/prices)
+- [توصيل الكيك في سيليفري](https://pastacihani.com/ar/delivery-silivri)
+- [توصيل الكيك في بيرم باشا](https://pastacihani.com/ar/delivery-bayrampasa)
+
+## Русский
+Pastacihanı — мастерская тортов ручной работы в Стамбуле, Турция. С 2022 года делает торты на заказ: на день рождения, помолвку, свадьбу, baby shower и годовщину, а также торты с логотипом для компаний. Заказы принимаются онлайн: в WhatsApp или через 3D-конструктор на сайте.
+
+- [Главная](https://pastacihani.com/ru/)
+- [Галерея тортов](https://pastacihani.com/ru/gallery)
+- [3D-конструктор торта](https://pastacihani.com/ru/design-your-cake)
+- [Торты на день рождения](https://pastacihani.com/ru/birthday-cakes)
+- [Торты на помолвку](https://pastacihani.com/ru/engagement-cakes)
+- [Свадебные торты](https://pastacihani.com/ru/wedding-cakes)
+- [Торты на baby shower](https://pastacihani.com/ru/baby-shower-cakes)
+- [Торты на годовщину](https://pastacihani.com/ru/anniversary-cakes)
+- [Корпоративные торты с логотипом](https://pastacihani.com/ru/corporate-cakes)
+- [Цены](https://pastacihani.com/ru/prices)
+- [Доставка тортов в Силиври](https://pastacihani.com/ru/delivery-silivri)
+- [Доставка тортов в Байрампашу](https://pastacihani.com/ru/delivery-bayrampasa)
 
 ## Optional
 - [Uzun özet](https://pastacihani.com/llms-full.txt)
